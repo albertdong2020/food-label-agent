@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from food_label_agent.answers import Allergens, Claims, Differences, Draft, EvidenceStep
+from food_label_agent.answers import Allergens, Claims, Differences, Draft, EvidenceStep, RuleSuggestion
 from food_label_agent.tools import ToolError
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -16,6 +16,7 @@ class FakeTools:
         self.data = json.loads((FIXTURES / f"{product_id}.json").read_text(encoding="utf-8"))
         self.calls, self.proposals = [], {}
         self.passages = [PASSAGE]
+        self.rules = []  # 公司规定，包括等待确认的
 
     def names(self):
         return [name for name, _ in self.calls]
@@ -36,6 +37,15 @@ class FakeTools:
                 return proposal
             case "get_proposal":
                 return self.proposals[arguments["proposalId"]]
+            case "get_company_rules":
+                return [{k: r[k] for k in ("id", "language", "text")} for r in self.rules if r["status"] == "Approved"]
+            case "propose_company_rule":
+                source = self.proposals[arguments["proposalId"]]
+                if source["status"] != "Rejected" or arguments["quote"] not in (source["note"] or ""):
+                    raise ToolError("来源不对")
+                rule = {"id": f"r{len(self.rules) + 1}", "status": "Pending", "language": arguments["language"], "text": arguments["text"]}
+                self.rules.append(rule)
+                return rule
             case _ if name in self.data:
                 return self.data[name]
         raise ToolError(f"没有这个工具：{name}")
@@ -51,7 +61,8 @@ class FakeModel:
     """按回答的类型返回准备好的答案。答案是列表时，每次用一个，最后一个一直重复用。"""
 
     def __init__(self, **answers):
-        self.answers = {"Claims": Claims(claims=[]), "Allergens": Allergens(ingredients=[]), "Differences": Differences(differences=[])} | answers
+        self.answers = {"Claims": Claims(claims=[]), "Allergens": Allergens(ingredients=[]), "Differences": Differences(differences=[]),
+                        "RuleSuggestion": RuleSuggestion(is_lasting_rule=False, quote="", language="Both", text="")} | answers
         self.asked = []
 
     def count(self, name):

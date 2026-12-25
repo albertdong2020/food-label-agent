@@ -29,7 +29,7 @@ async def review_all(products, graph, budget, on_done):
         budget.start_product()
         before, started, report, error = budget.tokens, time.monotonic(), None, ""
         try:
-            start = {"product_id": product_id, "submit": False, "issues": []}
+            start = {"product_id": product_id, "submit": False, "issues": [], "company_rules": []}  # 不用公司规定，和第 5 阶段一样
             try:
                 state = await graph.ainvoke(start, {"recursion_limit": 100})
             except ToolError:  # 可能只是临时断线，再试一次；还不行就整个停下

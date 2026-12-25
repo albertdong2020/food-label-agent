@@ -1,11 +1,15 @@
 ﻿# 人工审核修改建议。先启动 server：dotnet run --project src/FoodLabel.McpServer
 #   .\scripts\review.ps1              逐条看等待批准的建议
 #   .\scripts\review.ps1 -Undo <id>   撤销一条已批准的建议
-param([string]$Undo)
+#   .\scripts\review.ps1 -Rules       列出公司规定
+#   .\scripts\review.ps1 -AddRule '法语文案用 vous' -Language French     直接加一条规定（English、French 或 Both）
+#   .\scripts\review.ps1 -DisableRule <id>   停用一条规定
+param([string]$Undo, [switch]$Rules, [string]$AddRule, [ValidateSet('English', 'French', 'Both')][string]$Language, [string]$DisableRule)
 
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 $url = 'http://localhost:5190/approvals'
+$rulesUrl = 'http://localhost:5190/company-rules'
 $project = Join-Path $PSScriptRoot '../src/FoodLabel.McpServer'
 
 $line = dotnet user-secrets list --project $project | Where-Object { $_ -like 'Approval:Key = *' }
@@ -27,7 +31,29 @@ function Send-Decision([string]$id, [string]$action, [string]$reason) {
     }
 }
 
+function Send-Rule([string]$path, [hashtable]$content = @{}) {
+    $body = [Text.Encoding]::UTF8.GetBytes(($content | ConvertTo-Json))
+    try {
+        $r = Invoke-RestMethod "$rulesUrl$path" -Method Post -Headers $headers -Body $body -ContentType 'application/json'
+        Write-Host "完成：$($r.status)　$($r.text)" -ForegroundColor Green
+    }
+    catch {
+        if (-not $_.ErrorDetails.Message) { throw }
+        Write-Host "没有完成：$(($_.ErrorDetails.Message | ConvertFrom-Json).problem)" -ForegroundColor Red
+    }
+}
+
 if ($Undo) { Send-Decision $Undo 'undo'; return }
+if ($AddRule) {
+    if (-not $Language) { throw '请用 -Language 写明 English、French 或 Both' }
+    Send-Rule '' @{ language = $Language; text = $AddRule }
+    return
+}
+if ($DisableRule) { Send-Rule "/$DisableRule/disable"; return }
+if ($Rules) {
+    foreach ($r in (Invoke-RestMethod $rulesUrl -Headers $headers)) { Write-Host "$($r.id)  $($r.status)  $($r.language)  $($r.text)" }
+    return
+}
 
 $all = Invoke-RestMethod $url -Headers $headers
 $pending = @($all | Where-Object { $_.status -eq 'Pending' })
@@ -45,5 +71,18 @@ foreach ($p in $pending) {
     switch (Read-Host "`ny = 批准并存为草稿，n = 拒绝，直接按 Enter = 先不处理") {
         'y' { Send-Decision $p.id 'approve' }
         'n' { Send-Decision $p.id 'reject' (Read-Host '原因（agent 会照着重写；可以不填）') }
+    }
+}
+
+# agent 从拒绝原因里看出来的长期规定。确认以后，以后的草稿都会照着写。
+$waiting = @((Invoke-RestMethod $rulesUrl -Headers $headers) | Where-Object { $_.status -eq 'Pending' })
+Write-Host "`n等待确认的公司规定：$($waiting.Count) 条"
+foreach ($r in $waiting) {
+    Write-Host "`n=== $($r.id)" -ForegroundColor Cyan
+    Write-Host "用在（$($r.language)）：$($r.text)"
+    Write-Host "你当时写的原因：$($r.note)" -ForegroundColor Yellow
+    switch (Read-Host "`ny = 记住，以后都照这样写，n = 不记，直接按 Enter = 先不处理") {
+        'y' { Send-Rule "/$($r.id)/approve" }
+        'n' { Send-Rule "/$($r.id)/reject" }
     }
 }

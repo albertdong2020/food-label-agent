@@ -5,6 +5,7 @@ using Azure.Core;
 using Azure.Identity;
 using FoodLabel.Content;
 using FoodLabel.McpServer;
+using FoodLabel.McpServer.CompanyRules;
 using FoodLabel.McpServer.Proposals;
 using FoodLabel.McpServer.Tools;
 using FoodLabel.Retrieval;
@@ -35,11 +36,16 @@ builder.Services.AddSingleton(s =>
     var options = s.GetRequiredService<IOptions<ContentfulOptions>>().Value;
     var client = new ContentfulClient(s.GetRequiredService<IHttpClientFactory>().CreateClient("contentful-management"),
         options.SpaceId, options.Environment, options.ManagementToken);
-    var folder = s.GetRequiredService<IOptions<ProposalOptions>>().Value.Folder;
-    return new ProposalService(client, new ProposalFiles(folder is "" ? s.GetRequiredService<RepositoryFiles>().Proposals : folder),
+    return new ProposalService(client, new ProposalFiles(ProposalFolder(s)),
         s.GetRequiredService<IProductStore>(), s.GetRequiredService<RegulationLibrary>(), s.GetRequiredService<SourceVersions>(), s.GetRequiredService<TimeProvider>(),
         s.GetRequiredService<ILogger<ProposalService>>());
 });
+
+builder.Services.AddSingleton(s => new CompanyRuleService(Path.Combine(ProposalFolder(s), "company-rules"),
+    s.GetRequiredService<ProposalService>(), s.GetRequiredService<TimeProvider>(), s.GetRequiredService<ILogger<CompanyRuleService>>()));
+
+static string ProposalFolder(IServiceProvider s) =>
+    s.GetRequiredService<IOptions<ProposalOptions>>().Value.Folder is { Length: > 0 } folder ? folder : s.GetRequiredService<RepositoryFiles>().Proposals;
 
 // 本机用 az login 的身份，部署后用 managed identity，两边都没有长期密钥。
 builder.Services.AddSingleton<TokenCredential>(_ => new DefaultAzureCredential());
@@ -66,7 +72,8 @@ builder.Services.AddMcpServer(o => o.ServerInfo = new() { Name = "food-label", V
     .WithHttpTransport(o => o.Stateless = true)
     .WithTools<ReadOnlyTools>(toolJson)
     .WithTools<ChangeTools>(toolJson)
-    .WithTools<ProposalTools>(toolJson);
+    .WithTools<ProposalTools>(toolJson)
+    .WithTools<CompanyRuleTools>(toolJson);
 
 builder.Services.ConfigureHttpJsonOptions(o =>
 {
@@ -78,5 +85,6 @@ var app = builder.Build();
 app.MapMcp("/mcp");
 // 给人用的，不是 MCP 工具，agent 在工具列表里看不到。
 app.MapApprovals();
+app.MapCompanyRules();
 app.Logger.LogInformation("产品内容来自 {Source}", app.Services.GetRequiredService<IOptions<ContentOptions>>().Value.Folder is { Length: > 0 } source ? $"本机文件夹 {source}，不能提修改建议" : "Contentful");
 app.Run();

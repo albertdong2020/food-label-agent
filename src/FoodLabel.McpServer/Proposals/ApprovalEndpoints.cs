@@ -15,11 +15,7 @@ public static class ApprovalEndpoints
 
     public static void MapApprovals(this WebApplication app)
     {
-        var group = app.MapGroup("/approvals").AddEndpointFilter(async (context, next) =>
-        {
-            var expected = context.HttpContext.RequestServices.GetRequiredService<IOptions<ApprovalOptions>>().Value.Key;
-            return IsSame(context.HttpContext.Request.Headers[KeyHeader].ToString(), expected) ? await next(context) : Results.Unauthorized();
-        });
+        var group = app.MapGroup("/approvals").RequireApprovalKey();
 
         group.MapGet("/", (ProposalService service) => service.All);
         group.MapGet("/{id:guid}", (Guid id, ProposalService service) => ToResult(new Decision(service.Find(id), service.Find(id) is null ? "没有这条建议" : null)));
@@ -27,6 +23,13 @@ public static class ApprovalEndpoints
         group.MapPost("/{id:guid}/reject", (Guid id, Rejection? body, ProposalService service) => RunAsync(() => service.RejectAsync(id, body?.Reason)));
         group.MapPost("/{id:guid}/undo", (Guid id, ProposalService service) => RunAsync(() => service.UndoAsync(id)));
     }
+
+    /// <summary>这一组接口都要带批准人的密钥。</summary>
+    public static RouteGroupBuilder RequireApprovalKey(this RouteGroupBuilder group) => group.AddEndpointFilter(async (context, next) =>
+    {
+        var expected = context.HttpContext.RequestServices.GetRequiredService<IOptions<ApprovalOptions>>().Value.Key;
+        return IsSame(context.HttpContext.Request.Headers[KeyHeader].ToString(), expected) ? await next(context) : Results.Unauthorized();
+    });
 
     private static async Task<IResult> RunAsync(Func<Task<Decision>> action)
     {

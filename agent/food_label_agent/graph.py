@@ -26,6 +26,7 @@ class State(TypedDict, total=False):
     to_search: list
     # 三条分支同时加问题。Annotated 里的 operator.add 告诉 LangGraph：把列表接起来，不要互相覆盖。
     issues: Annotated[list, operator.add]
+    company_rules: list  # 人确认过的公司规定，见 approval.py
     fixes: list
     report: dict
 

@@ -44,6 +44,7 @@ class State(TypedDict, total=False):
     mentioned: list
     to_search: list
     issues: Annotated[list, operator.add]  # 三条分支同时加，接在一起
+    company_rules: list  # 人确认过的公司规定，见 approval.py
     fixes: list
     report: dict
 

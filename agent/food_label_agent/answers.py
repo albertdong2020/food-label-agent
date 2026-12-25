@@ -99,3 +99,16 @@ class Statement(BaseModel):
 
 class Statements(BaseModel):
     statements: list[Statement]
+
+
+# ---- 长期记忆：公司自己的写作规定 ----
+
+class StyledText(BaseModel):
+    text: str = Field(description="The complete text, adjusted to the company rules.")
+
+
+class RuleSuggestion(BaseModel):
+    is_lasting_rule: bool = Field(description="True only if the person states how texts should be written in general, not just in this one.")
+    quote: str = Field(description="The words of the reason that state the rule, copied character for character. Empty if there is no lasting rule.")
+    language: Literal["English", "French", "Both"]
+    text: str = Field(description="The rule in one short line, in the language the person used. Empty if there is no lasting rule.")

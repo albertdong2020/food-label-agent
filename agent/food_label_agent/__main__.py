@@ -56,6 +56,13 @@ async def show(report, tools):
         print("\n修改：")
         for f in report["fixes"]:
             print(f"- {f['entry']} / {f['field']} / {f['locale']}：{f['status'] or f['problem'] or '草稿，没有提交'}")
+            if f.get("style_problem"):
+                print(f"  没能按公司规定调整：{f['style_problem']}")
+        rules = {f["suggested_rule"]["id"]: f["suggested_rule"] for f in report["fixes"] if f.get("suggested_rule")}
+        if rules:
+            print("\n从拒绝原因里看出来的公司规定。运行 review.ps1 确认以后才会记住：")
+            for rule in rules.values():
+                print(f"- {rule['text']}（{rule['status']}）")
     print("\n没有检查：")
     for n in report["not_checked"]:
         print(f"- {n}")

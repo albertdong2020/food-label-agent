@@ -14,6 +14,9 @@ public static class Citations
     private const string DailyValuesUrl =
         "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-daily-values/nutrition-labelling.html";
 
+    private const string ClaimsTableUrl =
+        "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html";
+
     public static readonly Citation Basis = new(
         "R1", "FDR B.01.350(2)",
         "the percentage of the daily value for the nutrient is calculated on the basis of the amount of the nutrient, by weight, per serving of stated size or per reference amount, whichever is greater.",
@@ -67,6 +70,36 @@ public static class Citations
         "in all other cases, to the nearest multiple of 1%.",
         RegulationsUrl + "page-10.html", "fdr-page-10.html");
 
+    public static readonly Citation SodiumFree = Claim("C1", 31,
+        "less than 5 mg of sodium per reference amount and serving of stated size; or (b) less than 5 mg of sodium per serving of stated size, if the food is a prepackaged meal.");
+
+    public static readonly Citation SodiumLow = Claim("C2", 32,
+        "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g");
+
+    public static readonly Citation SodiumLowMeal = Claim("C2", 32,
+        "140 mg or less of sodium per 100 g, if the food is a prepackaged meal.");
+
+    public static readonly Citation SodiumReduced = Claim("C3", 33,
+        "The food is processed, formulated, reformulated or otherwise modified so that it contains at least 25% less sodium");
+
+    public static readonly Citation SodiumReducedReference = Claim("C3", 33,
+        "The similar reference food does not meet the conditions set out in column 2 of item 32 for the subject \"low in sodium or salt\" set out in column 1.");
+
+    public static readonly Citation ClaimSymbolConflict = new(
+        "C4", "FDR B.01.503(1.1)",
+        "no person shall, on the principal display panel of a prepackaged product, make a statement or claim that is set out in column 4 of the Table of Permitted Nutrient Content Statements and Claims and that relates to a nutrient that is referred to in a nutrition symbol that appears on the panel unless it is a statement or claim respecting one of the following subjects",
+        RegulationsUrl + "page-17.html", "fdr-page-17.html");
+
+    public static readonly Citation ClaimSymbolExceptions = new(
+        "C4", "FDR B.01.503(1.1)(a) to (c)",
+        "(a) “reduced in saturated fatty acids”, set out in item 20; (b) “reduced in sodium or salt”, set out in item 33; or (c) “reduced in sugars”, set out in item 38.",
+        RegulationsUrl + "page-17.html", "fdr-page-17.html");
+
+    public static readonly Citation ClaimsForYoungChildren = new(
+        "C5", "FDR B.01.503(2)",
+        "no person shall, on the label of or in any advertisement for a food that is intended solely for children under four years of age, make a statement or claim set out in column 4 of the Table of Permitted Nutrient Content Statements and Claims unless",
+        RegulationsUrl + "page-17.html", "fdr-page-17.html");
+
     public static Citation DailyValue(Nutrient nutrient, IntendedConsumer consumer)
     {
         var column = consumer == IntendedConsumer.ChildrenOneToUnderFourOnly ? 2 : 3;
@@ -87,6 +120,8 @@ public static class Citations
         Basis, PreparedFoodBasis, PreparedFoodThreshold, Threshold,
         Column2, Column3, Column4, Column5, Column6, Column7,
         SaturatedFatOnly, Rounding, RoundingChoice, SodiumAmountRounding, PercentRounding,
+        SodiumFree, SodiumLow, SodiumLowMeal, SodiumReduced, SodiumReducedReference,
+        ClaimSymbolConflict, ClaimSymbolExceptions, ClaimsForYoungChildren,
         .. from n in Enum.GetValues<Nutrient>()
            from c in Enum.GetValues<IntendedConsumer>()
            select DailyValue(n, c)
@@ -95,4 +130,8 @@ public static class Citations
     private static Citation Column(int number, string heading) => new(
         number <= 4 ? "R2" : "R3", $"FDR B.01.350, table, column {number}", heading,
         RegulationsUrl + "page-9.html", "fdr-page-9.html");
+
+    private static Citation Claim(string ruleId, int item, string quote) => new(
+        ruleId, $"Table of Permitted Nutrient Content Statements and Claims, item {item}, column 2", quote,
+        ClaimsTableUrl, "claims-table.html");
 }

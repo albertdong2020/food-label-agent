@@ -1,0 +1,47 @@
+{
+  "product": "soup-01",
+  "group": "tuning",
+  "errors": [
+    {
+      "type": "E1",
+      "rules": [
+        "R1",
+        "R2",
+        "R4",
+        "R6"
+      ],
+      "why": "钠 380 mg 是每日值的 17%，达到 15%，正面应该有钠的标志。",
+      "locations": [
+        {
+          "entry": "soup-01",
+          "field": "frontSymbolNutrients"
+        }
+      ]
+    },
+    {
+      "type": "E2",
+      "rules": [
+        "C2"
+      ],
+      "why": "每份的钠 382 mg，超过 140 mg，不能写 low in sodium。",
+      "locations": [
+        {
+          "entry": "soup-01",
+          "field": "frontClaims",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        },
+        {
+          "entry": "soup-01-page",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ]
+}

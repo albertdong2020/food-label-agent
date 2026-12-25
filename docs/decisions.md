@@ -81,3 +81,10 @@ Albert 在本机运行 `dotnet test`：29 个测试，29 通过，0 失败。
 3. 方案里的番茄汤：钠 120 mg 时可以写 "low in sodium"，没有标志；升到 380 mg 后需要"高钠"标志，"low in sodium" 不能再用。
 4. 缺数据时返回"需要人判断"。
 5. 1a 的 29 个测试继续通过，新引用的原文也能逐字找到。
+
+## 7. 1b 通过，第 1 阶段完成（2026-12-25）
+Albert 在本机运行 `dotnet test`：71 个测试，71 通过，0 失败。笔记在 `docs/notes/stage-1.md`。
+
+## 8. 第 2 阶段的内容模型（2026-12-25）
+- 3 个 content type：`product`、`page`、`promoCopy`。Albert 不赞成每种页面建一个 content type，所以把产品页和食谱页合并成 `page`，用 `pageType` 区分。详见 `docs/02-content-design.md`。
+- 更正：1a 有个测试拿汤粉当例子，说它的参考量只针对冲好的汤。参考量表的脚注说明不是这样：干粉的参考量是做出一份成品所需的干粉量。规则和测试数值不变，只改注释。

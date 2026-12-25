@@ -55,7 +55,8 @@ public class BoundaryTests
     [Fact]
     public void Prepared_only_reference_amount_uses_serving_for_basis_and_threshold()
     {
-        // 汤粉：份量 20 g 干粉，参考量 250 mL 只针对冲好的汤。B.01.350(3)、(4)。
+        // 假设的产品，只用来检查 B.01.350(3)、(4)。汤粉不属于这种情况：
+        // 按参考量表的脚注，干粉的参考量是"做出 250 mL 成品所需的干粉量"。
         var result = NutritionSymbolCalculator.Assess(Plain with
         {
             ServingSize = Grams(20), ReferenceAmount = Millilitres(250), ReferenceAmountIsForPreparedFoodOnly = true

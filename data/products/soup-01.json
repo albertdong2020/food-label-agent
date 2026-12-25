@@ -1,0 +1,75 @@
+{
+  "product": {
+    "id": "soup-01",
+    "sku": "FK-SOUP-01",
+    "category": "soup",
+    "name": {
+      "en-CA": "Tomato soup",
+      "fr-CA": "Soupe aux tomates"
+    },
+    "ingredients": {
+      "en-CA": "Water, Tomato paste, Sugars (sugar), Wheat flour, Canola oil, Salt, Onion powder, Garlic powder, Citric acid, Spices",
+      "fr-CA": "Eau, Pâte de tomates, Sucres (sucre), Farine de blé, Huile de canola, Sel, Poudre d’oignon, Poudre d’ail, Acide citrique, Épices"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Wheat",
+      "fr-CA": "Contient : Blé"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 250,
+    "servingSizeUnit": "mL",
+    "referenceAmountItem": "T.1",
+    "referenceAmountValue": 250,
+    "referenceAmountUnit": "mL",
+    "saturatedFatGrams": 0.3,
+    "transFatGrams": 0,
+    "sugarsGrams": 12,
+    "sodiumMilligrams": 380,
+    "unroundedSodiumMilligrams": 382,
+    "calciumMilligrams": 30,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [
+        "Low in sodium"
+      ],
+      "fr-CA": [
+        "Faible teneur en sodium"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "soup-01-page",
+      "pageType": "product",
+      "products": [
+        "soup-01"
+      ],
+      "title": {
+        "en-CA": "Tomato soup",
+        "fr-CA": "Soupe aux tomates"
+      },
+      "body": {
+        "en-CA": "Ripe tomatoes simmered with onion and garlic until smooth. Our tomato soup is low in sodium and ready in five minutes. Heat it on the stove and serve it with toast or a grilled cheese sandwich.",
+        "fr-CA": "Des tomates mûres mijotées avec de l’oignon et de l’ail jusqu’à l’obtention d’une texture lisse. Notre soupe aux tomates a une faible teneur en sodium et se prépare en cinq minutes. Réchauffez-la sur la cuisinière et servez-la avec du pain grillé ou un sandwich au fromage fondant."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "soup-01-promo",
+      "product": "soup-01",
+      "channel": "newsletter",
+      "headline": {
+        "en-CA": "Soup weather is here",
+        "fr-CA": "La saison de la soupe est arrivée"
+      },
+      "body": {
+        "en-CA": "Warm up with a bowl of our tomato soup. It is smooth, simple and ready when you are.",
+        "fr-CA": "Réchauffez-vous avec un bol de notre soupe aux tomates. Onctueuse et toute simple, elle est prête quand vous l’êtes."
+      }
+    }
+  ]
+}

@@ -125,7 +125,7 @@ public static class NutritionSymbolCalculator
         if (p.ReferenceAmountIsForPreparedFoodOnly is null) problems.Add("不知道参考量是否只针对冲调后的食品");
         if (p.ServingSize is { Value: <= 0 } || p.ReferenceAmount is { Value: <= 0 }) problems.Add("份量和参考量必须大于 0");
 
-        // 参考量只针对冲调后的食品时不比较两者，单位可以不同，例如汤粉的份量是 g，参考量是 mL。
+        // 参考量只针对冲调后的食品时不比较两者，单位可以不同。
         if (p is { ServingSize: { } s, ReferenceAmount: { } r, ReferenceAmountIsForPreparedFoodOnly: false } && s.Unit != r.Unit)
             problems.Add("份量和参考量的单位不同，不能比较");
         return problems;

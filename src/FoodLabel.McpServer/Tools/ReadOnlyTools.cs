@@ -42,7 +42,7 @@ public sealed class ReadOnlyTools(IProductStore store, IPassageSearch search)
     [McpServerTool(Name = "check_label_rules", ReadOnly = true, OpenWorld = false)]
     [Description("Calculates, in code, whether a product reaches the front-of-package nutrition symbol thresholds, whether it qualifies for \"sodium-free\" and \"low in sodium\", "
         + "and which nutrient content claims are not allowed on the front. Returns official quotes for every rule. Always use these numbers; do not calculate them yourself. "
-        + "Read notChecked: exemptions are not covered.")]
+        + "Yogurt exemptions are included. symbolNeedsHumanReview lists nutrients that a person must decide. Read notChecked for what is not covered.")]
     public async Task<LabelRuleReport> CheckLabelRules(
         [Description("Product id from list_products, for example soup-01.")] string productId, CancellationToken cancellationToken) =>
         LabelRuleChecker.Check(Find(await store.GetCatalogAsync(cancellationToken), productId));

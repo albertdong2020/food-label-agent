@@ -1,6 +1,6 @@
 # 第 5 阶段设计：LangGraph 流程 A（新产品审核）
 
-状态：**草稿，等 Albert 审核**（2026-12-25）。
+状态：**Albert 已同意**（2026-12-25）。5a 已完成，规则以 `docs/decisions.md` 第 27 条为准。
 
 ## 1. 要做到什么
 给一个产品，agent 查出标签和文案的问题，引用官方原文，起草修改，停下来等人批准，然后接着做完。
@@ -56,7 +56,7 @@ flowchart TD
 | 调用模型 | `openai` + `azure-identity` | 用 `az login` 的身份，没有 API key |
 | 固定格式 | `pydantic` | 模型的回答不合格式就报错 |
 
-- Python 3.13，代码放在 `agent/`。版本写死，动手时再核对一次。
+- Python 3.14（Albert 本机是 3.14.5），代码放在 `agent/`。版本写死，动手时再核对一次。
 - 模型：先用 `gpt-mini`，再和 `gpt-large` 比较。
 - agent 只有 MCP 工具，不能读本地文件、不能运行命令，也没有批准密钥。
 - 等人批准时，`review.ps1` 照旧使用。恢复后 agent 用 `get_proposal` **自己查状态**，不相信别人告诉它的"已批准"。

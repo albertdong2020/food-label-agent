@@ -115,6 +115,46 @@ public static class Citations
         "have a reference amount greater than 30 g or 30 mL and contain 15% or more of the daily value for calcium per serving of stated size or per reference amount, whichever is greater.",
         RegulationsUrl + "page-9.html", "fdr-page-9.html");
 
+    public static readonly Citation YogurtCalciumSmall = new(
+        "X1", "FDR B.01.350(12)(a)",
+        "have a reference amount of 30 g or 30 mL or less and contain 10% or more of the daily value for calcium per serving of stated size or per reference amount, whichever is greater; or",
+        RegulationsUrl + "page-9.html", "fdr-page-9.html");
+
+    public static readonly Citation YogurtSaturatedFatIngredients = new(
+        "X1", "FDR B.01.350(9)(a)",
+        "in the case of saturated fat, the product contains an ingredient, other than any of the following ingredients, that contains saturated fat:",
+        RegulationsUrl + "page-9.html", "fdr-page-9.html");
+
+    public static readonly Citation YogurtSugarsIngredients = new(
+        "X1", "FDR B.01.350(9)(b)",
+        "in the case of sugars, the product contains an ingredient, other than any of the following ingredients, that contains sugars or the product contains any of the following ingredients to which sugars have been added:",
+        RegulationsUrl + "page-9.html", "fdr-page-9.html");
+
+    public static readonly Citation YogurtLowerCalcium = new(
+        "X2", "FOP guide, 5.3.2.2",
+        "extends the eligibility for this exemption to products that contain ≥ 5% DV calcium per serving or reference amount, whichever is greater, regardless of the product’s reference amount.",
+        GuideUrl, "fop-guide.html");
+
+    public static readonly Citation YogurtNoSodiumExemption = new(
+        "X1", "FOP guide, 5.3.2.2",
+        "There is no conditional exemption from sodium for yogurt, kefir and buttermilk.",
+        GuideUrl, "fop-guide.html");
+
+    public static readonly Citation YogurtExampleSugars = new(
+        "X1", "FOP guide, 5.3.2.2",
+        "such as the milk chocolate chips and the shredded coconut preparation, triggers the loss of the exemption for sugars.",
+        GuideUrl, "fop-guide.html");
+
+    public static readonly Citation YogurtExampleSaturatedFat = new(
+        "X1", "FOP guide, 5.3.2.2",
+        "such as the milk chocolate chips and shredded coconut preparation, triggers the loss of the exemption for saturated fat",
+        GuideUrl, "fop-guide.html");
+
+    /// <summary>第 2 栏是 1 至未满 4 岁幼儿，第 3 栏是其他人。</summary>
+    public static Citation CalciumDailyValue(IntendedConsumer consumer) => new(
+        "X1", $"Table of Daily Values, Part 2, item 2, column {(consumer == IntendedConsumer.ChildrenOneToUnderFourOnly ? 2 : 3)}",
+        "Calcium 260 mg 700 mg 1300 mg", DailyValuesUrl, "daily-values.html");
+
     public static Citation DailyValue(Nutrient nutrient, IntendedConsumer consumer)
     {
         var column = consumer == IntendedConsumer.ChildrenOneToUnderFourOnly ? 2 : 3;
@@ -137,7 +177,9 @@ public static class Citations
         SaturatedFatOnly, Rounding, RoundingChoice, SodiumAmountRounding, PercentRounding,
         SodiumFree, SodiumLow, SodiumLowMeal, SodiumReduced, SodiumReducedReference,
         ClaimSymbolConflict, ClaimSymbolExceptions, ClaimsForYoungChildren, AllergenSource,
-        YogurtExemption, YogurtExemptionCalcium,
+        YogurtExemption, YogurtExemptionCalcium, YogurtCalciumSmall, YogurtSaturatedFatIngredients, YogurtSugarsIngredients,
+        YogurtLowerCalcium, YogurtNoSodiumExemption, YogurtExampleSugars, YogurtExampleSaturatedFat,
+        CalciumDailyValue(IntendedConsumer.ChildrenAndOrAdults), CalciumDailyValue(IntendedConsumer.ChildrenOneToUnderFourOnly),
         .. from n in Enum.GetValues<Nutrient>()
            from c in Enum.GetValues<IntendedConsumer>()
            select DailyValue(n, c)

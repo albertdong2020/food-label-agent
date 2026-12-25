@@ -8,10 +8,15 @@ public sealed record NutrientReport(
 
 public sealed record ClaimReport(ClaimSubject Claim, CheckResult Result, string Explanation, IReadOnlyList<string> Rules);
 
+public sealed record ExemptionReport(
+    Nutrient Nutrient, ExemptionResult Result, string Explanation, IReadOnlyList<string> Rules);
+
 public sealed record CitationReport(string Rule, string Reference, string Quote, string Url);
 
 /// <param name="ThresholdPercent">达到每日值的百分之多少就需要标志。</param>
-/// <param name="ReachesThresholdButNotInSymbol">达到门槛、但正面标志没有列出的营养素。豁免还没检查，所以不一定是错误。</param>
+/// <param name="Exemptions">达到门槛的营养素能不能豁免。目前只检查酸奶。</param>
+/// <param name="MissingFromSymbol">应该列在正面标志里、但没有列出的营养素。已扣除豁免的和要人判断的。</param>
+/// <param name="SymbolNeedsHumanReview">达到门槛、没有列出，但代码不能确定是否豁免。</param>
 /// <param name="SodiumClaimConditions">这个食品本身能不能用"无钠""低钠"。产品文字里有没有写这些话，不在这里判断。</param>
 /// <param name="ClaimsNotAllowedOnFront">和正面标志冲突，或者不能用在幼儿产品上的宣传语；标志按"现有的加上缺少的"算。</param>
 /// <param name="Citations">上面各项 Rules 编号对应的官方原文。</param>
@@ -19,7 +24,9 @@ public sealed record LabelRuleReport(
     string ProductId,
     int? ThresholdPercent,
     IReadOnlyList<NutrientReport> Nutrients,
-    IReadOnlyList<Nutrient> ReachesThresholdButNotInSymbol,
+    IReadOnlyList<ExemptionReport> Exemptions,
+    IReadOnlyList<Nutrient> MissingFromSymbol,
+    IReadOnlyList<Nutrient> SymbolNeedsHumanReview,
     IReadOnlyList<ClaimReport> SodiumClaimConditions,
     IReadOnlyList<ClaimReport> ClaimsNotAllowedOnFront,
     IReadOnlyList<string> NotChecked,
@@ -32,7 +39,11 @@ public static class LabelRuleChecker
     {
         var assessment = NutritionSymbolCalculator.Assess(product.ToProductFacts());
         var displayed = product.FrontSymbolNutrients;
-        var missing = assessment.NutrientsMeetingThreshold.Except(displayed).ToList();
+        var exemptions = product.CheckExemptions(assessment);
+        List<Nutrient> With(ExemptionResult result) => exemptions.Where(e => e.Result == result).Select(e => e.Nutrient).ToList();
+
+        var unclear = With(ExemptionResult.NeedsHumanReview).Except(displayed).ToList();
+        var missing = assessment.NutrientsMeetingThreshold.Except(displayed).Except(With(ExemptionResult.Exempt)).Except(unclear).ToList();
 
         ClaimCheck[] conditions = [SodiumClaimRules.CheckFree(product.ToSodiumFacts()), SodiumClaimRules.CheckLow(product.ToSodiumFacts())];
 
@@ -46,6 +57,7 @@ public static class LabelRuleChecker
             .Where(c => c.Result != CheckResult.Pass).ToList();
 
         var citations = assessment.Findings.SelectMany(f => f.Citations)
+            .Concat(exemptions.SelectMany(e => e.Citations))
             .Concat(conditions.Concat(restrictions).SelectMany(c => c.Citations)).Distinct()
             .Select(c => new CitationReport(c.RuleId, c.Reference, c.Quote, c.Url)).ToList();
 
@@ -54,7 +66,9 @@ public static class LabelRuleChecker
             assessment.ThresholdPercent,
             assessment.Findings.Select(f => new NutrientReport(
                 f.Nutrient, f.Outcome, f.PercentDailyValue, f.Explanation, displayed.Contains(f.Nutrient), RuleIds(f.Citations))).ToList(),
+            exemptions.Select(e => new ExemptionReport(e.Nutrient, e.Result, e.Explanation, RuleIds(e.Citations))).ToList(),
             missing,
+            unclear,
             conditions.Select(ToReport).ToList(),
             restrictions.Select(ToReport).ToList(),
             [

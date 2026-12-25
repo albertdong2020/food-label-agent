@@ -56,8 +56,12 @@ public class ReadOnlyToolTests(McpServerFixture server) : IClassFixture<McpServe
             Assert.Equal(expected.ThresholdPercent, (int?)report["thresholdPercent"]);
             Assert.Equal(expected.Findings.Select(f => (f.Nutrient.ToString(), f.Outcome.ToString(), f.PercentDailyValue)),
                 report["nutrients"]!.AsArray().Select(n => ((string)n!["nutrient"]!, (string)n["outcome"]!, (decimal?)n["percentDailyValue"])));
-            Assert.Equal(expected.NutrientsMeetingThreshold.Except(product.FrontSymbolNutrients).Select(n => n.ToString()),
-                report["reachesThresholdButNotInSymbol"]!.AsArray().Select(n => (string)n!));
+            var exemptions = product.CheckExemptions(expected);
+            Assert.Equal(exemptions.Select(e => (e.Nutrient.ToString(), e.Result.ToString())),
+                report["exemptions"]!.AsArray().Select(e => ((string)e!["nutrient"]!, (string)e["result"]!)));
+            var settled = exemptions.Where(e => e.Result != ExemptionResult.NotExempt).Select(e => e.Nutrient);
+            Assert.Equal(expected.NutrientsMeetingThreshold.Except(product.FrontSymbolNutrients).Except(settled).Select(n => n.ToString()),
+                report["missingFromSymbol"]!.AsArray().Select(n => (string)n!));
 
             var conditions = report["sodiumClaimConditions"]!.AsArray().ToDictionary(c => (string)c!["claim"]!, c => (string)c!["result"]!);
             Assert.Equal(SodiumClaimRules.CheckFree(product.ToSodiumFacts()).Result.ToString(), conditions["FreeOfSodium"]);
@@ -65,7 +69,7 @@ public class ReadOnlyToolTests(McpServerFixture server) : IClassFixture<McpServe
 
             // 每个规则编号都要有对应的官方原文。
             var cited = report["citations"]!.AsArray().Select(c => (string)c!["rule"]!).ToHashSet();
-            Assert.All(new[] { "nutrients", "sodiumClaimConditions", "claimsNotAllowedOnFront" }.SelectMany(k => report[k]!.AsArray())
+            Assert.All(new[] { "nutrients", "exemptions", "sodiumClaimConditions", "claimsNotAllowedOnFront" }.SelectMany(k => report[k]!.AsArray())
                 .SelectMany(r => r!["rules"]!.AsArray()), rule => Assert.Contains((string)rule!, cited));
         }
     }

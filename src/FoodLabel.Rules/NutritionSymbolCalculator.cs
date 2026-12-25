@@ -5,7 +5,7 @@ public static class NutritionSymbolCalculator
 {
     private static readonly IReadOnlyList<string> NotCheckedYet =
     [
-        "豁免：FDR B.01.350(5) 至 (14)",
+        "豁免：FDR B.01.350(5) 至 (14)。只有酸奶的 (9) 和 (12) 由 YogurtExemption 另外检查",
         "禁止带标志的产品：FDR B.01.350(15)",
         "Health Canada 的临时政策和 marketing authorization，例如 2025-03-06 关于 granola 类谷物的政策"
     ];

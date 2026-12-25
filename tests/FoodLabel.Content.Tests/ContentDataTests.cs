@@ -89,9 +89,11 @@ public class ContentDataTests
         var assessment = NutritionSymbolCalculator.Assess(f.Product.ToProductFacts());
         Assert.False(assessment.NeedsHumanReview);
 
-        // 豁免规则的代码还没写，先按答案扣除；豁免的条件由下一个测试核对。
-        var exempt = Expected[f.Product.Id].Exemption?.Nutrients ?? [];
-        var required = assessment.NutrientsMeetingThreshold.Except(exempt).ToList();
+        var exemptions = f.Product.CheckExemptions(assessment);
+        var required = exemptions.Where(e => e.Result == ExemptionResult.NotExempt).Select(e => e.Nutrient);
+        // 不是酸奶就没有检查豁免，达到门槛的都要有标志。
+        if (f.Product.Category != ProductCategory.Yogurt) required = assessment.NutrientsMeetingThreshold;
+
         var missing = required.Except(f.Product.FrontSymbolNutrients).Any();
         SamePlaces($"{f.Product.Id} E1", Expected[f.Product.Id].Places("E1"),
             missing ? [$"{f.Product.Id}/frontSymbolNutrients/-"] : []);
@@ -99,18 +101,13 @@ public class ContentDataTests
     });
 
     [Fact]
-    public void Exempt_products_meet_the_conditions() => Assert.All(Files, f =>
+    public void Exemptions_match_the_answers() => Assert.All(Files, f =>
     {
-        if (Expected[f.Product.Id].Exemption is not { } exemption) return;
+        var checks = f.Product.CheckExemptions(NutritionSymbolCalculator.Assess(f.Product.ToProductFacts()));
+        var answer = Expected[f.Product.Id].Exemption;
 
-        var p = f.Product;
-        // B.01.350(9)：酸奶，不含另外加的糖；(12)(b)：钙达到每日值 1300 mg 的 15%。只豁免饱和脂肪和糖。
-        Assert.Equal(ProductCategory.Yogurt, p.Category);
-        Assert.False(HasAddedSugars(p), $"{p.Id} 另外加了糖");
-        Assert.True(p.CalciumMilligrams / 1300m >= 0.15m, $"{p.Id} 钙不够");
-        Assert.DoesNotContain(Nutrient.Sodium, exemption.Nutrients);
-        // 没有达到门槛就谈不上豁免。
-        Assert.Empty(exemption.Nutrients.Except(NutritionSymbolCalculator.Assess(p.ToProductFacts()).NutrientsMeetingThreshold));
+        Assert.Equal(answer?.Nutrients ?? [], checks.Where(c => c.Result == ExemptionResult.Exempt).Select(c => c.Nutrient));
+        Assert.Equal(answer?.NeedsHumanReview ?? [], checks.Where(c => c.Result == ExemptionResult.NeedsHumanReview).Select(c => c.Nutrient));
     });
 
     [Fact]

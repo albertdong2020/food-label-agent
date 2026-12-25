@@ -26,6 +26,15 @@ public static class ProductMapping
         UnroundedSodiumMilligramsPerServing = p.UnroundedSodiumMilligrams
     };
 
+    /// <summary>不是酸奶就是 null。</summary>
+    public static YogurtFacts? ToYogurtFacts(this Product p) => p.Category == ProductCategory.Yogurt
+        ? new(p.IntendedFor, ServingSize(p), ReferenceAmount(p), p.CalciumMilligrams, p.Ingredients.English)
+        : null;
+
+    /// <summary>只检查达到门槛的营养素，没达到就不需要豁免。</summary>
+    public static IReadOnlyList<ExemptionCheck> CheckExemptions(this Product p, SymbolAssessment assessment) =>
+        p.ToYogurtFacts() is { } yogurt ? assessment.NutrientsMeetingThreshold.Select(n => YogurtExemption.Check(n, yogurt)).ToList() : [];
+
     private static Quantity ServingSize(Product p) => new(p.ServingSizeValue, ParseUnit(p.ServingSizeUnit));
 
     private static Quantity ReferenceAmount(Product p) => new(p.ReferenceAmountValue, ParseUnit(p.ReferenceAmountUnit));

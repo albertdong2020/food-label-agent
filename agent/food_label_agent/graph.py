@@ -170,7 +170,8 @@ def build_graph(tools, model, checkpointer=None):
             "product_id": state["product_id"],
             "issues": checks.unique(state["issues"]),
             "fixes": state["fixes"],
-            "not_checked": state["rules"]["notChecked"],
+            # server 列出的最后一项是过敏原和英法一致，这个流程已经查过了。
+            "not_checked": [n for n in state["rules"]["notChecked"] if not n.startswith("过敏原")],
         }}
 
     graph = StateGraph(State)

@@ -61,5 +61,5 @@ class AzureModel:
 
 
 def create_client(endpoint, get_token):
-    """get_token 每次请求前都会被调用，所以 token 过期也不用管。没有 API key。"""
-    return AsyncOpenAI(base_url=endpoint.rstrip("/") + "/openai/v1/", api_key=get_token)
+    """get_token 每次请求前都会被调用，所以 token 过期也不用管。没有 API key。太忙时（429）自动等一会儿再试。"""
+    return AsyncOpenAI(base_url=endpoint.rstrip("/") + "/openai/v1/", api_key=get_token, max_retries=5)

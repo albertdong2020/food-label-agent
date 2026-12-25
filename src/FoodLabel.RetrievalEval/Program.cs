@@ -8,13 +8,15 @@ Console.OutputEncoding = Encoding.UTF8;
 //   （不加参数）或 keyword   关键词，调整组，列出没找到的题
 //   vector、hybrid           同上，换检索方式
 //   compare                  三种方式一起比较，调整组
-//   hybrid --validation      验证组，只显示汇总分数。选定检索方式后只跑一次
+//   加 --validation          验证组，只显示汇总分数。选定检索方式和切块大小后只跑一次
+//   加 --small               每段最多 500 字符，默认 1200
 string[] modes = ["keyword", "vector", "hybrid"];
 var validation = args.Contains("--validation");
-var commands = args.Where(a => a != "--validation").DefaultIfEmpty("keyword").ToList();
+var small = args.Contains("--small");
+var commands = args.Where(a => a is not ("--validation" or "--small")).DefaultIfEmpty("keyword").ToList();
 if (commands is not [var command] || command != "compare" && !modes.Contains(command) || command == "compare" && validation)
 {
-    Console.Error.WriteLine("参数：keyword、vector、hybrid 或 compare；验证组加 --validation，不能和 compare 一起用");
+    Console.Error.WriteLine("参数：keyword、vector、hybrid 或 compare；验证组加 --validation，不能和 compare 一起用；小切块加 --small");
     return 1;
 }
 
@@ -26,7 +28,7 @@ if (!Directory.Exists(sources) || !File.Exists(questionsFile))
     return 1;
 }
 
-const int maxLength = 1200;
+var maxLength = small ? 500 : 1200;
 const string model = "text-embedding-3-small";
 var passages = PassageBuilder.LoadFolder(sources, maxLength);
 var group = validation ? "validation" : "tuning";

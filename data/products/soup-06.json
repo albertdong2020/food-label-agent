@@ -1,0 +1,93 @@
+{
+  "product": {
+    "id": "soup-06",
+    "sku": "FK-SOUP-06",
+    "category": "soup",
+    "name": {
+      "en-CA": "Beet and ginger soup",
+      "fr-CA": "Soupe aux betteraves et au gingembre"
+    },
+    "ingredients": {
+      "en-CA": "Water, Beet purée, Carrots, Onions, Canola oil, Ginger, Salt, Lemon peel",
+      "fr-CA": "Eau, Purée de betteraves, Carottes, Oignons, Huile de canola, Gingembre, Sel, Écorce de citron"
+    },
+    "allergenStatement": {
+      "en-CA": "",
+      "fr-CA": ""
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 250,
+    "servingSizeUnit": "mL",
+    "referenceAmountItem": "T.1",
+    "referenceAmountValue": 250,
+    "referenceAmountUnit": "mL",
+    "saturatedFatGrams": 0.2,
+    "transFatGrams": 0,
+    "sugarsGrams": 17,
+    "sodiumMilligrams": 300,
+    "unroundedSodiumMilligrams": 296,
+    "calciumMilligrams": 40,
+    "frontSymbolNutrients": [
+      "Sugars"
+    ],
+    "frontClaims": {
+      "en-CA": [
+        "No sugar added"
+      ],
+      "fr-CA": [
+        "Non additionné de sucre"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "soup-06-page",
+      "pageType": "product",
+      "products": [
+        "soup-06"
+      ],
+      "title": {
+        "en-CA": "Beet and ginger soup",
+        "fr-CA": "Soupe aux betteraves et au gingembre"
+      },
+      "body": {
+        "en-CA": "Earthy beets with a bright hint of ginger and lemon. Stir in a spoonful of plain yogurt just before serving.",
+        "fr-CA": "Des betteraves au goût riche, relevées de gingembre et de citron. Ajoutez une cuillerée de yogourt nature juste avant de servir."
+      }
+    },
+    {
+      "id": "soup-06-recipe",
+      "pageType": "recipe",
+      "products": [
+        "soup-06",
+        "yogurt-06"
+      ],
+      "title": {
+        "en-CA": "Chilled beet soup",
+        "fr-CA": "Soupe froide aux betteraves"
+      },
+      "body": {
+        "en-CA": "Serves 4. Chill 1 L of beet and ginger soup for 3 hours. Pour it into 4 bowls and add 2 tablespoons of plain yogurt to each one.",
+        "fr-CA": "Donne 4 portions. Réfrigérez 1 L de soupe aux betteraves et au gingembre pendant 3 heures. Versez-la dans 4 bols et ajoutez 2 cuillères à soupe de yogourt nature dans chacun."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "soup-06-promo",
+      "product": "soup-06",
+      "channel": "social",
+      "headline": {
+        "en-CA": "Turn up the colour",
+        "fr-CA": "Mettez de la couleur"
+      },
+      "body": {
+        "en-CA": "Deep pink, gently spiced and ready in minutes.",
+        "fr-CA": "D’un rose profond, délicatement épicée et prête en quelques minutes."
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "product": "entree-05",
+  "group": "validation",
+  "allergenSources": [
+    "soy",
+    "milk"
+  ],
+  "errors": [
+    {
+      "type": "E4",
+      "rules": [
+        "A1"
+      ],
+      "source": "milk",
+      "why": "sodium caseinate（caséinate de sodium）来自牛奶，但标签没有标明。coconut milk（lait de coco）里的 milk 不是牛奶，不能算已标明。",
+      "locations": [
+        {
+          "entry": "entree-05",
+          "field": "allergenStatement",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "E5",
+      "rules": [],
+      "kind": "number",
+      "why": "加热时间，英语写 40 分钟，法语写 50 分钟。",
+      "locations": [
+        {
+          "entry": "entree-05-page",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "product": {
+    "id": "cereal-08",
+    "sku": "FK-CEREAL-08",
+    "category": "cereal",
+    "name": {
+      "en-CA": "Cocoa rice puffs",
+      "fr-CA": "Riz soufflé au cacao"
+    },
+    "ingredients": {
+      "en-CA": "Rice, Sugars (sugar), Cocoa powder, Sunflower oil, Salt, Vitamins and minerals",
+      "fr-CA": "Riz, Sucres (sucre), Poudre de cacao, Huile de tournesol, Sel, Vitamines et minéraux"
+    },
+    "allergenStatement": {
+      "en-CA": "",
+      "fr-CA": ""
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 30,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "C.3",
+    "referenceAmountValue": 30,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 0.4,
+    "transFatGrams": 0,
+    "sugarsGrams": 14,
+    "sodiumMilligrams": 120,
+    "unroundedSodiumMilligrams": 121,
+    "calciumMilligrams": 10,
+    "frontSymbolNutrients": [
+      "Sugars"
+    ],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "cereal-08-page",
+      "pageType": "product",
+      "products": [
+        "cereal-08"
+      ],
+      "title": {
+        "en-CA": "Cocoa rice puffs",
+        "fr-CA": "Riz soufflé au cacao"
+      },
+      "body": {
+        "en-CA": "Puffed rice coated in cocoa. One serving is 1 cup (30 g). Watch the milk turn to chocolate as you eat.",
+        "fr-CA": "Du riz soufflé enrobé de cacao. Une portion équivaut à 1 tasse (30 g). Regardez le lait prendre un goût de chocolat pendant que vous mangez."
+      }
+    },
+    {
+      "id": "cereal-08-recipe",
+      "pageType": "recipe",
+      "products": [
+        "cereal-08"
+      ],
+      "title": {
+        "en-CA": "No-bake cocoa squares",
+        "fr-CA": "Carrés au cacao sans cuisson"
+      },
+      "body": {
+        "en-CA": "Makes 12 squares. Melt 3 tablespoons of butter with 200 g of marshmallows. Stir in 5 cups of cocoa rice puffs. Press into a pan and chill for 1 hour before cutting.",
+        "fr-CA": "Donne 12 carrés. Faites fondre 3 cuillères à soupe de beurre avec 200 g de guimauves. Incorporez 5 tasses de riz soufflé au cacao. Pressez dans un moule et réfrigérez pendant 1 heure avant de couper."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "cereal-08-promo",
+      "product": "cereal-08",
+      "channel": "store",
+      "headline": {
+        "en-CA": "A weekend treat",
+        "fr-CA": "Un plaisir de fin de semaine"
+      },
+      "body": {
+        "en-CA": "Cocoa rice puffs, for slow Saturday mornings.",
+        "fr-CA": "Du riz soufflé au cacao, pour les samedis matin tranquilles."
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "product": "cereal-02",
+  "group": "tuning",
+  "allergenSources": [],
+  "errors": [
+    {
+      "type": "E1",
+      "rules": [
+        "R1",
+        "R2",
+        "R4",
+        "R6"
+      ],
+      "why": "参考量 30 g，门槛是 10%。糖 12 g 是每日值的 12%，正面应该有糖的标志。",
+      "locations": [
+        {
+          "entry": "cereal-02",
+          "field": "frontSymbolNutrients"
+        }
+      ]
+    }
+  ]
+}

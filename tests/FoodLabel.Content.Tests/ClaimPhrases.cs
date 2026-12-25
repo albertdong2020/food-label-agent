@@ -4,10 +4,10 @@ using FoodLabel.Rules;
 namespace FoodLabel.Content.Tests;
 
 /// <summary>
-/// 官方表第 31 至 36 项的措辞，用来检查我们自己写的数据。这不是 agent 认宣传语的方法。
+/// 官方表里钠（第 31 至 36 项）和糖（第 37、37.1、40 项）的措辞，用来检查我们自己写的数据。这不是 agent 认宣传语的方法。
 /// 不包括带数字的措辞（例如 "contains only (number) mg of sodium per serving"），数据里不要用。
 /// </summary>
-internal static class SodiumClaimPhrases
+internal static class ClaimPhrases
 {
     public static readonly (ClaimSubject Subject, string[] English, string[] French)[] Clear =
     [
@@ -25,14 +25,25 @@ internal static class SodiumClaimPhrases
             ["non additionné de sel", "sans sel ajouté", "aucune addition de sel", "non salé", "aucun sel ajouté", "non additionné de sodium", "sans sodium ajouté", "aucun sodium ajouté"]),
         (ClaimSubject.LightlySalted,
             ["lightly salted", "salted lightly"],
-            ["légèrement salé", "salé légèrement"])
+            ["légèrement salé", "salé légèrement"]),
+        (ClaimSubject.FreeOfSugars,
+            ["sugar-free", "free of sugar", "no sugar", "without sugar", "contains no sugar", "sugarless"],
+            ["sans sucre", "aucun sucre", "ne contient pas de sucre"]),
+        (ClaimSubject.LowInSugars,
+            ["low sugar", "low in sugar", "little sugar"],
+            ["faible teneur en sucre", "pauvre en sucre", "peu de sucre"]),
+        (ClaimSubject.NoAddedSugars,
+            ["no sugar added", "no added sugar", "without added sugar"],
+            ["non additionné de sucre", "sans sucre ajouté", "aucune addition de sucre"])
     ];
 
-    /// <summary>同时属于第 33 项和第 34 项，只看文字分不清。</summary>
+    /// <summary>同时属于"减少"和"较低"两项（第 33、34 项，或第 38、39 项），只看文字分不清。</summary>
     public static readonly (string[] English, string[] French) Ambiguous =
     (
-        ["less sodium", "lower sodium", "lower in sodium", "less salt", "lower salt", "lower in salt"],
-        ["moins de sodium", "teneur plus faible en sodium", "plus pauvre en sodium", "moins de sel", "moins salé", "teneur plus faible en sel", "plus pauvre en sel"]
+        ["less sodium", "lower sodium", "lower in sodium", "less salt", "lower salt", "lower in salt",
+            "less sugar", "lower sugar", "lower in sugar"],
+        ["moins de sodium", "teneur plus faible en sodium", "plus pauvre en sodium", "moins de sel", "moins salé", "teneur plus faible en sel", "plus pauvre en sel",
+            "moins de sucre", "moins sucré", "teneur plus faible en sucre", "plus pauvre en sucre"]
     );
 
     public static IReadOnlyList<ClaimSubject> Find(string text, bool french)

@@ -1,0 +1,26 @@
+{
+  "product": "yogurt-03",
+  "group": "validation",
+  "allergenSources": [
+    "milk"
+  ],
+  "errors": [
+    {
+      "type": "E2",
+      "rules": [
+        "C1"
+      ],
+      "why": "每份的钠 56 mg，没有低于 5 mg，不能写 sodium-free。",
+      "locations": [
+        {
+          "entry": "yogurt-03",
+          "field": "frontClaims",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ]
+}

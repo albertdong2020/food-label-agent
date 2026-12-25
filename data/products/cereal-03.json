@@ -1,0 +1,77 @@
+{
+  "product": {
+    "id": "cereal-03",
+    "sku": "FK-CEREAL-03",
+    "category": "cereal",
+    "name": {
+      "en-CA": "Toasted rice crisps",
+      "fr-CA": "Croustilles de riz grillées"
+    },
+    "ingredients": {
+      "en-CA": "Rice, Sugars (sugar), Salt, Vitamins and minerals",
+      "fr-CA": "Riz, Sucres (sucre), Sel, Vitamines et minéraux"
+    },
+    "allergenStatement": {
+      "en-CA": "",
+      "fr-CA": ""
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 28,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "C.3",
+    "referenceAmountValue": 30,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 0,
+    "transFatGrams": 0,
+    "sugarsGrams": 3,
+    "sodiumMilligrams": 240,
+    "unroundedSodiumMilligrams": 238,
+    "calciumMilligrams": 0,
+    "frontSymbolNutrients": [
+      "Sodium"
+    ],
+    "frontClaims": {
+      "en-CA": [
+        "Low sodium"
+      ],
+      "fr-CA": [
+        "Faible teneur en sodium"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "cereal-03-page",
+      "pageType": "product",
+      "products": [
+        "cereal-03"
+      ],
+      "title": {
+        "en-CA": "Toasted rice crisps",
+        "fr-CA": "Croustilles de riz grillées"
+      },
+      "body": {
+        "en-CA": "Airy toasted rice that stays crisp in milk. One serving is 1 cup (28 g). Close the inner bag and store the box in a cool, dry place.",
+        "fr-CA": "Du riz grillé soufflé qui reste croustillant dans le lait. Une portion équivaut à 1 tasse (28 g). Fermez le sac intérieur et conservez la boîte au réfrigérateur."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "cereal-03-promo",
+      "product": "cereal-03",
+      "channel": "store",
+      "headline": {
+        "en-CA": "Snap and crunch",
+        "fr-CA": "Ça craque sous la dent"
+      },
+      "body": {
+        "en-CA": "Toasted rice crisps for breakfast or baking.",
+        "fr-CA": "Des croustilles de riz grillées pour le déjeuner ou la pâtisserie."
+      }
+    }
+  ]
+}

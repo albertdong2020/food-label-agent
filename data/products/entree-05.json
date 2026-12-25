@@ -1,0 +1,71 @@
+{
+  "product": {
+    "id": "entree-05",
+    "sku": "FK-ENTREE-05",
+    "category": "frozenEntree",
+    "name": {
+      "en-CA": "Coconut vegetable curry with rice",
+      "fr-CA": "Cari de légumes à la noix de coco et riz"
+    },
+    "ingredients": {
+      "en-CA": "Cooked rice, Coconut milk (coconut extract, water, sodium caseinate), Tofu (water, soybeans), Carrots, Green peas, Onions, Curry powder, Salt",
+      "fr-CA": "Riz cuit, Lait de coco (extrait de noix de coco, eau, caséinate de sodium), Tofu (eau, soja), Carottes, Pois verts, Oignons, Poudre de cari, Sel"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Soy",
+      "fr-CA": "Contient : Soja"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": true,
+    "isPrepackagedMeal": true,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 300,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "N.1",
+    "referenceAmountValue": 300,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 5,
+    "transFatGrams": 0,
+    "sugarsGrams": 6,
+    "sodiumMilligrams": 560,
+    "unroundedSodiumMilligrams": 562,
+    "calciumMilligrams": 60,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "entree-05-page",
+      "pageType": "product",
+      "products": [
+        "entree-05"
+      ],
+      "title": {
+        "en-CA": "Coconut vegetable curry with rice",
+        "fr-CA": "Cari de légumes à la noix de coco et riz"
+      },
+      "body": {
+        "en-CA": "A mild coconut curry with tofu, carrots and peas. One 300 g tray serves one person. Heat it in the oven at 375°F (190°C) for 40 minutes.",
+        "fr-CA": "Un cari doux à la noix de coco avec du tofu, des carottes et des pois. Une barquette de 300 g sert une personne. Chauffez-la au four à 375 °F (190 °C) pendant 50 minutes."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "entree-05-promo",
+      "product": "entree-05",
+      "channel": "store",
+      "headline": {
+        "en-CA": "Curry night, made easy",
+        "fr-CA": "Une soirée cari toute simple"
+      },
+      "body": {
+        "en-CA": "Coconut, tofu and a gentle spice.",
+        "fr-CA": "De la noix de coco, du tofu et des épices douces."
+      }
+    }
+  ]
+}

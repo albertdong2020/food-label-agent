@@ -1,0 +1,77 @@
+{
+  "product": {
+    "id": "soup-04",
+    "sku": "FK-SOUP-04",
+    "category": "soup",
+    "name": {
+      "en-CA": "French onion soup",
+      "fr-CA": "Soupe à l’oignon"
+    },
+    "ingredients": {
+      "en-CA": "Water, Onions, Croutons (wheat flour, water, yeast, salt), Gruyère cheese (milk), Canola oil, Salt, Spices",
+      "fr-CA": "Eau, Oignons, Croûtons (farine de blé, eau, levure, sel), Fromage gruyère (lait), Huile de canola, Sel, Épices"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Wheat, Milk",
+      "fr-CA": "Contient : Blé, Lait"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 250,
+    "servingSizeUnit": "mL",
+    "referenceAmountItem": "T.1",
+    "referenceAmountValue": 250,
+    "referenceAmountUnit": "mL",
+    "saturatedFatGrams": 1.5,
+    "transFatGrams": 0,
+    "sugarsGrams": 6,
+    "sodiumMilligrams": 860,
+    "unroundedSodiumMilligrams": 864,
+    "calciumMilligrams": 80,
+    "frontSymbolNutrients": [
+      "Sodium"
+    ],
+    "frontClaims": {
+      "en-CA": [
+        "Low in sodium"
+      ],
+      "fr-CA": [
+        "Pauvre en sodium"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "soup-04-page",
+      "pageType": "product",
+      "products": [
+        "soup-04"
+      ],
+      "title": {
+        "en-CA": "French onion soup",
+        "fr-CA": "Soupe à l’oignon"
+      },
+      "body": {
+        "en-CA": "Slow-cooked onions in a rich broth with croutons and gruyère. This soup is ready to serve, so do not add water. Heat and enjoy.",
+        "fr-CA": "Des oignons cuits lentement dans un bouillon riche, avec des croûtons et du gruyère. Cette soupe est concentrée : ajoutez une boîte d’eau. Réchauffez et savourez."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "soup-04-promo",
+      "product": "soup-04",
+      "channel": "social",
+      "headline": {
+        "en-CA": "Bistro night at home",
+        "fr-CA": "Soirée bistro à la maison"
+      },
+      "body": {
+        "en-CA": "Put on some music and let the onions do the rest.",
+        "fr-CA": "Mettez de la musique et laissez les oignons faire le reste."
+      }
+    }
+  ]
+}

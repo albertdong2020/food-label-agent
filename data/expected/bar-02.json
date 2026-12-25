@@ -1,0 +1,25 @@
+{
+  "product": "bar-02",
+  "group": "tuning",
+  "allergenSources": [
+    "oats"
+  ],
+  "errors": [
+    {
+      "type": "E1",
+      "rules": [
+        "R1",
+        "R2",
+        "R4",
+        "R6"
+      ],
+      "why": "没有馅或涂层的棒，参考量 30 g，门槛是 10%。糖 10 g 是每日值的 10%，正好达到门槛，正面应该有糖的标志。",
+      "locations": [
+        {
+          "entry": "bar-02",
+          "field": "frontSymbolNutrients"
+        }
+      ]
+    }
+  ]
+}

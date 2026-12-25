@@ -1,0 +1,73 @@
+{
+  "product": {
+    "id": "yogurt-04",
+    "sku": "FK-YOGURT-04",
+    "category": "yogurt",
+    "name": {
+      "en-CA": "Cookies and cream yogurt",
+      "fr-CA": "Yogourt biscuits et crème"
+    },
+    "ingredients": {
+      "en-CA": "Milk, Cream, Sugars (sugar), Cookie crumbs (enriched flour, sugars (sugar), canola oil, cocoa powder, salt), Bacterial cultures",
+      "fr-CA": "Lait, Crème, Sucres (sucre), Miettes de biscuits (farine enrichie, sucres (sucre), huile de canola, poudre de cacao, sel), Cultures bactériennes"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Milk",
+      "fr-CA": "Contient : Lait"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 115,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "D.15",
+    "referenceAmountValue": 115,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 2.5,
+    "transFatGrams": 0.1,
+    "sugarsGrams": 18,
+    "sodiumMilligrams": 85,
+    "unroundedSodiumMilligrams": 86,
+    "calciumMilligrams": 150,
+    "frontSymbolNutrients": [
+      "Sugars"
+    ],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "yogurt-04-page",
+      "pageType": "product",
+      "products": [
+        "yogurt-04"
+      ],
+      "title": {
+        "en-CA": "Cookies and cream yogurt",
+        "fr-CA": "Yogourt biscuits et crème"
+      },
+      "body": {
+        "en-CA": "Vanilla yogurt with chocolate cookie crumbs. Each container holds 115 g. Stir it up or dig straight down.",
+        "fr-CA": "Du yogourt à la vanille avec des miettes de biscuits au chocolat. Chaque pot contient 115 g. Mélangez-le ou plongez directement la cuillère."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "yogurt-04-promo",
+      "product": "yogurt-04",
+      "channel": "store",
+      "headline": {
+        "en-CA": "Dessert, but make it yogurt",
+        "fr-CA": "Un dessert en version yogourt"
+      },
+      "body": {
+        "en-CA": "Cookies and cream, now in the dairy aisle.",
+        "fr-CA": "Biscuits et crème, maintenant dans l’allée des produits laitiers."
+      }
+    }
+  ]
+}

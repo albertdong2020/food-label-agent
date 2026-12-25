@@ -1,0 +1,27 @@
+{
+  "product": "bar-03",
+  "group": "validation",
+  "allergenSources": [
+    "peanuts",
+    "milk",
+    "oats"
+  ],
+  "errors": [
+    {
+      "type": "E1",
+      "rules": [
+        "R1",
+        "R2",
+        "R4",
+        "R6"
+      ],
+      "why": "饱和脂肪 4 g 是每日值的 20%，达到 15%，正面应该有饱和脂肪的标志。",
+      "locations": [
+        {
+          "entry": "bar-03",
+          "field": "frontSymbolNutrients"
+        }
+      ]
+    }
+  ]
+}

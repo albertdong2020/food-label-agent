@@ -1,0 +1,71 @@
+{
+  "product": {
+    "id": "yogurt-02",
+    "sku": "FK-YOGURT-02",
+    "category": "yogurt",
+    "name": {
+      "en-CA": "Vanilla yogurt",
+      "fr-CA": "Yogourt à la vanille"
+    },
+    "ingredients": {
+      "en-CA": "Milk, Sugars (sugar), Cream, Vanilla extract, Bacterial cultures",
+      "fr-CA": "Lait, Sucres (sucre), Crème, Extrait de vanille, Cultures bactériennes"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Milk",
+      "fr-CA": "Contient : Lait"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 115,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "D.15",
+    "referenceAmountValue": 115,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 2,
+    "transFatGrams": 0.1,
+    "sugarsGrams": 19,
+    "sodiumMilligrams": 70,
+    "unroundedSodiumMilligrams": 68,
+    "calciumMilligrams": 200,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "yogurt-02-page",
+      "pageType": "product",
+      "products": [
+        "yogurt-02"
+      ],
+      "title": {
+        "en-CA": "Vanilla yogurt",
+        "fr-CA": "Yogourt à la vanille"
+      },
+      "body": {
+        "en-CA": "Smooth yogurt with real vanilla. Each container holds 115 g. Once opened, eat it within 5 days.",
+        "fr-CA": "Un yogourt onctueux à la vraie vanille. Chaque pot contient 115 g. Une fois ouvert, consommez-le dans les 15 jours."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "yogurt-02-promo",
+      "product": "yogurt-02",
+      "channel": "social",
+      "headline": {
+        "en-CA": "Plain? Never.",
+        "fr-CA": "Ordinaire? Jamais."
+      },
+      "body": {
+        "en-CA": "Vanilla yogurt goes with everything. What is on yours?",
+        "fr-CA": "Le yogourt à la vanille va avec tout. Que mettez-vous sur le vôtre?"
+      }
+    }
+  ]
+}

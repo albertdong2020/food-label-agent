@@ -1,0 +1,90 @@
+{
+  "product": {
+    "id": "cereal-04",
+    "sku": "FK-CEREAL-04",
+    "category": "cereal",
+    "name": {
+      "en-CA": "Corn squares",
+      "fr-CA": "Carrés de maïs"
+    },
+    "ingredients": {
+      "en-CA": "Whole grain corn, Corn flour, Sugars (sugar), Salt, Vitamins and minerals",
+      "fr-CA": "Maïs à grains entiers, Farine de maïs, Sucres (sucre), Sel, Vitamines et minéraux"
+    },
+    "allergenStatement": {
+      "en-CA": "",
+      "fr-CA": ""
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 30,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "C.3",
+    "referenceAmountValue": 30,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 0.1,
+    "transFatGrams": 0,
+    "sugarsGrams": 4,
+    "sodiumMilligrams": 100,
+    "unroundedSodiumMilligrams": 102,
+    "calciumMilligrams": 10,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [
+        "Low in sodium"
+      ],
+      "fr-CA": [
+        "Faible teneur en sodium"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "cereal-04-page",
+      "pageType": "product",
+      "products": [
+        "cereal-04"
+      ],
+      "title": {
+        "en-CA": "Corn squares",
+        "fr-CA": "Carrés de maïs"
+      },
+      "body": {
+        "en-CA": "Woven corn squares that hold up in milk or in a snack mix. One serving is 1 cup (30 g). They are low in sodium, so go ahead and add your own seasoning.",
+        "fr-CA": "Des carrés de maïs tressés qui se tiennent bien dans le lait ou dans un mélange à grignoter. Une portion équivaut à 1 tasse (30 g). Leur faible teneur en sodium vous laisse choisir l’assaisonnement."
+      }
+    },
+    {
+      "id": "cereal-04-recipe",
+      "pageType": "recipe",
+      "products": [
+        "cereal-04"
+      ],
+      "title": {
+        "en-CA": "Savoury snack mix",
+        "fr-CA": "Mélange à grignoter salé"
+      },
+      "body": {
+        "en-CA": "Makes 8 portions. Toss 4 cups of corn squares with 2 tablespoons of melted butter and 1 teaspoon of paprika. Bake at 300°F (150°C) for 20 minutes, then let the mix cool.",
+        "fr-CA": "Donne 8 portions. Mélangez 4 tasses de carrés de maïs avec 2 cuillères à soupe de beurre fondu et 1 cuillère à thé de paprika. Cuisez au four à 300 °F (150 °C) pendant 20 minutes, puis laissez refroidir."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "cereal-04-promo",
+      "product": "cereal-04",
+      "channel": "newsletter",
+      "headline": {
+        "en-CA": "Breakfast or snack mix?",
+        "fr-CA": "Déjeuner ou mélange à grignoter?"
+      },
+      "body": {
+        "en-CA": "Corn squares do both. Tell us how you like them.",
+        "fr-CA": "Les carrés de maïs font les deux. Dites-nous comment vous les aimez."
+      }
+    }
+  ]
+}

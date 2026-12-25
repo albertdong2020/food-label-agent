@@ -1,0 +1,71 @@
+{
+  "product": {
+    "id": "bar-02",
+    "sku": "FK-BAR-02",
+    "category": "snackBar",
+    "name": {
+      "en-CA": "Raisin oat bar",
+      "fr-CA": "Barre d’avoine aux raisins"
+    },
+    "ingredients": {
+      "en-CA": "Rolled oats, Raisins, Sugars (glucose syrup), Sunflower oil, Cinnamon, Salt",
+      "fr-CA": "Flocons d’avoine, Raisins secs, Sucres (sirop de glucose), Huile de tournesol, Cannelle, Sel"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Oats",
+      "fr-CA": "Contient : Avoine"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 30,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "A.19",
+    "referenceAmountValue": 30,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 1,
+    "transFatGrams": 0,
+    "sugarsGrams": 10,
+    "sodiumMilligrams": 60,
+    "unroundedSodiumMilligrams": 62,
+    "calciumMilligrams": 20,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "bar-02-page",
+      "pageType": "product",
+      "products": [
+        "bar-02"
+      ],
+      "title": {
+        "en-CA": "Raisin oat bar",
+        "fr-CA": "Barre d’avoine aux raisins"
+      },
+      "body": {
+        "en-CA": "Plump raisins and rolled oats, baked until golden. Each bar weighs 30 g. Keep one in your desk for later.",
+        "fr-CA": "Des raisins moelleux et des flocons d’avoine, cuits jusqu’à ce qu’ils soient dorés. Chaque barre pèse 30 g. Gardez-en une dans votre bureau pour plus tard."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "bar-02-promo",
+      "product": "bar-02",
+      "channel": "store",
+      "headline": {
+        "en-CA": "A classic, baked golden",
+        "fr-CA": "Un classique bien doré"
+      },
+      "body": {
+        "en-CA": "Oats, raisins and a little cinnamon.",
+        "fr-CA": "De l’avoine, des raisins et un peu de cannelle."
+      }
+    }
+  ]
+}

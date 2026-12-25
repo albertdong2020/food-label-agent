@@ -1,0 +1,28 @@
+{
+  "product": "bar-04",
+  "group": "tuning",
+  "allergenSources": [
+    "oats",
+    "sesame"
+  ],
+  "errors": [
+    {
+      "type": "E4",
+      "rules": [
+        "A1"
+      ],
+      "source": "sesame",
+      "why": "tahini 是芝麻酱，但标签没有写 sesame 或 sésame。",
+      "locations": [
+        {
+          "entry": "bar-04",
+          "field": "allergenStatement",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ]
+}

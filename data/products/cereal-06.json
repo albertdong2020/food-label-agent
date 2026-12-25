@@ -1,0 +1,86 @@
+{
+  "product": {
+    "id": "cereal-06",
+    "sku": "FK-CEREAL-06",
+    "category": "cereal",
+    "name": {
+      "en-CA": "Cinnamon wheat crisps",
+      "fr-CA": "Croustilles de blé à la cannelle"
+    },
+    "ingredients": {
+      "en-CA": "Whole grain wheat, Sugars (sugar), Canola oil, Cinnamon, Salt",
+      "fr-CA": "Blé à grains entiers, Sucres (sucre), Huile de canola, Cannelle, Sel"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Wheat",
+      "fr-CA": "Contient : Blé"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 30,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "C.3",
+    "referenceAmountValue": 30,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 0.2,
+    "transFatGrams": 0,
+    "sugarsGrams": 9,
+    "sodiumMilligrams": 210,
+    "unroundedSodiumMilligrams": 211,
+    "calciumMilligrams": 10,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "cereal-06-page",
+      "pageType": "product",
+      "products": [
+        "cereal-06"
+      ],
+      "title": {
+        "en-CA": "Cinnamon wheat crisps",
+        "fr-CA": "Croustilles de blé à la cannelle"
+      },
+      "body": {
+        "en-CA": "Crunchy squares of whole grain wheat dusted with cinnamon. One serving is 1 cup (30 g). The milk left in the bowl is the best part.",
+        "fr-CA": "Des carrés croquants de blé à grains entiers saupoudrés de cannelle. Une portion équivaut à 1 tasse (30 g). Le lait qui reste au fond du bol est la meilleure partie."
+      }
+    },
+    {
+      "id": "cereal-06-recipe",
+      "pageType": "recipe",
+      "products": [
+        "cereal-06"
+      ],
+      "title": {
+        "en-CA": "Cinnamon apple crumble",
+        "fr-CA": "Croustade aux pommes et à la cannelle"
+      },
+      "body": {
+        "en-CA": "Serves 6. Slice 5 apples into a baking dish. Crush 2 cups of cinnamon wheat crisps, mix with 60 g of melted butter and spread on top. Bake at 350°F (175°C) for 35 minutes.",
+        "fr-CA": "Donne 6 portions. Tranchez 5 pommes dans un plat de cuisson. Écrasez 2 tasses de croustilles de blé à la cannelle, mélangez-les avec 60 g de beurre fondu et étalez sur le dessus. Cuisez au four à 350 °F (175 °C) pendant 35 minutes."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "cereal-06-promo",
+      "product": "cereal-06",
+      "channel": "social",
+      "headline": {
+        "en-CA": "Cinnamon mornings",
+        "fr-CA": "Des matins à la cannelle"
+      },
+      "body": {
+        "en-CA": "One bowl, two spoons. Who are you sharing with?",
+        "fr-CA": "Un bol, deux cuillères. Avec qui le partagez-vous?"
+      }
+    }
+  ]
+}

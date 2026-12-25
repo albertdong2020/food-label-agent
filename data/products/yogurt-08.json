@@ -1,0 +1,71 @@
+{
+  "product": {
+    "id": "yogurt-08",
+    "sku": "FK-YOGURT-08",
+    "category": "yogurt",
+    "name": {
+      "en-CA": "Mango yogurt",
+      "fr-CA": "Yogourt à la mangue"
+    },
+    "ingredients": {
+      "en-CA": "Milk, Cream, Mangoes, Skim milk powder, Bacterial cultures",
+      "fr-CA": "Lait, Crème, Mangues, Poudre de lait écrémé, Cultures bactériennes"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Milk",
+      "fr-CA": "Contient : Lait"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 115,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "D.15",
+    "referenceAmountValue": 115,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 3,
+    "transFatGrams": 0.1,
+    "sugarsGrams": 15,
+    "sodiumMilligrams": 65,
+    "unroundedSodiumMilligrams": 66,
+    "calciumMilligrams": 200,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "yogurt-08-page",
+      "pageType": "product",
+      "products": [
+        "yogurt-08"
+      ],
+      "title": {
+        "en-CA": "Mango yogurt",
+        "fr-CA": "Yogourt à la mangue"
+      },
+      "body": {
+        "en-CA": "Creamy yogurt with chunks of ripe mango. Each container holds 115 g. Freeze it for 2 hours for a cool snack.",
+        "fr-CA": "Un yogourt crémeux avec des morceaux de mangue mûre. Chaque pot contient 115 g. Congelez-le pendant 2 heures pour une collation bien fraîche."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "yogurt-08-promo",
+      "product": "yogurt-08",
+      "channel": "social",
+      "headline": {
+        "en-CA": "Mango, meet spoon",
+        "fr-CA": "La mangue rencontre la cuillère"
+      },
+      "body": {
+        "en-CA": "Ripe fruit and creamy yogurt in every bite.",
+        "fr-CA": "Des fruits mûrs et du yogourt crémeux à chaque bouchée."
+      }
+    }
+  ]
+}

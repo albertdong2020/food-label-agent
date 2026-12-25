@@ -1,0 +1,77 @@
+{
+  "product": {
+    "id": "entree-03",
+    "sku": "FK-ENTREE-03",
+    "category": "frozenEntree",
+    "name": {
+      "en-CA": "Beef and vegetable stew",
+      "fr-CA": "Ragoût de bœuf et de légumes"
+    },
+    "ingredients": {
+      "en-CA": "Beef, Potatoes, Water, Carrots, Peas, Onions, Wheat flour, Salt, Thyme",
+      "fr-CA": "Bœuf, Pommes de terre, Eau, Carottes, Pois, Oignons, Farine de blé, Sel, Thym"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Wheat",
+      "fr-CA": "Contient : Blé"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": true,
+    "isPrepackagedMeal": true,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 300,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "N.1",
+    "referenceAmountValue": 300,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 3,
+    "transFatGrams": 0.2,
+    "sugarsGrams": 6,
+    "sodiumMilligrams": 900,
+    "unroundedSodiumMilligrams": 898,
+    "calciumMilligrams": 40,
+    "frontSymbolNutrients": [
+      "Sodium"
+    ],
+    "frontClaims": {
+      "en-CA": [
+        "Low in sodium"
+      ],
+      "fr-CA": [
+        "Pauvre en sodium"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "entree-03-page",
+      "pageType": "product",
+      "products": [
+        "entree-03"
+      ],
+      "title": {
+        "en-CA": "Beef and vegetable stew",
+        "fr-CA": "Ragoût de bœuf et de légumes"
+      },
+      "body": {
+        "en-CA": "Slow-cooked beef with potatoes, carrots and peas. One 300 g tray serves one person. The tray is not suitable for the microwave, so heat it in the oven.",
+        "fr-CA": "Du bœuf cuit lentement avec des pommes de terre, des carottes et des pois. Une barquette de 300 g sert une personne. La barquette convient au micro-ondes : chauffez-la directement."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "entree-03-promo",
+      "product": "entree-03",
+      "channel": "newsletter",
+      "headline": {
+        "en-CA": "Stew without the wait",
+        "fr-CA": "Un ragoût sans l’attente"
+      },
+      "body": {
+        "en-CA": "We did the slow cooking. You do the eating.",
+        "fr-CA": "Nous avons fait la cuisson lente. À vous de déguster."
+      }
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "product": {
+    "id": "cereal-02",
+    "sku": "FK-CEREAL-02",
+    "category": "cereal",
+    "name": {
+      "en-CA": "Honey corn crisps",
+      "fr-CA": "Croustilles de maïs au miel"
+    },
+    "ingredients": {
+      "en-CA": "Corn flour, Sugars (sugar, honey), Salt, Sunflower oil, Vitamins and minerals",
+      "fr-CA": "Farine de maïs, Sucres (sucre, miel), Sel, Huile de tournesol, Vitamines et minéraux"
+    },
+    "allergenStatement": {
+      "en-CA": "",
+      "fr-CA": ""
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 30,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "C.3",
+    "referenceAmountValue": 30,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 0.1,
+    "transFatGrams": 0,
+    "sugarsGrams": 12,
+    "sodiumMilligrams": 150,
+    "unroundedSodiumMilligrams": 152,
+    "calciumMilligrams": 10,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "cereal-02-page",
+      "pageType": "product",
+      "products": [
+        "cereal-02"
+      ],
+      "title": {
+        "en-CA": "Honey corn crisps",
+        "fr-CA": "Croustilles de maïs au miel"
+      },
+      "body": {
+        "en-CA": "Golden corn crisps with a thin honey glaze. One serving is 1 cup (30 g). Add milk and eat them while they crackle.",
+        "fr-CA": "Des croustilles de maïs dorées, finement glacées au miel. Une portion équivaut à 1 tasse (30 g). Ajoutez du lait et mangez-les pendant qu’elles crépitent."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "cereal-02-promo",
+      "product": "cereal-02",
+      "channel": "social",
+      "headline": {
+        "en-CA": "Hear that crunch?",
+        "fr-CA": "Entendez-vous ce croquant?"
+      },
+      "body": {
+        "en-CA": "Our honey corn crisps are back on the shelf.",
+        "fr-CA": "Nos croustilles de maïs au miel sont de retour en magasin."
+      }
+    }
+  ]
+}

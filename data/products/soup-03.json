@@ -1,0 +1,71 @@
+{
+  "product": {
+    "id": "soup-03",
+    "sku": "FK-SOUP-03",
+    "category": "soup",
+    "name": {
+      "en-CA": "Chicken and couscous soup",
+      "fr-CA": "Soupe au poulet et au couscous"
+    },
+    "ingredients": {
+      "en-CA": "Water, Chicken, Carrots, Couscous, Celery, Onions, Butter (milk), Salt, Spices",
+      "fr-CA": "Eau, Poulet, Carottes, Couscous, Céleri, Oignons, Beurre (lait), Sel, Épices"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Milk",
+      "fr-CA": "Contient : Lait"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 250,
+    "servingSizeUnit": "mL",
+    "referenceAmountItem": "T.1",
+    "referenceAmountValue": 250,
+    "referenceAmountUnit": "mL",
+    "saturatedFatGrams": 1,
+    "transFatGrams": 0,
+    "sugarsGrams": 4,
+    "sodiumMilligrams": 340,
+    "unroundedSodiumMilligrams": 342,
+    "calciumMilligrams": 30,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "soup-03-page",
+      "pageType": "product",
+      "products": [
+        "soup-03"
+      ],
+      "title": {
+        "en-CA": "Chicken and couscous soup",
+        "fr-CA": "Soupe au poulet et au couscous"
+      },
+      "body": {
+        "en-CA": "Pieces of chicken, carrots and fluffy couscous in a clear broth. Pour it into a pot, heat for 4 minutes and serve.",
+        "fr-CA": "Des morceaux de poulet, des carottes et du couscous moelleux dans un bouillon clair. Versez-la dans une casserole, chauffez pendant 4 minutes et servez."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "soup-03-promo",
+      "product": "soup-03",
+      "channel": "store",
+      "headline": {
+        "en-CA": "Lunch, sorted",
+        "fr-CA": "Le dîner est réglé"
+      },
+      "body": {
+        "en-CA": "A hearty chicken soup for busy days. Look for it in the soup aisle.",
+        "fr-CA": "Une soupe au poulet consistante pour les journées chargées. Cherchez-la dans l’allée des soupes."
+      }
+    }
+  ]
+}

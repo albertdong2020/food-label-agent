@@ -1,0 +1,35 @@
+{
+  "product": "entree-04",
+  "group": "validation",
+  "allergenSources": [
+    "wheat",
+    "milk"
+  ],
+  "errors": [
+    {
+      "type": "E2",
+      "rules": [
+        "C2"
+      ],
+      "why": "预包装餐按每 100 g 算：钠 239 mg，超过 140 mg。宣传语不在正面，只在网页和宣传文案里，条件同样适用。",
+      "locations": [
+        {
+          "entry": "entree-04-page",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        },
+        {
+          "entry": "entree-04-promo",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ]
+}

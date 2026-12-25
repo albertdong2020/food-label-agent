@@ -1,0 +1,28 @@
+{
+  "product": "cereal-05",
+  "group": "validation",
+  "allergenSources": [
+    "wheat",
+    "barley"
+  ],
+  "errors": [
+    {
+      "type": "E4",
+      "rules": [
+        "A1"
+      ],
+      "source": "wheat",
+      "why": "spelt（épeautre）是小麦的一种，但标签没有写 wheat 或 blé。",
+      "locations": [
+        {
+          "entry": "cereal-05",
+          "field": "allergenStatement",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ]
+}

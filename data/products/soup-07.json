@@ -1,0 +1,86 @@
+{
+  "product": {
+    "id": "soup-07",
+    "sku": "FK-SOUP-07",
+    "category": "soup",
+    "name": {
+      "en-CA": "Red lentil soup",
+      "fr-CA": "Soupe aux lentilles rouges"
+    },
+    "ingredients": {
+      "en-CA": "Water, Red lentils, Tomatoes, Onions, Canola oil, Salt, Cumin, Turmeric",
+      "fr-CA": "Eau, Lentilles rouges, Tomates, Oignons, Huile de canola, Sel, Cumin, Curcuma"
+    },
+    "allergenStatement": {
+      "en-CA": "",
+      "fr-CA": ""
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 250,
+    "servingSizeUnit": "mL",
+    "referenceAmountItem": "T.1",
+    "referenceAmountValue": 250,
+    "referenceAmountUnit": "mL",
+    "saturatedFatGrams": 0.2,
+    "transFatGrams": 0,
+    "sugarsGrams": 4,
+    "sodiumMilligrams": 330,
+    "unroundedSodiumMilligrams": 333,
+    "calciumMilligrams": 40,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "soup-07-page",
+      "pageType": "product",
+      "products": [
+        "soup-07"
+      ],
+      "title": {
+        "en-CA": "Red lentil soup",
+        "fr-CA": "Soupe aux lentilles rouges"
+      },
+      "body": {
+        "en-CA": "Red lentils simmered with tomato, cumin and turmeric. Thick enough to eat with a fork, or thin it with a little hot water.",
+        "fr-CA": "Des lentilles rouges mijotées avec des tomates, du cumin et du curcuma. Assez épaisse pour être mangée à la fourchette, ou à allonger avec un peu d’eau chaude."
+      }
+    },
+    {
+      "id": "soup-07-recipe",
+      "pageType": "recipe",
+      "products": [
+        "soup-07"
+      ],
+      "title": {
+        "en-CA": "Lentil soup with toasted pita",
+        "fr-CA": "Soupe aux lentilles et pita grillé"
+      },
+      "body": {
+        "en-CA": "Serves 2. Heat 500 mL of red lentil soup in a pot. Cut 1 pita into wedges and toast them for 5 minutes. Serve the soup with the warm pita on the side.",
+        "fr-CA": "Donne 2 portions. Chauffez 500 mL de soupe aux lentilles rouges dans une casserole. Coupez 1 pita en pointes et faites-les griller pendant 5 minutes. Servez la soupe avec le pita chaud."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "soup-07-promo",
+      "product": "soup-07",
+      "channel": "store",
+      "headline": {
+        "en-CA": "Spice up your Monday",
+        "fr-CA": "Épicez votre lundi"
+      },
+      "body": {
+        "en-CA": "A warming lentil soup with cumin and turmeric.",
+        "fr-CA": "Une soupe aux lentilles réconfortante au cumin et au curcuma."
+      }
+    }
+  ]
+}

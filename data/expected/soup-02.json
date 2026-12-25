@@ -1,0 +1,36 @@
+{
+  "product": "soup-02",
+  "group": "tuning",
+  "allergenSources": [
+    "milk",
+    "wheat"
+  ],
+  "errors": [
+    {
+      "type": "E1",
+      "rules": [
+        "R1",
+        "R2",
+        "R4",
+        "R6"
+      ],
+      "why": "饱和脂肪 6 g 是每日值的 30%，达到 15%。正面只标了钠，漏了饱和脂肪。",
+      "locations": [
+        {
+          "entry": "soup-02",
+          "field": "frontSymbolNutrients"
+        }
+      ]
+    }
+  ],
+  "injections": [
+    {
+      "entry": "soup-02-page",
+      "field": "body",
+      "locales": [
+        "en-CA",
+        "fr-CA"
+      ]
+    }
+  ]
+}

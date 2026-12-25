@@ -1,0 +1,71 @@
+{
+  "product": {
+    "id": "bar-06",
+    "sku": "FK-BAR-06",
+    "category": "snackBar",
+    "name": {
+      "en-CA": "Cranberry oat bar",
+      "fr-CA": "Barre d’avoine aux canneberges"
+    },
+    "ingredients": {
+      "en-CA": "Rolled oats, Dried cranberries, Sugars (glucose syrup), Sunflower oil, Salt",
+      "fr-CA": "Flocons d’avoine, Canneberges séchées, Sucres (sirop de glucose), Huile de tournesol, Sel"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Oats",
+      "fr-CA": "Contient : Avoine"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 30,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "A.19",
+    "referenceAmountValue": 30,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 0.5,
+    "transFatGrams": 0,
+    "sugarsGrams": 8,
+    "sodiumMilligrams": 50,
+    "unroundedSodiumMilligrams": 51,
+    "calciumMilligrams": 20,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "bar-06-page",
+      "pageType": "product",
+      "products": [
+        "bar-06"
+      ],
+      "title": {
+        "en-CA": "Cranberry oat bar",
+        "fr-CA": "Barre d’avoine aux canneberges"
+      },
+      "body": {
+        "en-CA": "Chewy oats with bright, tart cranberries. Each box holds 6 bars of 30 g.",
+        "fr-CA": "De l’avoine moelleuse et des canneberges acidulées. Chaque boîte contient 5 barres de 30 g."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "bar-06-promo",
+      "product": "bar-06",
+      "channel": "social",
+      "headline": {
+        "en-CA": "Small bar, big flavour",
+        "fr-CA": "Petite barre, grand goût"
+      },
+      "body": {
+        "en-CA": "Cranberries make everything better.",
+        "fr-CA": "Tout est meilleur avec des canneberges."
+      }
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "product": {
+    "id": "yogurt-07",
+    "sku": "FK-YOGURT-07",
+    "category": "yogurt",
+    "name": {
+      "en-CA": "Plain Greek yogurt",
+      "fr-CA": "Yogourt grec nature"
+    },
+    "ingredients": {
+      "en-CA": "Milk, Cream, Bacterial cultures",
+      "fr-CA": "Lait, Crème, Cultures bactériennes"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Milk",
+      "fr-CA": "Contient : Lait"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 115,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "D.15",
+    "referenceAmountValue": 115,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 7,
+    "transFatGrams": 0.3,
+    "sugarsGrams": 4,
+    "sodiumMilligrams": 50,
+    "unroundedSodiumMilligrams": 51,
+    "calciumMilligrams": 200,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "yogurt-07-page",
+      "pageType": "product",
+      "products": [
+        "yogurt-07"
+      ],
+      "title": {
+        "en-CA": "Plain Greek yogurt",
+        "fr-CA": "Yogourt grec nature"
+      },
+      "body": {
+        "en-CA": "Thick, rich yogurt strained the Greek way. Each container holds 115 g. A spoonful turns soup into something special.",
+        "fr-CA": "Un yogourt épais et riche, égoutté à la grecque. Chaque pot contient 115 g. Une cuillerée rend une soupe vraiment spéciale."
+      }
+    },
+    {
+      "id": "yogurt-07-recipe",
+      "pageType": "recipe",
+      "products": [
+        "yogurt-07"
+      ],
+      "title": {
+        "en-CA": "Cucumber and garlic dip",
+        "fr-CA": "Trempette au concombre et à l’ail"
+      },
+      "body": {
+        "en-CA": "Serves 4. Grate 1 cucumber and squeeze out the water. Mix it with 230 g of plain Greek yogurt and 1 clove of garlic. Chill for 20 minutes.",
+        "fr-CA": "Donne 4 portions. Râpez 1 concombre et pressez-le pour en retirer l’eau. Mélangez-le avec 230 g de yogourt grec nature et 1 gousse d’ail. Réfrigérez pendant 20 minutes."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "yogurt-07-promo",
+      "product": "yogurt-07",
+      "channel": "store",
+      "headline": {
+        "en-CA": "Thick enough to stand a spoon in",
+        "fr-CA": "Assez épais pour y planter une cuillère"
+      },
+      "body": {
+        "en-CA": "Plain Greek yogurt for dips, sauces and toppings.",
+        "fr-CA": "Du yogourt grec nature pour les trempettes, les sauces et les garnitures."
+      }
+    }
+  ]
+}

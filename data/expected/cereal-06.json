@@ -1,0 +1,8 @@
+{
+  "product": "cereal-06",
+  "group": "validation",
+  "allergenSources": [
+    "wheat"
+  ],
+  "errors": []
+}

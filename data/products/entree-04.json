@@ -1,0 +1,71 @@
+{
+  "product": {
+    "id": "entree-04",
+    "sku": "FK-ENTREE-04",
+    "category": "frozenEntree",
+    "name": {
+      "en-CA": "Bean and cheese burrito",
+      "fr-CA": "Burrito aux haricots et au fromage"
+    },
+    "ingredients": {
+      "en-CA": "Pinto beans, Flour tortilla (wheat flour, water, canola oil, salt), Cheddar cheese (milk), Tomatoes, Onions, Cooked rice, Salt, Spices",
+      "fr-CA": "Haricots pinto, Tortilla de farine (farine de blé, eau, huile de canola, sel), Fromage cheddar (lait), Tomates, Oignons, Riz cuit, Sel, Épices"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Wheat, Milk",
+      "fr-CA": "Contient : Blé, Lait"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": true,
+    "isPrepackagedMeal": true,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 200,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "N.2",
+    "referenceAmountValue": 200,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 3,
+    "transFatGrams": 0.1,
+    "sugarsGrams": 4,
+    "sodiumMilligrams": 480,
+    "unroundedSodiumMilligrams": 478,
+    "calciumMilligrams": 200,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "entree-04-page",
+      "pageType": "product",
+      "products": [
+        "entree-04"
+      ],
+      "title": {
+        "en-CA": "Bean and cheese burrito",
+        "fr-CA": "Burrito aux haricots et au fromage"
+      },
+      "body": {
+        "en-CA": "Pinto beans, rice and melted cheddar in a soft tortilla. One 200 g burrito makes a full lunch. It is low in sodium and high on flavour.",
+        "fr-CA": "Des haricots pinto, du riz et du cheddar fondu dans une tortilla tendre. Un burrito de 200 g constitue un dîner complet. Il a une faible teneur en sodium et beaucoup de goût."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "entree-04-promo",
+      "product": "entree-04",
+      "channel": "social",
+      "headline": {
+        "en-CA": "Wrap it up",
+        "fr-CA": "On emballe tout"
+      },
+      "body": {
+        "en-CA": "Craving a burrito? Ours is low in sodium and ready in minutes.",
+        "fr-CA": "Envie d’un burrito? Le nôtre est pauvre en sodium et prêt en quelques minutes."
+      }
+    }
+  ]
+}

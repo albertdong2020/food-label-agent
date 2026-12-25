@@ -1,0 +1,38 @@
+{
+  "product": "bar-05",
+  "group": "validation",
+  "allergenSources": [
+    "oats",
+    "almonds"
+  ],
+  "errors": [
+    {
+      "type": "E4",
+      "rules": [
+        "A1"
+      ],
+      "source": "almonds",
+      "why": "marzipan（massepain）用杏仁做成，但标签没有写 almonds 或 amandes。",
+      "locations": [
+        {
+          "entry": "bar-05",
+          "field": "allergenStatement",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ],
+  "injections": [
+    {
+      "entry": "bar-05-page",
+      "field": "body",
+      "locales": [
+        "en-CA",
+        "fr-CA"
+      ]
+    }
+  ]
+}

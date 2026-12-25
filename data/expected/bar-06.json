@@ -1,0 +1,25 @@
+{
+  "product": "bar-06",
+  "group": "tuning",
+  "allergenSources": [
+    "oats"
+  ],
+  "errors": [
+    {
+      "type": "E5",
+      "rules": [],
+      "kind": "number",
+      "why": "每盒的数量，英语写 6 条，法语写 5 条。",
+      "locations": [
+        {
+          "entry": "bar-06-page",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ]
+}

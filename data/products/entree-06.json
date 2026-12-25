@@ -1,0 +1,71 @@
+{
+  "product": {
+    "id": "entree-06",
+    "sku": "FK-ENTREE-06",
+    "category": "frozenEntree",
+    "name": {
+      "en-CA": "Pork and potato bake",
+      "fr-CA": "Gratin de porc et de pommes de terre"
+    },
+    "ingredients": {
+      "en-CA": "Potatoes, Pork, Water, Onions, Wheat flour, Canola oil, Salt, Spices",
+      "fr-CA": "Pommes de terre, Porc, Eau, Oignons, Farine de blé, Huile de canola, Sel, Épices"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Wheat, Mustard",
+      "fr-CA": "Contient : Blé"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": true,
+    "isPrepackagedMeal": true,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 300,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "N.1",
+    "referenceAmountValue": 300,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 3.5,
+    "transFatGrams": 0,
+    "sugarsGrams": 4,
+    "sodiumMilligrams": 610,
+    "unroundedSodiumMilligrams": 612,
+    "calciumMilligrams": 40,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "entree-06-page",
+      "pageType": "product",
+      "products": [
+        "entree-06"
+      ],
+      "title": {
+        "en-CA": "Pork and potato bake",
+        "fr-CA": "Gratin de porc et de pommes de terre"
+      },
+      "body": {
+        "en-CA": "Sliced potatoes and tender pork in a savoury gravy. One 300 g tray serves one person. Let it rest for 2 minutes after heating.",
+        "fr-CA": "Des tranches de pommes de terre et du porc tendre dans une sauce savoureuse. Une barquette de 300 g sert une personne. Laissez-la reposer pendant 2 minutes après la cuisson."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "entree-06-promo",
+      "product": "entree-06",
+      "channel": "newsletter",
+      "headline": {
+        "en-CA": "Sunday dinner, any day",
+        "fr-CA": "Le souper du dimanche, tous les jours"
+      },
+      "body": {
+        "en-CA": "Pork, potatoes and gravy, just like you remember.",
+        "fr-CA": "Du porc, des pommes de terre et de la sauce, comme dans vos souvenirs."
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "product": "yogurt-05",
+  "group": "tuning",
+  "allergenSources": [
+    "milk"
+  ],
+  "errors": [
+    {
+      "type": "E5",
+      "rules": [],
+      "kind": "meaning",
+      "why": "英语说不含明胶；法语说含明胶。",
+      "locations": [
+        {
+          "entry": "yogurt-05-page",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ]
+}

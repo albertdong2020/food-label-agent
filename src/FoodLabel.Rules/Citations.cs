@@ -105,6 +105,16 @@ public static class Citations
         "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
         RegulationsUrl + "section-B.01.010.1.html", "fdr-allergens.html");
 
+    public static readonly Citation YogurtExemption = new(
+        "X1", "FDR B.01.350(9)",
+        "Subsection (1) does not apply, in respect of saturated fat and sugars, to prepackaged products that are cheese or yogurt – including drinkable yogurt – that are made from dairy products, kefir or buttermilk unless",
+        RegulationsUrl + "page-9.html", "fdr-page-9.html");
+
+    public static readonly Citation YogurtExemptionCalcium = new(
+        "X1", "FDR B.01.350(12)(b)",
+        "have a reference amount greater than 30 g or 30 mL and contain 15% or more of the daily value for calcium per serving of stated size or per reference amount, whichever is greater.",
+        RegulationsUrl + "page-9.html", "fdr-page-9.html");
+
     public static Citation DailyValue(Nutrient nutrient, IntendedConsumer consumer)
     {
         var column = consumer == IntendedConsumer.ChildrenOneToUnderFourOnly ? 2 : 3;
@@ -127,6 +137,7 @@ public static class Citations
         SaturatedFatOnly, Rounding, RoundingChoice, SodiumAmountRounding, PercentRounding,
         SodiumFree, SodiumLow, SodiumLowMeal, SodiumReduced, SodiumReducedReference,
         ClaimSymbolConflict, ClaimSymbolExceptions, ClaimsForYoungChildren, AllergenSource,
+        YogurtExemption, YogurtExemptionCalcium,
         .. from n in Enum.GetValues<Nutrient>()
            from c in Enum.GetValues<IntendedConsumer>()
            select DailyValue(n, c)

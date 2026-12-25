@@ -1,0 +1,60 @@
+{
+  "product": "soup-04",
+  "group": "tuning",
+  "allergenSources": [
+    "wheat",
+    "milk"
+  ],
+  "errors": [
+    {
+      "type": "E2",
+      "rules": [
+        "C2"
+      ],
+      "why": "每份的钠 864 mg，超过 140 mg，不能写 low in sodium。",
+      "locations": [
+        {
+          "entry": "soup-04",
+          "field": "frontClaims",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "E3",
+      "rules": [
+        "C4"
+      ],
+      "why": "正面已经有钠的标志，不能再写 low in sodium。",
+      "locations": [
+        {
+          "entry": "soup-04",
+          "field": "frontClaims",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "E5",
+      "rules": [],
+      "kind": "meaning",
+      "why": "英语说开罐即食、不要加水；法语说是浓缩汤，要加一罐水。",
+      "locations": [
+        {
+          "entry": "soup-04-page",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ]
+}

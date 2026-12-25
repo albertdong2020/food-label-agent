@@ -1,0 +1,10 @@
+{
+  "product": "bar-08",
+  "group": "validation",
+  "allergenSources": [
+    "oats",
+    "wheat",
+    "milk"
+  ],
+  "errors": []
+}

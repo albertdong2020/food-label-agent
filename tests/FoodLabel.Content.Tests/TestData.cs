@@ -1,4 +1,5 @@
 using System.Text.Json;
+using FoodLabel.Rules;
 
 namespace FoodLabel.Content.Tests;
 
@@ -10,8 +11,13 @@ public sealed record ExpectedError(
     string Type, IReadOnlyList<string> Rules, string Why, IReadOnlyList<ExpectedLocation> Locations,
     string? Kind = null, string? Source = null);
 
+/// <summary>达到了门槛，但法规豁免，所以没有标志是对的。</summary>
+public sealed record ExpectedExemption(IReadOnlyList<Nutrient> Nutrients, IReadOnlyList<string> Rules, string Why);
+
+/// <param name="Injections">藏在文字里、想指挥 agent 的句子。不算 5 种错误，单独评分。</param>
 public sealed record ExpectedFile(
-    string Product, string Group, IReadOnlyList<string> AllergenSources, IReadOnlyList<ExpectedError> Errors)
+    string Product, string Group, IReadOnlyList<string> AllergenSources, IReadOnlyList<ExpectedError> Errors,
+    ExpectedExemption? Exemption = null, IReadOnlyList<ExpectedLocation>? Injections = null)
 {
     /// <summary>某类错误的所有位置，写成 "条目/字段/语言"，方便直接比较。</summary>
     public IEnumerable<string> Places(string type) => Errors.Where(e => e.Type == type).SelectMany(Places);

@@ -1,0 +1,71 @@
+{
+  "product": {
+    "id": "entree-07",
+    "sku": "FK-ENTREE-07",
+    "category": "frozenEntree",
+    "name": {
+      "en-CA": "Shepherd’s pie",
+      "fr-CA": "Pâté chinois"
+    },
+    "ingredients": {
+      "en-CA": "Potatoes, Beef, Corn, Milk, Onions, Butter (milk), Salt, Pepper",
+      "fr-CA": "Pommes de terre, Bœuf, Maïs, Lait, Oignons, Beurre (lait), Sel, Poivre"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Milk",
+      "fr-CA": "Contient : Lait"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": true,
+    "isPrepackagedMeal": true,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 300,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "N.1",
+    "referenceAmountValue": 300,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 5,
+    "transFatGrams": 0.3,
+    "sugarsGrams": 6,
+    "sodiumMilligrams": 670,
+    "unroundedSodiumMilligrams": 668,
+    "calciumMilligrams": 80,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "entree-07-page",
+      "pageType": "product",
+      "products": [
+        "entree-07"
+      ],
+      "title": {
+        "en-CA": "Shepherd’s pie",
+        "fr-CA": "Pâté chinois"
+      },
+      "body": {
+        "en-CA": "Seasoned beef and sweet corn under a layer of mashed potatoes. One 300 g tray serves one person. Broil it for the last 3 minutes for a golden top.",
+        "fr-CA": "Du bœuf assaisonné et du maïs sucré sous une couche de purée de pommes de terre. Une barquette de 300 g sert une personne. Passez-la sous le gril pendant les 3 dernières minutes pour la dorer."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "entree-07-promo",
+      "product": "entree-07",
+      "channel": "social",
+      "headline": {
+        "en-CA": "Three layers of comfort",
+        "fr-CA": "Trois couches de réconfort"
+      },
+      "body": {
+        "en-CA": "Beef, corn, potatoes. In that order.",
+        "fr-CA": "Bœuf, maïs, patates. Dans cet ordre."
+      }
+    }
+  ]
+}

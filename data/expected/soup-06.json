@@ -1,0 +1,24 @@
+{
+  "product": "soup-06",
+  "group": "validation",
+  "allergenSources": [],
+  "errors": [
+    {
+      "type": "E3",
+      "rules": [
+        "C4"
+      ],
+      "why": "正面已经有糖的标志，不能再写 no sugar added。食品本身没有加糖，但冲突规则不看这一点。",
+      "locations": [
+        {
+          "entry": "soup-06",
+          "field": "frontClaims",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ]
+}

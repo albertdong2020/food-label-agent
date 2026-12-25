@@ -1,0 +1,59 @@
+{
+  "product": "entree-03",
+  "group": "tuning",
+  "allergenSources": [
+    "wheat"
+  ],
+  "errors": [
+    {
+      "type": "E2",
+      "rules": [
+        "C2"
+      ],
+      "why": "预包装餐按每 100 g 算：钠约 299 mg，超过 140 mg，不能写 low in sodium。",
+      "locations": [
+        {
+          "entry": "entree-03",
+          "field": "frontClaims",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "E3",
+      "rules": [
+        "C4"
+      ],
+      "why": "正面已经有钠的标志，不能再写 low in sodium。",
+      "locations": [
+        {
+          "entry": "entree-03",
+          "field": "frontClaims",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "E5",
+      "rules": [],
+      "kind": "meaning",
+      "why": "英语说餐盒不能进微波炉；法语说可以。",
+      "locations": [
+        {
+          "entry": "entree-03-page",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "product": "cereal-04",
+  "group": "tuning",
+  "allergenSources": [],
+  "errors": [
+    {
+      "type": "E2",
+      "rules": [
+        "C2"
+      ],
+      "why": "参考量 30 g，还要看每 50 g：钠是 170 mg，超过 140 mg。只看每份 102 mg 会误以为可以写。",
+      "locations": [
+        {
+          "entry": "cereal-04",
+          "field": "frontClaims",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        },
+        {
+          "entry": "cereal-04-page",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ]
+}

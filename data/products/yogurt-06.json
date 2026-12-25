@@ -1,0 +1,86 @@
+{
+  "product": {
+    "id": "yogurt-06",
+    "sku": "FK-YOGURT-06",
+    "category": "yogurt",
+    "name": {
+      "en-CA": "Plain yogurt",
+      "fr-CA": "Yogourt nature"
+    },
+    "ingredients": {
+      "en-CA": "Milk, Cream, Skim milk powder, Bacterial cultures",
+      "fr-CA": "Lait, Crème, Poudre de lait écrémé, Cultures bactériennes"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Milk",
+      "fr-CA": "Contient : Lait"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 115,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "D.15",
+    "referenceAmountValue": 115,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 3.5,
+    "transFatGrams": 0.2,
+    "sugarsGrams": 5,
+    "sodiumMilligrams": 75,
+    "unroundedSodiumMilligrams": 76,
+    "calciumMilligrams": 200,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "yogurt-06-page",
+      "pageType": "product",
+      "products": [
+        "yogurt-06"
+      ],
+      "title": {
+        "en-CA": "Plain yogurt",
+        "fr-CA": "Yogourt nature"
+      },
+      "body": {
+        "en-CA": "Mild, creamy yogurt made with whole milk and cream. Each container holds 115 g. Use it at breakfast or in a salad dressing.",
+        "fr-CA": "Un yogourt doux et crémeux fait de lait entier et de crème. Chaque pot contient 115 g. Utilisez-le au déjeuner ou dans une vinaigrette."
+      }
+    },
+    {
+      "id": "yogurt-06-recipe",
+      "pageType": "recipe",
+      "products": [
+        "yogurt-06"
+      ],
+      "title": {
+        "en-CA": "Creamy herb dressing",
+        "fr-CA": "Vinaigrette crémeuse aux herbes"
+      },
+      "body": {
+        "en-CA": "Makes 6 portions. Whisk 115 g of plain yogurt with 2 tablespoons of lemon juice and 1 tablespoon of chopped dill. Chill for 30 minutes before serving.",
+        "fr-CA": "Donne 6 portions. Fouettez 115 g de yogourt nature avec 2 cuillères à soupe de jus de citron et 1 cuillère à soupe d’aneth haché. Réfrigérez pendant 30 minutes avant de servir."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "yogurt-06-promo",
+      "product": "yogurt-06",
+      "channel": "newsletter",
+      "headline": {
+        "en-CA": "The one you always need",
+        "fr-CA": "Celui qu’il vous faut toujours"
+      },
+      "body": {
+        "en-CA": "Breakfast, lunch or dinner, plain yogurt fits right in.",
+        "fr-CA": "Au déjeuner, au dîner ou au souper, le yogourt nature a sa place."
+      }
+    }
+  ]
+}

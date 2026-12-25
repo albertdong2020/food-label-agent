@@ -8,8 +8,8 @@
       "fr-CA": "Barre d’avoine à saveur de chocolat"
     },
     "ingredients": {
-      "en-CA": "Rolled oats, Chocolatey coating (sugars (sugar), palm kernel oil, whey powder, cocoa powder, soy lecithin), Glucose syrup, Sunflower oil, Salt",
-      "fr-CA": "Flocons d’avoine, Enrobage chocolaté (sucres (sucre), huile de palmiste, poudre de lactosérum, poudre de cacao, lécithine de soja), Sirop de glucose, Huile de tournesol, Sel"
+      "en-CA": "Rolled oats, Chocolatey coating (sugars (sugar), palm kernel oil, whey powder, cocoa powder, soy lecithin), Sugars (glucose syrup), Sunflower oil, Salt",
+      "fr-CA": "Flocons d’avoine, Enrobage chocolaté (sucres (sucre), huile de palmiste, poudre de lactosérum, poudre de cacao, lécithine de soja), Sucres (sirop de glucose), Huile de tournesol, Sel"
     },
     "allergenStatement": {
       "en-CA": "Contains: Oats, Soy",

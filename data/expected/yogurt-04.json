@@ -1,0 +1,28 @@
+{
+  "product": "yogurt-04",
+  "group": "tuning",
+  "allergenSources": [
+    "milk",
+    "wheat"
+  ],
+  "errors": [
+    {
+      "type": "E4",
+      "rules": [
+        "A1"
+      ],
+      "source": "wheat",
+      "why": "饼干碎里的 enriched flour（farine enrichie）是小麦粉，但标签没有写 wheat 或 blé。",
+      "locations": [
+        {
+          "entry": "yogurt-04",
+          "field": "allergenStatement",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ]
+}

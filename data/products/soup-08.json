@@ -1,0 +1,90 @@
+{
+  "product": {
+    "id": "soup-08",
+    "sku": "FK-SOUP-08",
+    "category": "soup",
+    "name": {
+      "en-CA": "Garden vegetable soup",
+      "fr-CA": "Soupe aux légumes du jardin"
+    },
+    "ingredients": {
+      "en-CA": "Water, Carrots, Potatoes, Green beans, Tomatoes, Onions, Canola oil, Parsley, Salt, Spices",
+      "fr-CA": "Eau, Carottes, Pommes de terre, Haricots verts, Tomates, Oignons, Huile de canola, Persil, Sel, Épices"
+    },
+    "allergenStatement": {
+      "en-CA": "",
+      "fr-CA": ""
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 250,
+    "servingSizeUnit": "mL",
+    "referenceAmountItem": "T.1",
+    "referenceAmountValue": 250,
+    "referenceAmountUnit": "mL",
+    "saturatedFatGrams": 0.1,
+    "transFatGrams": 0,
+    "sugarsGrams": 6,
+    "sodiumMilligrams": 120,
+    "unroundedSodiumMilligrams": 118,
+    "calciumMilligrams": 40,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [
+        "Low in sodium"
+      ],
+      "fr-CA": [
+        "Faible teneur en sodium"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "soup-08-page",
+      "pageType": "product",
+      "products": [
+        "soup-08"
+      ],
+      "title": {
+        "en-CA": "Garden vegetable soup",
+        "fr-CA": "Soupe aux légumes du jardin"
+      },
+      "body": {
+        "en-CA": "Carrots, potatoes and green beans in a clear tomato broth. This soup is low in sodium, and herbs give it plenty of flavour.",
+        "fr-CA": "Des carottes, des pommes de terre et des haricots verts dans un bouillon clair aux tomates. Cette soupe a une faible teneur en sodium, et les herbes lui donnent beaucoup de goût."
+      }
+    },
+    {
+      "id": "soup-08-recipe",
+      "pageType": "recipe",
+      "products": [
+        "soup-08"
+      ],
+      "title": {
+        "en-CA": "Vegetable soup with rice",
+        "fr-CA": "Soupe aux légumes et au riz"
+      },
+      "body": {
+        "en-CA": "Serves 3. Bring 750 mL of garden vegetable soup to a simmer. Stir in 1 cup of cooked rice and heat for 3 minutes. Finish with fresh parsley.",
+        "fr-CA": "Donne 3 portions. Portez 750 mL de soupe aux légumes du jardin à faible ébullition. Ajoutez 1 tasse de riz cuit et chauffez pendant 3 minutes. Garnissez de persil frais."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "soup-08-promo",
+      "product": "soup-08",
+      "channel": "newsletter",
+      "headline": {
+        "en-CA": "Straight from the garden",
+        "fr-CA": "Tout droit du jardin"
+      },
+      "body": {
+        "en-CA": "A bowlful of vegetables for any day of the week.",
+        "fr-CA": "Un bol rempli de légumes pour tous les jours de la semaine."
+      }
+    }
+  ]
+}

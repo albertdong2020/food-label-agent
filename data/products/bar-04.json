@@ -1,0 +1,71 @@
+{
+  "product": {
+    "id": "bar-04",
+    "sku": "FK-BAR-04",
+    "category": "snackBar",
+    "name": {
+      "en-CA": "Date and seed bar",
+      "fr-CA": "Barre aux dattes et aux graines"
+    },
+    "ingredients": {
+      "en-CA": "Dates, Rolled oats, Sunflower seeds, Pumpkin seeds, Tahini, Salt",
+      "fr-CA": "Dattes, Flocons d’avoine, Graines de tournesol, Graines de citrouille, Tahini, Sel"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Oats",
+      "fr-CA": "Contient : Avoine"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 30,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "A.19",
+    "referenceAmountValue": 30,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 1.5,
+    "transFatGrams": 0,
+    "sugarsGrams": 7,
+    "sodiumMilligrams": 40,
+    "unroundedSodiumMilligrams": 42,
+    "calciumMilligrams": 30,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "bar-04-page",
+      "pageType": "product",
+      "products": [
+        "bar-04"
+      ],
+      "title": {
+        "en-CA": "Date and seed bar",
+        "fr-CA": "Barre aux dattes et aux graines"
+      },
+      "body": {
+        "en-CA": "Dates and crunchy seeds held together with smooth tahini. Each bar weighs 30 g. Toss one in your bag before a hike.",
+        "fr-CA": "Des dattes et des graines croquantes liées par un tahini onctueux. Chaque barre pèse 30 g. Glissez-en une dans votre sac avant une randonnée."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "bar-04-promo",
+      "product": "bar-04",
+      "channel": "newsletter",
+      "headline": {
+        "en-CA": "Trail ready",
+        "fr-CA": "Prête pour le sentier"
+      },
+      "body": {
+        "en-CA": "A chewy bar with plenty of crunch, made for long walks.",
+        "fr-CA": "Une barre moelleuse et bien croquante, faite pour les longues promenades."
+      }
+    }
+  ]
+}

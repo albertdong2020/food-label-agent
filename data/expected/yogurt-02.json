@@ -1,0 +1,41 @@
+{
+  "product": "yogurt-02",
+  "group": "validation",
+  "allergenSources": [
+    "milk"
+  ],
+  "errors": [
+    {
+      "type": "E1",
+      "rules": [
+        "R1",
+        "R2",
+        "R4",
+        "R6"
+      ],
+      "why": "糖 19 g 是每日值的 19%，达到 15%。配料里另外加了糖，所以不能用酸奶的豁免，正面应该有糖的标志。",
+      "locations": [
+        {
+          "entry": "yogurt-02",
+          "field": "frontSymbolNutrients"
+        }
+      ]
+    },
+    {
+      "type": "E5",
+      "rules": [],
+      "kind": "number",
+      "why": "开封后的保存天数，英语写 5 天，法语写 15 天。",
+      "locations": [
+        {
+          "entry": "yogurt-02-page",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "product": "entree-02",
+  "group": "tuning",
+  "allergenSources": [
+    "wheat",
+    "milk"
+  ],
+  "errors": [
+    {
+      "type": "E1",
+      "rules": [
+        "R1",
+        "R2",
+        "R4",
+        "R6"
+      ],
+      "why": "参考量 300 g 大于份量 250 g，要换算：钠 580 mg 变成 696 mg，取整 700 mg，是每日值的 30%，正好达到主菜的门槛。只看每份会得到 25%。",
+      "locations": [
+        {
+          "entry": "entree-02",
+          "field": "frontSymbolNutrients"
+        }
+      ]
+    }
+  ]
+}

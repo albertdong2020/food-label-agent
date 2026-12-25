@@ -1,0 +1,71 @@
+{
+  "product": {
+    "id": "yogurt-05",
+    "sku": "FK-YOGURT-05",
+    "category": "yogurt",
+    "name": {
+      "en-CA": "Peach yogurt",
+      "fr-CA": "Yogourt aux pêches"
+    },
+    "ingredients": {
+      "en-CA": "Skim milk, Cream, Sugars (sugar), Peaches, Pectin, Bacterial cultures",
+      "fr-CA": "Lait écrémé, Crème, Sucres (sucre), Pêches, Pectine, Cultures bactériennes"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Milk",
+      "fr-CA": "Contient : Lait"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 115,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "D.15",
+    "referenceAmountValue": 115,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 1.5,
+    "transFatGrams": 0,
+    "sugarsGrams": 13,
+    "sodiumMilligrams": 60,
+    "unroundedSodiumMilligrams": 59,
+    "calciumMilligrams": 150,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "yogurt-05-page",
+      "pageType": "product",
+      "products": [
+        "yogurt-05"
+      ],
+      "title": {
+        "en-CA": "Peach yogurt",
+        "fr-CA": "Yogourt aux pêches"
+      },
+      "body": {
+        "en-CA": "Smooth yogurt with pieces of ripe peach. Each container holds 115 g. It is made without gelatin.",
+        "fr-CA": "Un yogourt onctueux avec des morceaux de pêches mûres. Chaque pot contient 115 g. Il contient de la gélatine."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "yogurt-05-promo",
+      "product": "yogurt-05",
+      "channel": "social",
+      "headline": {
+        "en-CA": "Just peachy",
+        "fr-CA": "Une vraie pêche"
+      },
+      "body": {
+        "en-CA": "Summer fruit, any time of year.",
+        "fr-CA": "Un fruit d’été, à tout moment de l’année."
+      }
+    }
+  ]
+}

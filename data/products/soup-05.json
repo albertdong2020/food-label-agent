@@ -1,0 +1,77 @@
+{
+  "product": {
+    "id": "soup-05",
+    "sku": "FK-SOUP-05",
+    "category": "soup",
+    "name": {
+      "en-CA": "Tomato and carrot soup",
+      "fr-CA": "Soupe aux tomates et aux carottes"
+    },
+    "ingredients": {
+      "en-CA": "Water, Tomato purée, Carrots, Onions, Canola oil, Salt, Basil",
+      "fr-CA": "Eau, Purée de tomates, Carottes, Oignons, Huile de canola, Sel, Basilic"
+    },
+    "allergenStatement": {
+      "en-CA": "",
+      "fr-CA": ""
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 250,
+    "servingSizeUnit": "mL",
+    "referenceAmountItem": "T.1",
+    "referenceAmountValue": 250,
+    "referenceAmountUnit": "mL",
+    "saturatedFatGrams": 0.2,
+    "transFatGrams": 0,
+    "sugarsGrams": 16,
+    "sodiumMilligrams": 320,
+    "unroundedSodiumMilligrams": 318,
+    "calciumMilligrams": 40,
+    "frontSymbolNutrients": [
+      "Sugars"
+    ],
+    "frontClaims": {
+      "en-CA": [
+        "No added sugar"
+      ],
+      "fr-CA": [
+        "Sans sucre ajouté"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "soup-05-page",
+      "pageType": "product",
+      "products": [
+        "soup-05"
+      ],
+      "title": {
+        "en-CA": "Tomato and carrot soup",
+        "fr-CA": "Soupe aux tomates et aux carottes"
+      },
+      "body": {
+        "en-CA": "Sweet carrots and ripe tomatoes blended with a touch of basil. Serve it hot, or chill it for 2 hours for a summer lunch.",
+        "fr-CA": "Des carottes sucrées et des tomates mûres mélangées avec une touche de basilic. Servez-la chaude ou réfrigérez-la pendant 2 heures pour un repas d’été."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "soup-05-promo",
+      "product": "soup-05",
+      "channel": "newsletter",
+      "headline": {
+        "en-CA": "Orange is the new red",
+        "fr-CA": "L’orange, le nouveau rouge"
+      },
+      "body": {
+        "en-CA": "Tomatoes meet carrots in our brightest soup yet.",
+        "fr-CA": "Les tomates rencontrent les carottes dans notre soupe la plus colorée."
+      }
+    }
+  ]
+}

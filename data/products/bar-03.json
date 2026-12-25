@@ -1,0 +1,71 @@
+{
+  "product": {
+    "id": "bar-03",
+    "sku": "FK-BAR-03",
+    "category": "snackBar",
+    "name": {
+      "en-CA": "Peanut caramel bar",
+      "fr-CA": "Barre aux arachides et au caramel"
+    },
+    "ingredients": {
+      "en-CA": "Peanuts, Caramel (sugars (sugar, glucose syrup), cream (milk), palm oil), Rolled oats, Salt",
+      "fr-CA": "Arachides, Caramel (sucres (sucre, sirop de glucose), crème (lait), huile de palme), Flocons d’avoine, Sel"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Peanuts, Milk, Oats",
+      "fr-CA": "Contient : Arachides, Lait, Avoine"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 40,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "A.18",
+    "referenceAmountValue": 40,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 4,
+    "transFatGrams": 0,
+    "sugarsGrams": 14,
+    "sodiumMilligrams": 110,
+    "unroundedSodiumMilligrams": 112,
+    "calciumMilligrams": 30,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "bar-03-page",
+      "pageType": "product",
+      "products": [
+        "bar-03"
+      ],
+      "title": {
+        "en-CA": "Peanut caramel bar",
+        "fr-CA": "Barre aux arachides et au caramel"
+      },
+      "body": {
+        "en-CA": "Roasted peanuts over a layer of soft caramel. Each bar weighs 40 g. Best shared, but we will not judge.",
+        "fr-CA": "Des arachides rôties sur une couche de caramel fondant. Chaque barre pèse 40 g. Elle est faite pour être partagée, mais nous ne vous jugerons pas."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "bar-03-promo",
+      "product": "bar-03",
+      "channel": "social",
+      "headline": {
+        "en-CA": "Salty meets sweet",
+        "fr-CA": "Le salé rencontre le sucré"
+      },
+      "body": {
+        "en-CA": "Peanuts, caramel, done.",
+        "fr-CA": "Des arachides, du caramel, et voilà."
+      }
+    }
+  ]
+}

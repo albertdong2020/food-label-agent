@@ -1,0 +1,75 @@
+{
+  "product": {
+    "id": "yogurt-03",
+    "sku": "FK-YOGURT-03",
+    "category": "yogurt",
+    "name": {
+      "en-CA": "Lemon yogurt",
+      "fr-CA": "Yogourt au citron"
+    },
+    "ingredients": {
+      "en-CA": "Skim milk, Cream, Sugars (sugar), Lemon juice, Pectin, Bacterial cultures",
+      "fr-CA": "Lait écrémé, Crème, Sucres (sucre), Jus de citron, Pectine, Cultures bactériennes"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Milk",
+      "fr-CA": "Contient : Lait"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 115,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "D.15",
+    "referenceAmountValue": 115,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 1.5,
+    "transFatGrams": 0,
+    "sugarsGrams": 14,
+    "sodiumMilligrams": 55,
+    "unroundedSodiumMilligrams": 56,
+    "calciumMilligrams": 150,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [
+        "Sodium-free"
+      ],
+      "fr-CA": [
+        "Sans sodium"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "yogurt-03-page",
+      "pageType": "product",
+      "products": [
+        "yogurt-03"
+      ],
+      "title": {
+        "en-CA": "Lemon yogurt",
+        "fr-CA": "Yogourt au citron"
+      },
+      "body": {
+        "en-CA": "Creamy yogurt with a bright lemon taste. Each container holds 115 g. Swirl in a few blueberries for colour.",
+        "fr-CA": "Un yogourt crémeux au goût vif de citron. Chaque pot contient 115 g. Ajoutez quelques bleuets pour la couleur."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "yogurt-03-promo",
+      "product": "yogurt-03",
+      "channel": "newsletter",
+      "headline": {
+        "en-CA": "A little sunshine",
+        "fr-CA": "Un peu de soleil"
+      },
+      "body": {
+        "en-CA": "Lemon yogurt for grey days.",
+        "fr-CA": "Du yogourt au citron pour les jours gris."
+      }
+    }
+  ]
+}

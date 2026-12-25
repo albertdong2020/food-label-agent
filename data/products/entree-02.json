@@ -1,0 +1,71 @@
+{
+  "product": {
+    "id": "entree-02",
+    "sku": "FK-ENTREE-02",
+    "category": "frozenEntree",
+    "name": {
+      "en-CA": "Macaroni and cheese",
+      "fr-CA": "Macaroni au fromage"
+    },
+    "ingredients": {
+      "en-CA": "Cooked macaroni (water, durum wheat semolina), Milk, Cheddar cheese (milk), Butter (milk), Wheat flour, Salt, Spices",
+      "fr-CA": "Macaronis cuits (eau, semoule de blé dur), Lait, Fromage cheddar (lait), Beurre (lait), Farine de blé, Sel, Épices"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Wheat, Milk",
+      "fr-CA": "Contient : Blé, Lait"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": true,
+    "isPrepackagedMeal": true,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 250,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "N.1",
+    "referenceAmountValue": 300,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 4.5,
+    "transFatGrams": 0.2,
+    "sugarsGrams": 5,
+    "sodiumMilligrams": 580,
+    "unroundedSodiumMilligrams": 578,
+    "calciumMilligrams": 250,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "entree-02-page",
+      "pageType": "product",
+      "products": [
+        "entree-02"
+      ],
+      "title": {
+        "en-CA": "Macaroni and cheese",
+        "fr-CA": "Macaroni au fromage"
+      },
+      "body": {
+        "en-CA": "Tender macaroni in a real cheddar sauce. One 250 g tray serves one person. Microwave it for 5 minutes and let it stand before eating.",
+        "fr-CA": "Des macaronis tendres dans une vraie sauce au cheddar. Une barquette de 250 g sert une personne. Chauffez-la au micro-ondes pendant 5 minutes et laissez-la reposer avant de manger."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "entree-02-promo",
+      "product": "entree-02",
+      "channel": "store",
+      "headline": {
+        "en-CA": "The cheesiest night of the week",
+        "fr-CA": "Le soir le plus fromagé de la semaine"
+      },
+      "body": {
+        "en-CA": "Real cheddar, tender pasta, no dishes.",
+        "fr-CA": "Du vrai cheddar, des pâtes tendres et pas de vaisselle."
+      }
+    }
+  ]
+}

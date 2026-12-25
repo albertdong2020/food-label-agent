@@ -1,0 +1,87 @@
+{
+  "product": {
+    "id": "bar-08",
+    "sku": "FK-BAR-08",
+    "category": "snackBar",
+    "name": {
+      "en-CA": "Lemon-filled oat bar",
+      "fr-CA": "Barre d’avoine fourrée au citron"
+    },
+    "ingredients": {
+      "en-CA": "Rolled oats, Lemon filling (sugars (sugar), water, lemon juice, corn starch), Wheat flour, Butter (milk), Salt",
+      "fr-CA": "Flocons d’avoine, Garniture au citron (sucres (sucre), eau, jus de citron, fécule de maïs), Farine de blé, Beurre (lait), Sel"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Oats, Wheat, Milk",
+      "fr-CA": "Contient : Avoine, Blé, Lait"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 40,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "A.18",
+    "referenceAmountValue": 40,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 2.5,
+    "transFatGrams": 0.1,
+    "sugarsGrams": 14,
+    "sodiumMilligrams": 70,
+    "unroundedSodiumMilligrams": 71,
+    "calciumMilligrams": 20,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "bar-08-page",
+      "pageType": "product",
+      "products": [
+        "bar-08"
+      ],
+      "title": {
+        "en-CA": "Lemon-filled oat bar",
+        "fr-CA": "Barre d’avoine fourrée au citron"
+      },
+      "body": {
+        "en-CA": "A buttery oat crust with a tangy lemon centre. Each bar weighs 40 g. Serve it cold on a warm afternoon.",
+        "fr-CA": "Une croûte d’avoine au beurre et un cœur de citron acidulé. Chaque barre pèse 40 g. Servez-la froide par un après-midi chaud."
+      }
+    },
+    {
+      "id": "bar-08-recipe",
+      "pageType": "recipe",
+      "products": [
+        "bar-08",
+        "yogurt-07"
+      ],
+      "title": {
+        "en-CA": "Lemon crumble cups",
+        "fr-CA": "Verrines au citron"
+      },
+      "body": {
+        "en-CA": "Serves 2. Crumble 2 lemon-filled oat bars into 2 glasses. Spoon 100 g of plain Greek yogurt over each one. Chill for 15 minutes and top with lemon zest.",
+        "fr-CA": "Donne 2 portions. Émiettez 2 barres d’avoine fourrées au citron dans 2 verres. Ajoutez 100 g de yogourt grec nature dans chacun. Réfrigérez pendant 15 minutes et garnissez de zeste de citron."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "bar-08-promo",
+      "product": "bar-08",
+      "channel": "store",
+      "headline": {
+        "en-CA": "Pucker up",
+        "fr-CA": "Un petit goût acidulé"
+      },
+      "body": {
+        "en-CA": "Lemon lovers, this one is for you.",
+        "fr-CA": "Amateurs de citron, celle-ci est pour vous."
+      }
+    }
+  ]
+}

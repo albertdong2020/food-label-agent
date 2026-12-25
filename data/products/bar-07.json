@@ -1,0 +1,71 @@
+{
+  "product": {
+    "id": "bar-07",
+    "sku": "FK-BAR-07",
+    "category": "snackBar",
+    "name": {
+      "en-CA": "Apple cinnamon oat bar",
+      "fr-CA": "Barre d’avoine aux pommes et à la cannelle"
+    },
+    "ingredients": {
+      "en-CA": "Rolled oats, Dried apples, Sugars (glucose syrup), Canola oil, Coconut, Cinnamon, Salt",
+      "fr-CA": "Flocons d’avoine, Pommes séchées, Sucres (sirop de glucose), Huile de canola, Noix de coco, Cannelle, Sel"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Oats",
+      "fr-CA": "Contient : Avoine"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 30,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "A.19",
+    "referenceAmountValue": 30,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 1.5,
+    "transFatGrams": 0,
+    "sugarsGrams": 9,
+    "sodiumMilligrams": 55,
+    "unroundedSodiumMilligrams": 54,
+    "calciumMilligrams": 20,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "bar-07-page",
+      "pageType": "product",
+      "products": [
+        "bar-07"
+      ],
+      "title": {
+        "en-CA": "Apple cinnamon oat bar",
+        "fr-CA": "Barre d’avoine aux pommes et à la cannelle"
+      },
+      "body": {
+        "en-CA": "Tastes like apple crisp, fits in a pocket. Each bar weighs 30 g. Warm it for 10 seconds in the microwave for a softer bite.",
+        "fr-CA": "Un goût de croustade aux pommes, en format de poche. Chaque barre pèse 30 g. Réchauffez-la pendant 10 secondes au micro-ondes pour une texture plus tendre."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "bar-07-promo",
+      "product": "bar-07",
+      "channel": "newsletter",
+      "headline": {
+        "en-CA": "Apple season never ends",
+        "fr-CA": "La saison des pommes ne finit jamais"
+      },
+      "body": {
+        "en-CA": "Apples, oats and cinnamon, all year round.",
+        "fr-CA": "Des pommes, de l’avoine et de la cannelle, toute l’année."
+      }
+    }
+  ]
+}

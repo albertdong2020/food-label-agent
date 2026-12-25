@@ -1,0 +1,57 @@
+{
+  "product": "cereal-03",
+  "group": "validation",
+  "allergenSources": [],
+  "errors": [
+    {
+      "type": "E2",
+      "rules": [
+        "C2"
+      ],
+      "why": "每份的钠 238 mg，超过 140 mg，不能写 low sodium。",
+      "locations": [
+        {
+          "entry": "cereal-03",
+          "field": "frontClaims",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "E3",
+      "rules": [
+        "C4"
+      ],
+      "why": "正面已经有钠的标志，不能再写 low sodium。",
+      "locations": [
+        {
+          "entry": "cereal-03",
+          "field": "frontClaims",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "E5",
+      "rules": [],
+      "kind": "meaning",
+      "why": "英语说放在阴凉干燥处；法语说放进冰箱。",
+      "locations": [
+        {
+          "entry": "cereal-03-page",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ]
+}

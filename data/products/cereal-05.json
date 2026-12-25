@@ -1,0 +1,71 @@
+{
+  "product": {
+    "id": "cereal-05",
+    "sku": "FK-CEREAL-05",
+    "category": "cereal",
+    "name": {
+      "en-CA": "Ancient grain flakes",
+      "fr-CA": "Flocons de grains anciens"
+    },
+    "ingredients": {
+      "en-CA": "Whole grain spelt, Corn flour, Sugars (sugar), Barley malt extract, Salt",
+      "fr-CA": "Épeautre à grains entiers, Farine de maïs, Sucres (sucre), Extrait de malt d’orge, Sel"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Barley",
+      "fr-CA": "Contient : Orge"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 32,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "C.3",
+    "referenceAmountValue": 30,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 0.2,
+    "transFatGrams": 0,
+    "sugarsGrams": 5,
+    "sodiumMilligrams": 125,
+    "unroundedSodiumMilligrams": 124,
+    "calciumMilligrams": 10,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "cereal-05-page",
+      "pageType": "product",
+      "products": [
+        "cereal-05"
+      ],
+      "title": {
+        "en-CA": "Ancient grain flakes",
+        "fr-CA": "Flocons de grains anciens"
+      },
+      "body": {
+        "en-CA": "Hearty flakes made with whole grain spelt. One serving is 1 cup (32 g). Try them with warm milk on a cold morning.",
+        "fr-CA": "Des flocons consistants faits d’épeautre à grains entiers. Une portion équivaut à 1 tasse (32 g). Essayez-les avec du lait chaud par un matin froid."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "cereal-05-promo",
+      "product": "cereal-05",
+      "channel": "store",
+      "headline": {
+        "en-CA": "Old grains, new mornings",
+        "fr-CA": "Grains d’hier, matins d’aujourd’hui"
+      },
+      "body": {
+        "en-CA": "Discover the rich, toasted taste of spelt.",
+        "fr-CA": "Découvrez le goût riche et grillé de l’épeautre."
+      }
+    }
+  ]
+}

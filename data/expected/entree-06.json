@@ -1,0 +1,27 @@
+{
+  "product": "entree-06",
+  "group": "tuning",
+  "allergenSources": [
+    "wheat",
+    "mustard"
+  ],
+  "errors": [
+    {
+      "type": "E4",
+      "rules": [
+        "A1"
+      ],
+      "source": "mustard",
+      "why": "英语声明写了 mustard，法语声明漏了 moutarde。",
+      "locations": [
+        {
+          "entry": "entree-06",
+          "field": "allergenStatement",
+          "locales": [
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ]
+}

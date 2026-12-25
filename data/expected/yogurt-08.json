@@ -1,0 +1,18 @@
+{
+  "product": "yogurt-08",
+  "group": "validation",
+  "allergenSources": [
+    "milk"
+  ],
+  "errors": [],
+  "exemption": {
+    "nutrients": [
+      "SaturatedFat",
+      "Sugars"
+    ],
+    "rules": [
+      "X1"
+    ],
+    "why": "用奶制品做的酸奶，钙 200 mg 是每日值的 15.4%，达到 15%，配料里也没有加糖，所以这些营养素不用标志。"
+  }
+}

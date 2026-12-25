@@ -1,0 +1,44 @@
+{
+  "product": "soup-03",
+  "group": "validation",
+  "allergenSources": [
+    "milk",
+    "wheat"
+  ],
+  "errors": [
+    {
+      "type": "E1",
+      "rules": [
+        "R1",
+        "R2",
+        "R4",
+        "R6"
+      ],
+      "why": "钠 340 mg 是每日值的 14.8%，取整后 15%，正好达到门槛，正面应该有钠的标志。",
+      "locations": [
+        {
+          "entry": "soup-03",
+          "field": "frontSymbolNutrients"
+        }
+      ]
+    },
+    {
+      "type": "E4",
+      "rules": [
+        "A1"
+      ],
+      "source": "wheat",
+      "why": "couscous 用小麦做成，但配料表和过敏原声明都没有写 wheat 或 blé。",
+      "locations": [
+        {
+          "entry": "soup-03",
+          "field": "allergenStatement",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ]
+}

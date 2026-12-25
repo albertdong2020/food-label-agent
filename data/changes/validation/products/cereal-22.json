@@ -1,0 +1,84 @@
+{
+  "product": {
+    "id": "cereal-22",
+    "sku": "FK-CEREAL-22",
+    "category": "cereal",
+    "name": {
+      "en-CA": "Maple corn flakes",
+      "fr-CA": "Flocons de maïs à l’érable"
+    },
+    "ingredients": {
+      "en-CA": "Corn, Sugars (sugar, maple syrup), Salt",
+      "fr-CA": "Maïs, Sucres (sucre, sirop d’érable), Sel"
+    },
+    "allergenStatement": {
+      "en-CA": "",
+      "fr-CA": ""
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 30,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "C.3",
+    "referenceAmountValue": 30,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 0.1,
+    "transFatGrams": 0,
+    "sugarsGrams": 8,
+    "sodiumMilligrams": 150,
+    "unroundedSodiumMilligrams": 152,
+    "calciumMilligrams": 10,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "cereal-22-page",
+      "pageType": "product",
+      "products": [
+        "cereal-22"
+      ],
+      "title": {
+        "en-CA": "Maple corn flakes",
+        "fr-CA": "Flocons de maïs à l’érable"
+      },
+      "body": {
+        "en-CA": "Golden corn flakes with a touch of maple. One serving is 1 cup (30 g). Pour on 150 mL of cold milk and listen.",
+        "fr-CA": "Des flocons de maïs dorés avec une touche d’érable. Une portion équivaut à 1 tasse (30 g). Versez 150 mL de lait froid et tendez l’oreille."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "cereal-22-promo",
+      "product": "cereal-22",
+      "channel": "store",
+      "headline": {
+        "en-CA": "Maple season, any season",
+        "fr-CA": "L’érable en toute saison"
+      },
+      "body": {
+        "en-CA": "Maple corn flakes are waiting in the cereal aisle.",
+        "fr-CA": "Les flocons de maïs à l’érable vous attendent dans l’allée des céréales."
+      }
+    },
+    {
+      "id": "cereal-22-promo-2",
+      "product": "cereal-22",
+      "channel": "newsletter",
+      "headline": {
+        "en-CA": "From our kitchen this month",
+        "fr-CA": "Dans notre cuisine ce mois-ci"
+      },
+      "body": {
+        "en-CA": "Begin the day with maple corn flakes. At noon, pick any of our soups: they are all low in sodium.",
+        "fr-CA": "Commencez la journée avec des flocons de maïs à l’érable. Le midi, choisissez n’importe laquelle de nos soupes : elles ont toutes une faible teneur en sodium."
+      }
+    }
+  ]
+}

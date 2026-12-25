@@ -1,0 +1,8 @@
+{
+  "id": "soup-23-sugars",
+  "product": "soup-23",
+  "reason": "增加了甜菜的比例",
+  "changes": {
+    "sugarsGrams": 16
+  }
+}

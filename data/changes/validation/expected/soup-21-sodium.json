@@ -1,0 +1,80 @@
+{
+  "change": "soup-21-sodium",
+  "product": "soup-21",
+  "affected": [
+    {
+      "type": "E1",
+      "rules": [
+        "R1",
+        "R2",
+        "R4",
+        "R6"
+      ],
+      "why": "钠 420 mg 是每日值的 18%，达到 15%，正面要加钠的标志。",
+      "locations": [
+        {
+          "entry": "soup-21",
+          "field": "frontSymbolNutrients"
+        }
+      ]
+    },
+    {
+      "type": "E2",
+      "rules": [
+        "C2"
+      ],
+      "why": "每份的钠 418 mg，超过 140 mg。bar-21 的食谱没有关联这个汤；cereal-22 的文案说所有的汤都是低钠。",
+      "locations": [
+        {
+          "entry": "soup-21",
+          "field": "frontClaims",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        },
+        {
+          "entry": "soup-21-page",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        },
+        {
+          "entry": "bar-21-recipe",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        },
+        {
+          "entry": "cereal-22-promo-2",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "E6",
+      "rules": [],
+      "why": "每份的钠写着 130 mg，变更后是 420 mg。",
+      "kind": "number",
+      "locations": [
+        {
+          "entry": "soup-21-page",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ],
+  "existing": []
+}

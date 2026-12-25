@@ -1,0 +1,11 @@
+{
+  "id": "entree-22-paneer",
+  "product": "entree-22",
+  "reason": "加入 paneer，增加蛋白质",
+  "changes": {
+    "ingredients": {
+      "en-CA": "Cooked rice, Chickpeas, Paneer, Tomatoes, Coconut milk, Spinach, Onions, Canola oil, Salt, Turmeric, Cumin",
+      "fr-CA": "Riz cuit, Pois chiches, Paneer, Tomates, Lait de coco, Épinards, Oignons, Huile de canola, Sel, Curcuma, Cumin"
+    }
+  }
+}

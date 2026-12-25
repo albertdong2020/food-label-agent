@@ -1,0 +1,58 @@
+{
+  "change": "soup-22-sodium",
+  "product": "soup-22",
+  "affected": [
+    {
+      "type": "E2",
+      "rules": [
+        "C2"
+      ],
+      "why": "每份的钠 158 mg，刚超过 140 mg。160 mg 只有每日值的 7%，不用标志。cereal-22 的文案说所有的汤都是低钠。",
+      "locations": [
+        {
+          "entry": "soup-22",
+          "field": "frontClaims",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        },
+        {
+          "entry": "soup-22-page",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        },
+        {
+          "entry": "cereal-22-promo-2",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ],
+  "existing": [
+    {
+      "type": "E2",
+      "rules": [
+        "C1"
+      ],
+      "why": "变更前的钠 132 mg，没有低于 5 mg，本来就不能写 sodium-free。",
+      "locations": [
+        {
+          "entry": "soup-22-promo-2",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "yogurt-21-sugar",
+  "product": "yogurt-21",
+  "reason": "加糖，让口味更甜",
+  "changes": {
+    "sugarsGrams": 20,
+    "ingredients": {
+      "en-CA": "Skim milk, Cream, Blueberries, Sugars (sugar), Bacterial cultures",
+      "fr-CA": "Lait écrémé, Crème, Bleuets, Sucres (sucre), Cultures bactériennes"
+    }
+  }
+}

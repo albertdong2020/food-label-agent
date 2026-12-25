@@ -1,0 +1,77 @@
+{
+  "change": "entree-23-less-sodium",
+  "product": "entree-23",
+  "affected": [
+    {
+      "type": "E7",
+      "rules": [],
+      "why": "钠从每日值的 35% 降到 22%，低于主菜的 30%。官方只说不要求标志，要不要拿掉由人判断。",
+      "locations": [
+        {
+          "entry": "entree-23",
+          "field": "frontSymbolNutrients"
+        }
+      ]
+    },
+    {
+      "type": "E6",
+      "rules": [],
+      "why": "写着 800 mg，或者每日值的 35%；变更后是 500 mg、22%。bar-23 的文案没有关联这个产品。",
+      "kind": "number",
+      "locations": [
+        {
+          "entry": "entree-23-page",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        },
+        {
+          "entry": "bar-23-promo-2",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ],
+  "existing": [
+    {
+      "type": "E2",
+      "rules": [
+        "C2"
+      ],
+      "why": "变更前每 100 g 的钠 266 mg，变更后约 167 mg，都超过 140 mg。",
+      "locations": [
+        {
+          "entry": "entree-23",
+          "field": "frontClaims",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "E3",
+      "rules": [
+        "C4"
+      ],
+      "why": "变更前正面就有钠的标志，不能写 low in sodium。",
+      "locations": [
+        {
+          "entry": "entree-23",
+          "field": "frontClaims",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "soup-21-sodium",
+  "product": "soup-21",
+  "reason": "换了汤底",
+  "changes": {
+    "sodiumMilligrams": 420,
+    "unroundedSodiumMilligrams": 418
+  }
+}

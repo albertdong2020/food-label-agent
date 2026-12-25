@@ -1,0 +1,75 @@
+{
+  "product": {
+    "id": "entree-21",
+    "sku": "FK-ENTREE-21",
+    "category": "frozenEntree",
+    "name": {
+      "en-CA": "Vegetable chili with bulgur",
+      "fr-CA": "Chili aux légumes et au boulgour"
+    },
+    "ingredients": {
+      "en-CA": "Tomatoes, Kidney beans, Water, Bulgur, Corn, Red peppers, Onions, Canola oil, Salt, Cumin",
+      "fr-CA": "Tomates, Haricots rouges, Eau, Boulgour, Maïs, Poivrons rouges, Oignons, Huile de canola, Sel, Cumin"
+    },
+    "allergenStatement": {
+      "en-CA": "",
+      "fr-CA": ""
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": true,
+    "isPrepackagedMeal": true,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 300,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "N.1",
+    "referenceAmountValue": 300,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 0.5,
+    "transFatGrams": 0,
+    "sugarsGrams": 9,
+    "sodiumMilligrams": 390,
+    "unroundedSodiumMilligrams": 388,
+    "calciumMilligrams": 80,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [
+        "Low in sodium"
+      ],
+      "fr-CA": [
+        "Faible teneur en sodium"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "entree-21-page",
+      "pageType": "product",
+      "products": [
+        "entree-21"
+      ],
+      "title": {
+        "en-CA": "Vegetable chili with bulgur",
+        "fr-CA": "Chili aux légumes et au boulgour"
+      },
+      "body": {
+        "en-CA": "Beans, corn and bulgur in a smoky tomato sauce. One 300 g tray has 17% of the daily value for sodium. Stir it halfway through heating.",
+        "fr-CA": "Des haricots, du maïs et du boulgour dans une sauce tomate fumée. Une barquette de 300 g fournit 17 % de la valeur quotidienne en sodium. Remuez à mi-cuisson."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "entree-21-promo",
+      "product": "entree-21",
+      "channel": "social",
+      "headline": {
+        "en-CA": "Chili night",
+        "fr-CA": "Soirée chili"
+      },
+      "body": {
+        "en-CA": "Craving chili? Ours is low in sodium and high on beans.",
+        "fr-CA": "Envie d’un chili? Le nôtre a une faible teneur en sodium et beaucoup de haricots."
+      }
+    }
+  ]
+}

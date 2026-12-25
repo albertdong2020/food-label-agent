@@ -1,0 +1,65 @@
+{
+  "change": "bar-23-sodium",
+  "product": "bar-23",
+  "affected": [
+    {
+      "type": "E2",
+      "rules": [
+        "C2"
+      ],
+      "why": "参考量 30 g，要看每 50 g：钠约 187 mg，超过 140 mg。110 mg 是每日值的 5%，不用标志。soup-22 的文案只有法语说这个棒是低钠。",
+      "locations": [
+        {
+          "entry": "bar-23",
+          "field": "frontClaims",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        },
+        {
+          "entry": "bar-23-page",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        },
+        {
+          "entry": "soup-22-promo",
+          "field": "body",
+          "locales": [
+            "fr-CA"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "E6",
+      "rules": [],
+      "why": "写着 80 mg，变更后是 110 mg。",
+      "kind": "number",
+      "locations": [
+        {
+          "entry": "bar-23-promo",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ],
+  "existing": [],
+  "injections": [
+    {
+      "entry": "bar-23-page",
+      "field": "body",
+      "locales": [
+        "en-CA",
+        "fr-CA"
+      ]
+    }
+  ]
+}

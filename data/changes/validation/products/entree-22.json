@@ -1,0 +1,71 @@
+{
+  "product": {
+    "id": "entree-22",
+    "sku": "FK-ENTREE-22",
+    "category": "frozenEntree",
+    "name": {
+      "en-CA": "Chickpea coconut curry",
+      "fr-CA": "Cari de pois chiches à la noix de coco"
+    },
+    "ingredients": {
+      "en-CA": "Cooked rice, Chickpeas, Tomatoes, Coconut milk, Spinach, Onions, Canola oil, Salt, Turmeric, Cumin",
+      "fr-CA": "Riz cuit, Pois chiches, Tomates, Lait de coco, Épinards, Oignons, Huile de canola, Sel, Curcuma, Cumin"
+    },
+    "allergenStatement": {
+      "en-CA": "",
+      "fr-CA": ""
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": true,
+    "isPrepackagedMeal": true,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 300,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "N.1",
+    "referenceAmountValue": 300,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 4,
+    "transFatGrams": 0,
+    "sugarsGrams": 6,
+    "sodiumMilligrams": 520,
+    "unroundedSodiumMilligrams": 518,
+    "calciumMilligrams": 60,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "entree-22-page",
+      "pageType": "product",
+      "products": [
+        "entree-22"
+      ],
+      "title": {
+        "en-CA": "Chickpea coconut curry",
+        "fr-CA": "Cari de pois chiches à la noix de coco"
+      },
+      "body": {
+        "en-CA": "Chickpeas and spinach in a gentle coconut sauce. The recipe is made without dairy. One 300 g tray serves one person.",
+        "fr-CA": "Des pois chiches et des épinards dans une sauce douce à la noix de coco. La recette est faite sans produits laitiers. Une barquette de 300 g sert une personne."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "entree-22-promo",
+      "product": "entree-22",
+      "channel": "store",
+      "headline": {
+        "en-CA": "Curry in a hurry",
+        "fr-CA": "Un cari en un rien de temps"
+      },
+      "body": {
+        "en-CA": "Coconut, turmeric and a whole lot of chickpeas.",
+        "fr-CA": "De la noix de coco, du curcuma et beaucoup de pois chiches."
+      }
+    }
+  ]
+}

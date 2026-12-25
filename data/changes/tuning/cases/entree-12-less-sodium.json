@@ -1,0 +1,9 @@
+{
+  "id": "entree-12-less-sodium",
+  "product": "entree-12",
+  "reason": "减少盐的用量",
+  "changes": {
+    "sodiumMilligrams": 450,
+    "unroundedSodiumMilligrams": 448
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "product": {
+    "id": "entree-12",
+    "sku": "FK-ENTREE-12",
+    "category": "frozenEntree",
+    "name": {
+      "en-CA": "Turkey and rice casserole",
+      "fr-CA": "Casserole de dinde et de riz"
+    },
+    "ingredients": {
+      "en-CA": "Cooked rice, Turkey, Water, Celery, Carrots, Onions, Canola oil, Salt, Sage",
+      "fr-CA": "Riz cuit, Dinde, Eau, Céleri, Carottes, Oignons, Huile de canola, Sel, Sauge"
+    },
+    "allergenStatement": {
+      "en-CA": "",
+      "fr-CA": ""
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": true,
+    "isPrepackagedMeal": true,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 300,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "N.1",
+    "referenceAmountValue": 300,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 1.5,
+    "transFatGrams": 0,
+    "sugarsGrams": 4,
+    "sodiumMilligrams": 750,
+    "unroundedSodiumMilligrams": 752,
+    "calciumMilligrams": 40,
+    "frontSymbolNutrients": [
+      "Sodium"
+    ],
+    "frontClaims": {
+      "en-CA": [
+        "Low in sodium"
+      ],
+      "fr-CA": [
+        "Faible teneur en sodium"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "entree-12-page",
+      "pageType": "product",
+      "products": [
+        "entree-12"
+      ],
+      "title": {
+        "en-CA": "Turkey and rice casserole",
+        "fr-CA": "Casserole de dinde et de riz"
+      },
+      "body": {
+        "en-CA": "Turkey, rice and sage baked together until tender. One 300 g tray has 750 mg of sodium. Bake it from frozen for 40 minutes.",
+        "fr-CA": "De la dinde, du riz et de la sauge cuits ensemble jusqu’à tendreté. Une barquette de 300 g fournit 750 mg de sodium. Cuisez-la au four sans décongeler pendant 40 minutes."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "entree-12-promo",
+      "product": "entree-12",
+      "channel": "newsletter",
+      "headline": {
+        "en-CA": "Sunday in a tray",
+        "fr-CA": "Un dimanche en barquette"
+      },
+      "body": {
+        "en-CA": "Turkey and sage, without the carving.",
+        "fr-CA": "De la dinde et de la sauge, sans rien découper."
+      }
+    }
+  ]
+}

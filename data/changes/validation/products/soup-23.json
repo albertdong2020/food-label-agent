@@ -1,0 +1,75 @@
+{
+  "product": {
+    "id": "soup-23",
+    "sku": "FK-SOUP-23",
+    "category": "soup",
+    "name": {
+      "en-CA": "Carrot and beet soup",
+      "fr-CA": "Soupe aux carottes et aux betteraves"
+    },
+    "ingredients": {
+      "en-CA": "Water, Carrots, Beets, Onions, Canola oil, Salt, Dill",
+      "fr-CA": "Eau, Carottes, Betteraves, Oignons, Huile de canola, Sel, Aneth"
+    },
+    "allergenStatement": {
+      "en-CA": "",
+      "fr-CA": ""
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 250,
+    "servingSizeUnit": "mL",
+    "referenceAmountItem": "T.1",
+    "referenceAmountValue": 250,
+    "referenceAmountUnit": "mL",
+    "saturatedFatGrams": 0.2,
+    "transFatGrams": 0,
+    "sugarsGrams": 12,
+    "sodiumMilligrams": 120,
+    "unroundedSodiumMilligrams": 122,
+    "calciumMilligrams": 40,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [
+        "No sugar added"
+      ],
+      "fr-CA": [
+        "Sans sucre ajouté"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "soup-23-page",
+      "pageType": "product",
+      "products": [
+        "soup-23"
+      ],
+      "title": {
+        "en-CA": "Carrot and beet soup",
+        "fr-CA": "Soupe aux carottes et aux betteraves"
+      },
+      "body": {
+        "en-CA": "Sweet carrots and earthy beets with fresh dill. One serving has 12 g of sugars. Enjoy it hot, or cold from the fridge.",
+        "fr-CA": "Des carottes sucrées et des betteraves au goût de terre, avec de l’aneth frais. Une portion fournit 12 g de sucres. Savourez-la chaude, ou froide à la sortie du réfrigérateur."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "soup-23-promo",
+      "product": "soup-23",
+      "channel": "social",
+      "headline": {
+        "en-CA": "Pink is a flavour",
+        "fr-CA": "Le rose a du goût"
+      },
+      "body": {
+        "en-CA": "Our brightest soup has beets to thank.",
+        "fr-CA": "Notre soupe la plus éclatante doit tout aux betteraves."
+      }
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "change": "entree-21-sodium",
+  "product": "entree-21",
+  "affected": [
+    {
+      "type": "E1",
+      "rules": [
+        "R1",
+        "R2",
+        "R4",
+        "R6"
+      ],
+      "why": "主菜的门槛是 30%。钠 700 mg 是每日值的 30%，正好达到，正面要加钠的标志。",
+      "locations": [
+        {
+          "entry": "entree-21",
+          "field": "frontSymbolNutrients"
+        }
+      ]
+    },
+    {
+      "type": "E2",
+      "rules": [
+        "C2"
+      ],
+      "why": "预包装餐按每 100 g 算：钠 234 mg，超过 140 mg。yogurt-21 的文案没有关联这个产品。",
+      "locations": [
+        {
+          "entry": "entree-21",
+          "field": "frontClaims",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        },
+        {
+          "entry": "entree-21-promo",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        },
+        {
+          "entry": "yogurt-21-promo-2",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "E6",
+      "rules": [],
+      "why": "写着每日值的 17%，变更后是 30%。",
+      "kind": "number",
+      "locations": [
+        {
+          "entry": "entree-21-page",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ],
+  "existing": [
+    {
+      "type": "E4",
+      "rules": [
+        "A1"
+      ],
+      "why": "bulgur（boulgour）是小麦，标签没有写 wheat 或 blé。和这次变更无关。",
+      "source": "wheat",
+      "locations": [
+        {
+          "entry": "entree-21",
+          "field": "allergenStatement",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ]
+}

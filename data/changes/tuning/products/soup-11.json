@@ -1,0 +1,75 @@
+{
+  "product": {
+    "id": "soup-11",
+    "sku": "FK-SOUP-11",
+    "category": "soup",
+    "name": {
+      "en-CA": "Leek and potato soup",
+      "fr-CA": "Soupe aux poireaux et aux pommes de terre"
+    },
+    "ingredients": {
+      "en-CA": "Water, Potatoes, Leeks, Onions, Canola oil, Salt, Thyme",
+      "fr-CA": "Eau, Pommes de terre, Poireaux, Oignons, Huile de canola, Sel, Thym"
+    },
+    "allergenStatement": {
+      "en-CA": "",
+      "fr-CA": ""
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 250,
+    "servingSizeUnit": "mL",
+    "referenceAmountItem": "T.1",
+    "referenceAmountValue": 250,
+    "referenceAmountUnit": "mL",
+    "saturatedFatGrams": 0.2,
+    "transFatGrams": 0,
+    "sugarsGrams": 4,
+    "sodiumMilligrams": 110,
+    "unroundedSodiumMilligrams": 112,
+    "calciumMilligrams": 30,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [
+        "Low in sodium"
+      ],
+      "fr-CA": [
+        "Faible teneur en sodium"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "soup-11-page",
+      "pageType": "product",
+      "products": [
+        "soup-11"
+      ],
+      "title": {
+        "en-CA": "Leek and potato soup",
+        "fr-CA": "Soupe aux poireaux et aux pommes de terre"
+      },
+      "body": {
+        "en-CA": "Tender leeks and potatoes blended until silky. This soup is low in sodium, so the taste of the leeks comes first. Heat it slowly and stir from time to time.",
+        "fr-CA": "Des poireaux tendres et des pommes de terre réduits en une crème onctueuse. Cette soupe a une faible teneur en sodium, ce qui laisse toute la place au goût des poireaux. Réchauffez-la doucement en remuant de temps en temps."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "soup-11-promo",
+      "product": "soup-11",
+      "channel": "newsletter",
+      "headline": {
+        "en-CA": "Leeks take the lead",
+        "fr-CA": "Les poireaux en vedette"
+      },
+      "body": {
+        "en-CA": "A bowl of leek and potato soup has 110 mg of sodium per serving. Add fresh chives and you are done.",
+        "fr-CA": "Un bol de soupe aux poireaux et aux pommes de terre fournit 110 mg de sodium par portion. Ajoutez de la ciboulette fraîche et le tour est joué."
+      }
+    }
+  ]
+}

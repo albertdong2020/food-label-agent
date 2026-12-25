@@ -1,0 +1,12 @@
+{
+  "id": "yogurt-11-sugar",
+  "product": "yogurt-11",
+  "reason": "加糖，让口味更甜",
+  "changes": {
+    "sugarsGrams": 19,
+    "ingredients": {
+      "en-CA": "Skim milk, Cream, Raspberries, Sugars (sugar), Bacterial cultures",
+      "fr-CA": "Lait écrémé, Crème, Framboises, Sucres (sucre), Cultures bactériennes"
+    }
+  }
+}

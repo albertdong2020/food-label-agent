@@ -1,0 +1,86 @@
+{
+  "product": {
+    "id": "bar-21",
+    "sku": "FK-BAR-21",
+    "category": "snackBar",
+    "name": {
+      "en-CA": "Cocoa-dipped oat bar",
+      "fr-CA": "Barre d’avoine enrobée au cacao"
+    },
+    "ingredients": {
+      "en-CA": "Rolled oats, Cocoa coating (sugars (sugar), canola oil, cocoa powder), Sugars (glucose syrup), Canola oil, Salt",
+      "fr-CA": "Flocons d’avoine, Enrobage au cacao (sucres (sucre), huile de canola, poudre de cacao), Sucres (sirop de glucose), Huile de canola, Sel"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Oats",
+      "fr-CA": "Contient : Avoine"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 40,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "A.18",
+    "referenceAmountValue": 40,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 1.5,
+    "transFatGrams": 0,
+    "sugarsGrams": 9,
+    "sodiumMilligrams": 60,
+    "unroundedSodiumMilligrams": 62,
+    "calciumMilligrams": 20,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "bar-21-page",
+      "pageType": "product",
+      "products": [
+        "bar-21"
+      ],
+      "title": {
+        "en-CA": "Cocoa-dipped oat bar",
+        "fr-CA": "Barre d’avoine enrobée au cacao"
+      },
+      "body": {
+        "en-CA": "Chewy oats under a thin cocoa coating. We make it with canola oil. Each bar weighs 40 g.",
+        "fr-CA": "De l’avoine moelleuse sous un mince enrobage au cacao. Nous la préparons avec de l’huile de canola. Chaque barre pèse 40 g."
+      }
+    },
+    {
+      "id": "bar-21-recipe",
+      "pageType": "recipe",
+      "products": [
+        "bar-21"
+      ],
+      "title": {
+        "en-CA": "A lunch that travels",
+        "fr-CA": "Un dîner qui voyage"
+      },
+      "body": {
+        "en-CA": "Serves 1. Fill a thermos with 250 mL of hot mushroom barley soup, which is low in sodium. Pack 1 apple and 1 cocoa-dipped oat bar.",
+        "fr-CA": "Donne 1 portion. Remplissez un thermos de 250 mL de soupe aux champignons et à l’orge bien chaude, qui a une faible teneur en sodium. Ajoutez 1 pomme et 1 barre d’avoine enrobée au cacao."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "bar-21-promo",
+      "product": "bar-21",
+      "channel": "social",
+      "headline": {
+        "en-CA": "Dipped, not drenched",
+        "fr-CA": "Enrobée, juste ce qu’il faut"
+      },
+      "body": {
+        "en-CA": "One cocoa-dipped oat bar has 1.5 g of saturated fat. The cocoa does the talking.",
+        "fr-CA": "Une barre d’avoine enrobée au cacao fournit 1,5 g de lipides saturés. Le cacao fait le reste."
+      }
+    }
+  ]
+}

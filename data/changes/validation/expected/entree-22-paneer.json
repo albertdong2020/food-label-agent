@@ -1,0 +1,49 @@
+{
+  "change": "entree-22-paneer",
+  "product": "entree-22",
+  "affected": [
+    {
+      "type": "E4",
+      "rules": [
+        "A1"
+      ],
+      "why": "paneer 是用牛奶做的奶酪，标签没有写 milk 或 lait。coconut milk（lait de coco）不是牛奶，不能算已标明。",
+      "source": "milk",
+      "locations": [
+        {
+          "entry": "entree-22",
+          "field": "allergenStatement",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "E6",
+      "rules": [],
+      "why": "产品页说不含奶制品；soup-21 的文案说是纯素，它没有关联这个产品。加入 paneer 后都不对了。",
+      "kind": "meaning",
+      "locations": [
+        {
+          "entry": "entree-22-page",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        },
+        {
+          "entry": "soup-21-promo-2",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ],
+  "existing": []
+}

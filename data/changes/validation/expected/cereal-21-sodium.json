@@ -1,0 +1,72 @@
+{
+  "change": "cereal-21-sodium",
+  "product": "cereal-21",
+  "affected": [
+    {
+      "type": "E1",
+      "rules": [
+        "R1",
+        "R2",
+        "R4",
+        "R6"
+      ],
+      "why": "参考量 30 g，门槛是 10%。钠 240 mg 取整后是每日值的 10%，正面要加钠的标志。",
+      "locations": [
+        {
+          "entry": "cereal-21",
+          "field": "frontSymbolNutrients"
+        }
+      ]
+    },
+    {
+      "type": "E2",
+      "rules": [
+        "C2"
+      ],
+      "why": "每 50 g 的钠约 397 mg，超过 140 mg。yogurt-21 的食谱没有关联这个谷物。",
+      "locations": [
+        {
+          "entry": "cereal-21",
+          "field": "frontClaims",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        },
+        {
+          "entry": "cereal-21-page",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        },
+        {
+          "entry": "yogurt-21-recipe",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "E6",
+      "rules": [],
+      "why": "每份的钠写着 80 mg，变更后是 240 mg。",
+      "kind": "number",
+      "locations": [
+        {
+          "entry": "cereal-21-promo",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ],
+  "existing": []
+}

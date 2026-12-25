@@ -1,0 +1,9 @@
+{
+  "id": "entree-21-sodium",
+  "product": "entree-21",
+  "reason": "调味配方改了",
+  "changes": {
+    "sodiumMilligrams": 700,
+    "unroundedSodiumMilligrams": 702
+  }
+}

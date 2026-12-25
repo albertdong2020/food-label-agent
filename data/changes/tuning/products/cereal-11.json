@@ -1,0 +1,75 @@
+{
+  "product": {
+    "id": "cereal-11",
+    "sku": "FK-CEREAL-11",
+    "category": "cereal",
+    "name": {
+      "en-CA": "Puffed wheat squares",
+      "fr-CA": "Carrés de blé soufflé"
+    },
+    "ingredients": {
+      "en-CA": "Whole grain wheat, Sugars (sugar), Salt",
+      "fr-CA": "Blé à grains entiers, Sucres (sucre), Sel"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Wheat",
+      "fr-CA": "Contient : Blé"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 30,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "C.3",
+    "referenceAmountValue": 30,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 0.1,
+    "transFatGrams": 0,
+    "sugarsGrams": 2,
+    "sodiumMilligrams": 70,
+    "unroundedSodiumMilligrams": 72,
+    "calciumMilligrams": 10,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [
+        "Low in sodium"
+      ],
+      "fr-CA": [
+        "Faible teneur en sodium"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "cereal-11-page",
+      "pageType": "product",
+      "products": [
+        "cereal-11"
+      ],
+      "title": {
+        "en-CA": "Puffed wheat squares",
+        "fr-CA": "Carrés de blé soufflé"
+      },
+      "body": {
+        "en-CA": "Light squares of puffed whole grain wheat. One serving is 1 cup (30 g). They stay crisp to the last spoonful.",
+        "fr-CA": "De légers carrés de blé soufflé à grains entiers. Une portion équivaut à 1 tasse (30 g). Ils restent croustillants jusqu’à la dernière cuillerée."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "cereal-11-promo",
+      "product": "cereal-11",
+      "channel": "social",
+      "headline": {
+        "en-CA": "Square meals",
+        "fr-CA": "Un déjeuner carré"
+      },
+      "body": {
+        "en-CA": "Puffed wheat squares are low in sodium and big on crunch. Who is in?",
+        "fr-CA": "Les carrés de blé soufflé ont une faible teneur en sodium et beaucoup de croquant. Qui en veut?"
+      }
+    }
+  ]
+}

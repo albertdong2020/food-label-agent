@@ -1,0 +1,9 @@
+{
+  "id": "cereal-22-salt",
+  "product": "cereal-22",
+  "reason": "稍微增加了盐",
+  "changes": {
+    "sodiumMilligrams": 170,
+    "unroundedSodiumMilligrams": 172
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "cereal-12-sodium",
+  "product": "cereal-12",
+  "reason": "换了供应商",
+  "changes": {
+    "sodiumMilligrams": 230,
+    "unroundedSodiumMilligrams": 232
+  }
+}

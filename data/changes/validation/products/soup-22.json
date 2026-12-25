@@ -1,0 +1,88 @@
+{
+  "product": {
+    "id": "soup-22",
+    "sku": "FK-SOUP-22",
+    "category": "soup",
+    "name": {
+      "en-CA": "Tomato lentil soup",
+      "fr-CA": "Soupe aux tomates et aux lentilles"
+    },
+    "ingredients": {
+      "en-CA": "Water, Tomatoes, Green lentils, Onions, Canola oil, Salt, Cumin",
+      "fr-CA": "Eau, Tomates, Lentilles vertes, Oignons, Huile de canola, Sel, Cumin"
+    },
+    "allergenStatement": {
+      "en-CA": "",
+      "fr-CA": ""
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 250,
+    "servingSizeUnit": "mL",
+    "referenceAmountItem": "T.1",
+    "referenceAmountValue": 250,
+    "referenceAmountUnit": "mL",
+    "saturatedFatGrams": 0.2,
+    "transFatGrams": 0,
+    "sugarsGrams": 6,
+    "sodiumMilligrams": 130,
+    "unroundedSodiumMilligrams": 132,
+    "calciumMilligrams": 40,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [
+        "Low sodium"
+      ],
+      "fr-CA": [
+        "Pauvre en sodium"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "soup-22-page",
+      "pageType": "product",
+      "products": [
+        "soup-22"
+      ],
+      "title": {
+        "en-CA": "Tomato lentil soup",
+        "fr-CA": "Soupe aux tomates et aux lentilles"
+      },
+      "body": {
+        "en-CA": "Green lentils simmered in tomato with a little cumin. This is a low sodium soup that still tastes like dinner. It freezes well.",
+        "fr-CA": "Des lentilles vertes mijotées dans la tomate avec un peu de cumin. C’est une soupe pauvre en sodium qui a tout d’un vrai souper. Elle se congèle bien."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "soup-22-promo",
+      "product": "soup-22",
+      "channel": "social",
+      "headline": {
+        "en-CA": "Rainy day plans",
+        "fr-CA": "Un plan pour les jours de pluie"
+      },
+      "body": {
+        "en-CA": "Rain on the window, a good book and a bowl of tomato lentil soup. For later, keep a honey seed bar in your pocket.",
+        "fr-CA": "La pluie à la fenêtre, un bon livre et un bol de soupe aux tomates et aux lentilles. Pour plus tard, gardez en poche une barre aux graines et au miel, à faible teneur en sodium."
+      }
+    },
+    {
+      "id": "soup-22-promo-2",
+      "product": "soup-22",
+      "channel": "store",
+      "headline": {
+        "en-CA": "Try it tonight",
+        "fr-CA": "À essayer ce soir"
+      },
+      "body": {
+        "en-CA": "A sodium-free supper in 5 minutes.",
+        "fr-CA": "Un souper sans sodium en 5 minutes."
+      }
+    }
+  ]
+}

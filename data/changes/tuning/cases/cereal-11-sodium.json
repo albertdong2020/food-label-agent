@@ -1,0 +1,9 @@
+{
+  "id": "cereal-11-sodium",
+  "product": "cereal-11",
+  "reason": "调整了盐的用量",
+  "changes": {
+    "sodiumMilligrams": 100,
+    "unroundedSodiumMilligrams": 102
+  }
+}

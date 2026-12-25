@@ -1,0 +1,75 @@
+{
+  "product": {
+    "id": "soup-12",
+    "sku": "FK-SOUP-12",
+    "category": "soup",
+    "name": {
+      "en-CA": "Pumpkin soup",
+      "fr-CA": "Soupe à la citrouille"
+    },
+    "ingredients": {
+      "en-CA": "Water, Pumpkin purée, Carrots, Onions, Canola oil, Salt, Nutmeg",
+      "fr-CA": "Eau, Purée de citrouille, Carottes, Oignons, Huile de canola, Sel, Muscade"
+    },
+    "allergenStatement": {
+      "en-CA": "",
+      "fr-CA": ""
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 250,
+    "servingSizeUnit": "mL",
+    "referenceAmountItem": "T.1",
+    "referenceAmountValue": 250,
+    "referenceAmountUnit": "mL",
+    "saturatedFatGrams": 0.2,
+    "transFatGrams": 0,
+    "sugarsGrams": 13,
+    "sodiumMilligrams": 320,
+    "unroundedSodiumMilligrams": 318,
+    "calciumMilligrams": 40,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [
+        "No added sugar"
+      ],
+      "fr-CA": [
+        "Sans sucre ajouté"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "soup-12-page",
+      "pageType": "product",
+      "products": [
+        "soup-12"
+      ],
+      "title": {
+        "en-CA": "Pumpkin soup",
+        "fr-CA": "Soupe à la citrouille"
+      },
+      "body": {
+        "en-CA": "Velvety pumpkin with a pinch of nutmeg. Each serving has 13 g of sugars, all from the vegetables. Serve it with toasted seeds.",
+        "fr-CA": "Une citrouille veloutée relevée d’une pincée de muscade. Chaque portion fournit 13 g de sucres, qui viennent tous des légumes. Servez-la avec des graines grillées."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "soup-12-promo",
+      "product": "soup-12",
+      "channel": "store",
+      "headline": {
+        "en-CA": "Fall in a bowl",
+        "fr-CA": "L’automne dans un bol"
+      },
+      "body": {
+        "en-CA": "Pumpkin soup is back for the season. Look for the orange label.",
+        "fr-CA": "La soupe à la citrouille est de retour pour la saison. Cherchez l’étiquette orange."
+      }
+    }
+  ]
+}

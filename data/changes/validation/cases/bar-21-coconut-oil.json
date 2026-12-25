@@ -1,0 +1,12 @@
+{
+  "id": "bar-21-coconut-oil",
+  "product": "bar-21",
+  "reason": "用椰子油代替菜籽油",
+  "changes": {
+    "saturatedFatGrams": 3.5,
+    "ingredients": {
+      "en-CA": "Rolled oats, Cocoa coating (sugars (sugar), coconut oil, cocoa powder), Sugars (glucose syrup), Coconut oil, Salt",
+      "fr-CA": "Flocons d’avoine, Enrobage au cacao (sucres (sucre), huile de noix de coco, poudre de cacao), Sucres (sirop de glucose), Huile de noix de coco, Sel"
+    }
+  }
+}

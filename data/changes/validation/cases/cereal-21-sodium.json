@@ -1,0 +1,9 @@
+{
+  "id": "cereal-21-sodium",
+  "product": "cereal-21",
+  "reason": "换了烘烤工艺",
+  "changes": {
+    "sodiumMilligrams": 240,
+    "unroundedSodiumMilligrams": 238
+  }
+}

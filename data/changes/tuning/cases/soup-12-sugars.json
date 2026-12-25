@@ -1,0 +1,8 @@
+{
+  "id": "soup-12-sugars",
+  "product": "soup-12",
+  "reason": "增加了南瓜和胡萝卜的比例",
+  "changes": {
+    "sugarsGrams": 17
+  }
+}

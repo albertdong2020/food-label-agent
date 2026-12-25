@@ -1,0 +1,84 @@
+{
+  "product": {
+    "id": "bar-11",
+    "sku": "FK-BAR-11",
+    "category": "snackBar",
+    "name": {
+      "en-CA": "Fig bar",
+      "fr-CA": "Barre aux figues"
+    },
+    "ingredients": {
+      "en-CA": "Wheat flour, Fig filling (figs, sugars (sugar), water), Canola oil, Salt",
+      "fr-CA": "Farine de blé, Garniture aux figues (figues, sucres (sucre), eau), Huile de canola, Sel"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Wheat",
+      "fr-CA": "Contient : Blé"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 40,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "A.18",
+    "referenceAmountValue": 40,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 0.5,
+    "transFatGrams": 0,
+    "sugarsGrams": 14,
+    "sodiumMilligrams": 85,
+    "unroundedSodiumMilligrams": 86,
+    "calciumMilligrams": 40,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "bar-11-page",
+      "pageType": "product",
+      "products": [
+        "bar-11"
+      ],
+      "title": {
+        "en-CA": "Fig bar",
+        "fr-CA": "Barre aux figues"
+      },
+      "body": {
+        "en-CA": "A soft crust around a thick fig filling. Each bar weighs 40 g. Once the box is open, finish it within 14 days.",
+        "fr-CA": "Une croûte tendre autour d’une épaisse garniture aux figues. Chaque barre pèse 40 g. Une fois la boîte ouverte, consommez-la dans les 14 jours."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "bar-11-promo",
+      "product": "bar-11",
+      "channel": "social",
+      "headline": {
+        "en-CA": "Go figure",
+        "fr-CA": "La figue a la cote"
+      },
+      "body": {
+        "en-CA": "Soft, sweet and ready for your lunch box.",
+        "fr-CA": "Tendre, sucrée et prête pour votre boîte à lunch."
+      }
+    },
+    {
+      "id": "bar-11-promo-2",
+      "product": "bar-11",
+      "channel": "newsletter",
+      "headline": {
+        "en-CA": "Breakfast on the shelf",
+        "fr-CA": "Le déjeuner est en tablette"
+      },
+      "body": {
+        "en-CA": "This month we are talking about breakfast. All our cereals are low in sodium, and a fig bar travels well when you are late.",
+        "fr-CA": "Ce mois-ci, nous parlons du déjeuner. Toutes nos céréales ont une faible teneur en sodium, et une barre aux figues se transporte bien quand on est en retard."
+      }
+    }
+  ]
+}

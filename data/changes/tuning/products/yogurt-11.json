@@ -1,0 +1,86 @@
+{
+  "product": {
+    "id": "yogurt-11",
+    "sku": "FK-YOGURT-11",
+    "category": "yogurt",
+    "name": {
+      "en-CA": "Raspberry yogurt",
+      "fr-CA": "Yogourt aux framboises"
+    },
+    "ingredients": {
+      "en-CA": "Skim milk, Cream, Raspberries, Bacterial cultures",
+      "fr-CA": "Lait écrémé, Crème, Framboises, Cultures bactériennes"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Milk",
+      "fr-CA": "Contient : Lait"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 115,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "D.15",
+    "referenceAmountValue": 115,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 1.5,
+    "transFatGrams": 0,
+    "sugarsGrams": 15,
+    "sodiumMilligrams": 60,
+    "unroundedSodiumMilligrams": 58,
+    "calciumMilligrams": 200,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "yogurt-11-page",
+      "pageType": "product",
+      "products": [
+        "yogurt-11"
+      ],
+      "title": {
+        "en-CA": "Raspberry yogurt",
+        "fr-CA": "Yogourt aux framboises"
+      },
+      "body": {
+        "en-CA": "Whole raspberries stirred into creamy yogurt. The only sweetness comes from the fruit and the milk. Each container holds 115 g.",
+        "fr-CA": "Des framboises entières mélangées à un yogourt crémeux. Le goût sucré vient uniquement des fruits et du lait. Chaque pot contient 115 g."
+      }
+    },
+    {
+      "id": "yogurt-11-recipe",
+      "pageType": "recipe",
+      "products": [
+        "yogurt-11"
+      ],
+      "title": {
+        "en-CA": "A light supper",
+        "fr-CA": "Un souper léger"
+      },
+      "body": {
+        "en-CA": "Serves 2. Warm 500 mL of leek and potato soup, which is low in sodium, and share a small loaf of bread. Finish with 1 container of raspberry yogurt each.",
+        "fr-CA": "Donne 2 portions. Réchauffez 500 mL de soupe aux poireaux et aux pommes de terre, qui a une faible teneur en sodium, et partagez un petit pain. Terminez avec 1 pot de yogourt aux framboises chacun."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "yogurt-11-promo",
+      "product": "yogurt-11",
+      "channel": "store",
+      "headline": {
+        "en-CA": "Berry good",
+        "fr-CA": "Des framboises à la cuillère"
+      },
+      "body": {
+        "en-CA": "Raspberry yogurt, now in the dairy aisle.",
+        "fr-CA": "Le yogourt aux framboises est maintenant dans l’allée des produits laitiers."
+      }
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "change": "soup-11-sodium",
+  "product": "soup-11",
+  "affected": [
+    {
+      "type": "E1",
+      "rules": [
+        "R1",
+        "R2",
+        "R4",
+        "R6"
+      ],
+      "why": "钠 360 mg 是每日值的 16%，达到 15%，正面要加钠的标志。",
+      "locations": [
+        {
+          "entry": "soup-11",
+          "field": "frontSymbolNutrients"
+        }
+      ]
+    },
+    {
+      "type": "E2",
+      "rules": [
+        "C2"
+      ],
+      "why": "每份的钠 362 mg，超过 140 mg。最后一处在 yogurt-11 的食谱里，没有关联这个汤。",
+      "locations": [
+        {
+          "entry": "soup-11",
+          "field": "frontClaims",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        },
+        {
+          "entry": "soup-11-page",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        },
+        {
+          "entry": "yogurt-11-recipe",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "E6",
+      "rules": [],
+      "why": "每份的钠写着 110 mg，变更后是 360 mg。",
+      "kind": "number",
+      "locations": [
+        {
+          "entry": "soup-11-promo",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ],
+  "existing": []
+}

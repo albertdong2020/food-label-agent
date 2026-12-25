@@ -1,0 +1,58 @@
+{
+  "change": "bar-22-meringue",
+  "product": "bar-22",
+  "affected": [
+    {
+      "type": "E4",
+      "rules": [
+        "A1"
+      ],
+      "why": "meringue 用蛋白做成，标签没有写 egg 或 œuf。",
+      "source": "egg",
+      "locations": [
+        {
+          "entry": "bar-22",
+          "field": "allergenStatement",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "E6",
+      "rules": [],
+      "why": "产品页说不含鸡蛋，加入蛋白霜后不对了。",
+      "kind": "meaning",
+      "locations": [
+        {
+          "entry": "bar-22-page",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ],
+  "existing": [
+    {
+      "type": "E1",
+      "rules": [
+        "R1",
+        "R2",
+        "R4",
+        "R6"
+      ],
+      "why": "变更前糖 16 g 就是每日值的 16%，达到 15%，正面本来就该有糖的标志。",
+      "locations": [
+        {
+          "entry": "bar-22",
+          "field": "frontSymbolNutrients"
+        }
+      ]
+    }
+  ]
+}

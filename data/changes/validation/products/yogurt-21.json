@@ -1,0 +1,99 @@
+{
+  "product": {
+    "id": "yogurt-21",
+    "sku": "FK-YOGURT-21",
+    "category": "yogurt",
+    "name": {
+      "en-CA": "Blueberry yogurt",
+      "fr-CA": "Yogourt aux bleuets"
+    },
+    "ingredients": {
+      "en-CA": "Skim milk, Cream, Blueberries, Bacterial cultures",
+      "fr-CA": "Lait écrémé, Crème, Bleuets, Cultures bactériennes"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Milk",
+      "fr-CA": "Contient : Lait"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 115,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "D.15",
+    "referenceAmountValue": 115,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 1.5,
+    "transFatGrams": 0,
+    "sugarsGrams": 15,
+    "sodiumMilligrams": 55,
+    "unroundedSodiumMilligrams": 56,
+    "calciumMilligrams": 200,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "yogurt-21-page",
+      "pageType": "product",
+      "products": [
+        "yogurt-21"
+      ],
+      "title": {
+        "en-CA": "Blueberry yogurt",
+        "fr-CA": "Yogourt aux bleuets"
+      },
+      "body": {
+        "en-CA": "Creamy yogurt with whole blueberries. We sweeten it with fruit and nothing else. Each container holds 115 g.",
+        "fr-CA": "Un yogourt crémeux aux bleuets entiers. Nous le sucrons avec des fruits et rien d’autre. Chaque pot contient 115 g."
+      }
+    },
+    {
+      "id": "yogurt-21-recipe",
+      "pageType": "recipe",
+      "products": [
+        "yogurt-21"
+      ],
+      "title": {
+        "en-CA": "Blueberry barley parfait",
+        "fr-CA": "Parfait aux bleuets et à l’orge"
+      },
+      "body": {
+        "en-CA": "Serves 2. Layer 2 containers of blueberry yogurt with 60 g of toasted barley puffs, a cereal that is low in sodium. Chill for 10 minutes.",
+        "fr-CA": "Donne 2 portions. Alternez 2 pots de yogourt aux bleuets et 60 g d’orge soufflée grillée, une céréale à faible teneur en sodium. Réfrigérez pendant 10 minutes."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "yogurt-21-promo",
+      "product": "yogurt-21",
+      "channel": "store",
+      "headline": {
+        "en-CA": "True blue",
+        "fr-CA": "Bleu pour vrai"
+      },
+      "body": {
+        "en-CA": "One container of blueberry yogurt has 15 g of sugars.",
+        "fr-CA": "Un pot de yogourt aux bleuets fournit 15 g de sucres."
+      }
+    },
+    {
+      "id": "yogurt-21-promo-2",
+      "product": "yogurt-21",
+      "channel": "newsletter",
+      "headline": {
+        "en-CA": "Dinner and dessert, sorted",
+        "fr-CA": "Le souper et le dessert sont réglés"
+      },
+      "body": {
+        "en-CA": "Our vegetable chili with bulgur is low in sodium and ready in minutes. Blueberry yogurt takes care of dessert.",
+        "fr-CA": "Notre chili aux légumes et au boulgour a une faible teneur en sodium et se prépare en quelques minutes. Le yogourt aux bleuets s’occupe du dessert."
+      }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "product": {
+    "id": "soup-21",
+    "sku": "FK-SOUP-21",
+    "category": "soup",
+    "name": {
+      "en-CA": "Mushroom barley soup",
+      "fr-CA": "Soupe aux champignons et à l’orge"
+    },
+    "ingredients": {
+      "en-CA": "Water, Mushrooms, Pearl barley, Carrots, Onions, Canola oil, Salt, Thyme",
+      "fr-CA": "Eau, Champignons, Orge perlé, Carottes, Oignons, Huile de canola, Sel, Thym"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Barley",
+      "fr-CA": "Contient : Orge"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 250,
+    "servingSizeUnit": "mL",
+    "referenceAmountItem": "T.1",
+    "referenceAmountValue": 250,
+    "referenceAmountUnit": "mL",
+    "saturatedFatGrams": 0.2,
+    "transFatGrams": 0,
+    "sugarsGrams": 3,
+    "sodiumMilligrams": 130,
+    "unroundedSodiumMilligrams": 128,
+    "calciumMilligrams": 20,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [
+        "Low in sodium"
+      ],
+      "fr-CA": [
+        "Faible teneur en sodium"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "soup-21-page",
+      "pageType": "product",
+      "products": [
+        "soup-21"
+      ],
+      "title": {
+        "en-CA": "Mushroom barley soup",
+        "fr-CA": "Soupe aux champignons et à l’orge"
+      },
+      "body": {
+        "en-CA": "Meaty mushrooms and chewy barley in a clear broth. It is low in sodium: one serving has 130 mg of sodium. Let it simmer for 5 minutes before serving.",
+        "fr-CA": "Des champignons charnus et de l’orge tendre dans un bouillon clair. Elle a une faible teneur en sodium : une portion fournit 130 mg de sodium. Laissez-la mijoter pendant 5 minutes avant de servir."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "soup-21-promo",
+      "product": "soup-21",
+      "channel": "store",
+      "headline": {
+        "en-CA": "Woodsy and warm",
+        "fr-CA": "Un goût de sous-bois"
+      },
+      "body": {
+        "en-CA": "Mushrooms, barley and thyme in every spoonful.",
+        "fr-CA": "Des champignons, de l’orge et du thym à chaque cuillerée."
+      }
+    },
+    {
+      "id": "soup-21-promo-2",
+      "product": "soup-21",
+      "channel": "newsletter",
+      "headline": {
+        "en-CA": "Dinner for two moods",
+        "fr-CA": "Un souper, deux humeurs"
+      },
+      "body": {
+        "en-CA": "Start with a cup of mushroom barley soup, then heat up our chickpea coconut curry. It is a vegan meal that is ready in 6 minutes.",
+        "fr-CA": "Commencez par une tasse de soupe aux champignons et à l’orge, puis réchauffez notre cari de pois chiches à la noix de coco. C’est un repas végétalien prêt en 6 minutes."
+      }
+    }
+  ]
+}

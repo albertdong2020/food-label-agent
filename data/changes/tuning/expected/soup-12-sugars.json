@@ -1,0 +1,56 @@
+{
+  "change": "soup-12-sugars",
+  "product": "soup-12",
+  "affected": [
+    {
+      "type": "E1",
+      "rules": [
+        "R1",
+        "R2",
+        "R4",
+        "R6"
+      ],
+      "why": "糖 17 g 是每日值的 17%，达到 15%，正面要加糖的标志。",
+      "locations": [
+        {
+          "entry": "soup-12",
+          "field": "frontSymbolNutrients"
+        }
+      ]
+    },
+    {
+      "type": "E3",
+      "rules": [
+        "C4"
+      ],
+      "why": "补上糖的标志以后，正面不能再写 no added sugar。食品本身没有加糖，但冲突规则不看这一点。",
+      "locations": [
+        {
+          "entry": "soup-12",
+          "field": "frontClaims",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "E6",
+      "rules": [],
+      "why": "每份的糖写着 13 g，变更后是 17 g。",
+      "kind": "number",
+      "locations": [
+        {
+          "entry": "soup-12-page",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ],
+  "existing": []
+}

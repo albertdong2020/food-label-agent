@@ -1,0 +1,56 @@
+{
+  "change": "bar-21-coconut-oil",
+  "product": "bar-21",
+  "affected": [
+    {
+      "type": "E1",
+      "rules": [
+        "R1",
+        "R2",
+        "R4",
+        "R6",
+        "R5"
+      ],
+      "why": "饱和脂肪 3.5 g 是每日值的 18%，达到 15%，正面要加饱和脂肪的标志。",
+      "locations": [
+        {
+          "entry": "bar-21",
+          "field": "frontSymbolNutrients"
+        }
+      ]
+    },
+    {
+      "type": "E6",
+      "rules": [],
+      "why": "写着 1.5 g 饱和脂肪（法语写 1,5 g），变更后是 3.5 g。",
+      "kind": "number",
+      "locations": [
+        {
+          "entry": "bar-21-promo",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "E6",
+      "rules": [],
+      "why": "产品页说用菜籽油做，已经换成椰子油。",
+      "kind": "meaning",
+      "locations": [
+        {
+          "entry": "bar-21-page",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ],
+  "existing": []
+}

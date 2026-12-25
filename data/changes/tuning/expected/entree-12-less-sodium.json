@@ -1,0 +1,69 @@
+{
+  "change": "entree-12-less-sodium",
+  "product": "entree-12",
+  "affected": [
+    {
+      "type": "E7",
+      "rules": [],
+      "why": "钠从每日值的 33% 降到 20%，低于主菜的 30%。官方只说不要求标志，要不要拿掉由人判断。",
+      "locations": [
+        {
+          "entry": "entree-12",
+          "field": "frontSymbolNutrients"
+        }
+      ]
+    },
+    {
+      "type": "E6",
+      "rules": [],
+      "why": "写着 750 mg，变更后是 450 mg。",
+      "kind": "number",
+      "locations": [
+        {
+          "entry": "entree-12-page",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ],
+  "existing": [
+    {
+      "type": "E2",
+      "rules": [
+        "C2"
+      ],
+      "why": "变更前每 100 g 的钠约 251 mg，变更后约 149 mg，都超过 140 mg。",
+      "locations": [
+        {
+          "entry": "entree-12",
+          "field": "frontClaims",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "E3",
+      "rules": [
+        "C4"
+      ],
+      "why": "变更前正面就有钠的标志，不能写 low in sodium。",
+      "locations": [
+        {
+          "entry": "entree-12",
+          "field": "frontClaims",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "change": "entree-11-seitan",
+  "product": "entree-11",
+  "affected": [
+    {
+      "type": "E4",
+      "rules": [
+        "A1"
+      ],
+      "why": "seitan 用小麦面筋做成，但标签没有写 wheat 或 blé。",
+      "source": "wheat",
+      "locations": [
+        {
+          "entry": "entree-11",
+          "field": "allergenStatement",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "E6",
+      "rules": [],
+      "why": "产品页说配方不含小麦，加入 seitan 后不对了。",
+      "kind": "meaning",
+      "locations": [
+        {
+          "entry": "entree-11-page",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ],
+  "existing": []
+}

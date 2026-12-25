@@ -1,0 +1,90 @@
+{
+  "product": {
+    "id": "cereal-21",
+    "sku": "FK-CEREAL-21",
+    "category": "cereal",
+    "name": {
+      "en-CA": "Toasted barley puffs",
+      "fr-CA": "Orge soufflée grillée"
+    },
+    "ingredients": {
+      "en-CA": "Whole grain barley, Sugars (sugar), Salt",
+      "fr-CA": "Orge à grains entiers, Sucres (sucre), Sel"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Barley",
+      "fr-CA": "Contient : Orge"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 30,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "C.3",
+    "referenceAmountValue": 30,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 0.2,
+    "transFatGrams": 0,
+    "sugarsGrams": 3,
+    "sodiumMilligrams": 80,
+    "unroundedSodiumMilligrams": 82,
+    "calciumMilligrams": 10,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [
+        "Low in sodium"
+      ],
+      "fr-CA": [
+        "Faible teneur en sodium"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "cereal-21-page",
+      "pageType": "product",
+      "products": [
+        "cereal-21"
+      ],
+      "title": {
+        "en-CA": "Toasted barley puffs",
+        "fr-CA": "Orge soufflée grillée"
+      },
+      "body": {
+        "en-CA": "Whole barley, puffed and then toasted. The puffs are low in sodium and have a mild, malty taste. One serving is 1 cup (30 g).",
+        "fr-CA": "De l’orge entière, soufflée puis grillée. Elle a une faible teneur en sodium et un goût doux de malt. Une portion équivaut à 1 tasse (30 g)."
+      }
+    },
+    {
+      "id": "cereal-21-recipe",
+      "pageType": "recipe",
+      "products": [
+        "cereal-21"
+      ],
+      "title": {
+        "en-CA": "Crunchy yogurt bowl",
+        "fr-CA": "Bol de yogourt croquant"
+      },
+      "body": {
+        "en-CA": "Serves 1. Empty 1 container of blueberry yogurt into a bowl; it brings 15 g of sugars. Scatter 30 g of toasted barley puffs on top and eat it right away.",
+        "fr-CA": "Donne 1 portion. Videz 1 pot de yogourt aux bleuets dans un bol; il apporte 15 g de sucres. Parsemez de 30 g d’orge soufflée grillée et mangez aussitôt."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "cereal-21-promo",
+      "product": "cereal-21",
+      "channel": "newsletter",
+      "headline": {
+        "en-CA": "Small puffs, big mornings",
+        "fr-CA": "Petits grains, grands matins"
+      },
+      "body": {
+        "en-CA": "Curious about the label? A serving of toasted barley puffs has 80 mg of sodium.",
+        "fr-CA": "Vous lisez les étiquettes? Une portion d’orge soufflée grillée fournit 80 mg de sodium."
+      }
+    }
+  ]
+}

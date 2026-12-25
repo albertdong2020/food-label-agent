@@ -1,0 +1,71 @@
+{
+  "product": {
+    "id": "entree-11",
+    "sku": "FK-ENTREE-11",
+    "category": "frozenEntree",
+    "name": {
+      "en-CA": "Tofu vegetable stir-fry",
+      "fr-CA": "Sauté de légumes au tofu"
+    },
+    "ingredients": {
+      "en-CA": "Cooked rice, Tofu (water, soybeans), Broccoli, Red peppers, Water, Canola oil, Ginger, Garlic, Salt",
+      "fr-CA": "Riz cuit, Tofu (eau, soja), Brocoli, Poivrons rouges, Eau, Huile de canola, Gingembre, Ail, Sel"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Soy",
+      "fr-CA": "Contient : Soja"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": true,
+    "isPrepackagedMeal": true,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 300,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "N.1",
+    "referenceAmountValue": 300,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 1,
+    "transFatGrams": 0,
+    "sugarsGrams": 6,
+    "sodiumMilligrams": 480,
+    "unroundedSodiumMilligrams": 482,
+    "calciumMilligrams": 80,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "entree-11-page",
+      "pageType": "product",
+      "products": [
+        "entree-11"
+      ],
+      "title": {
+        "en-CA": "Tofu vegetable stir-fry",
+        "fr-CA": "Sauté de légumes au tofu"
+      },
+      "body": {
+        "en-CA": "Crisp broccoli and peppers with golden tofu over rice. The recipe is made without wheat. One 300 g tray serves one person.",
+        "fr-CA": "Du brocoli et des poivrons croquants avec du tofu doré, sur un lit de riz. La recette est faite sans blé. Une barquette de 300 g sert une personne."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "entree-11-promo",
+      "product": "entree-11",
+      "channel": "social",
+      "headline": {
+        "en-CA": "Wok this way",
+        "fr-CA": "Au wok, tout de suite"
+      },
+      "body": {
+        "en-CA": "Ginger, garlic and vegetables, straight from your freezer.",
+        "fr-CA": "Du gingembre, de l’ail et des légumes, directement de votre congélateur."
+      }
+    }
+  ]
+}

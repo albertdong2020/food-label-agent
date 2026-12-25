@@ -1,0 +1,71 @@
+{
+  "product": {
+    "id": "bar-22",
+    "sku": "FK-BAR-22",
+    "category": "snackBar",
+    "name": {
+      "en-CA": "Raspberry-filled almond bar",
+      "fr-CA": "Barre aux amandes fourrée aux framboises"
+    },
+    "ingredients": {
+      "en-CA": "Almonds, Raspberry filling (sugars (sugar), raspberries, water), Rolled oats, Sunflower oil, Salt",
+      "fr-CA": "Amandes, Garniture aux framboises (sucres (sucre), framboises, eau), Flocons d’avoine, Huile de tournesol, Sel"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Almonds, Oats",
+      "fr-CA": "Contient : Amandes, Avoine"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 40,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "A.18",
+    "referenceAmountValue": 40,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 0.5,
+    "transFatGrams": 0,
+    "sugarsGrams": 16,
+    "sodiumMilligrams": 50,
+    "unroundedSodiumMilligrams": 52,
+    "calciumMilligrams": 40,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "bar-22-page",
+      "pageType": "product",
+      "products": [
+        "bar-22"
+      ],
+      "title": {
+        "en-CA": "Raspberry-filled almond bar",
+        "fr-CA": "Barre aux amandes fourrée aux framboises"
+      },
+      "body": {
+        "en-CA": "Toasted almonds around a bright raspberry centre. The recipe contains no eggs. Each bar weighs 40 g.",
+        "fr-CA": "Des amandes grillées autour d’un cœur de framboises. La recette ne contient pas d’œufs. Chaque barre pèse 40 g."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "bar-22-promo",
+      "product": "bar-22",
+      "channel": "store",
+      "headline": {
+        "en-CA": "A little tart",
+        "fr-CA": "Un brin acidulée"
+      },
+      "body": {
+        "en-CA": "Raspberries and almonds, side by side.",
+        "fr-CA": "Des framboises et des amandes, côte à côte."
+      }
+    }
+  ]
+}

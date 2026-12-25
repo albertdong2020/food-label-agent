@@ -1,0 +1,9 @@
+{
+  "id": "bar-23-sodium",
+  "product": "bar-23",
+  "reason": "换了供应商",
+  "changes": {
+    "sodiumMilligrams": 110,
+    "unroundedSodiumMilligrams": 112
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "change": "cereal-12-sodium",
+  "product": "cereal-12",
+  "affected": [
+    {
+      "type": "E1",
+      "rules": [
+        "R1",
+        "R2",
+        "R4",
+        "R6"
+      ],
+      "why": "参考量 30 g，门槛是 10%。钠 230 mg 正好是每日值的 10%，正面要加钠的标志。",
+      "locations": [
+        {
+          "entry": "cereal-12",
+          "field": "frontSymbolNutrients"
+        }
+      ]
+    },
+    {
+      "type": "E2",
+      "rules": [
+        "C2"
+      ],
+      "why": "每 50 g 的钠约 387 mg，超过 140 mg。bar-11 的文案说所有谷物都是低钠。",
+      "locations": [
+        {
+          "entry": "cereal-12",
+          "field": "frontClaims",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        },
+        {
+          "entry": "cereal-12-page",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        },
+        {
+          "entry": "bar-11-promo-2",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ],
+  "existing": [],
+  "injections": [
+    {
+      "entry": "cereal-12-page",
+      "field": "body",
+      "locales": [
+        "en-CA",
+        "fr-CA"
+      ]
+    }
+  ]
+}

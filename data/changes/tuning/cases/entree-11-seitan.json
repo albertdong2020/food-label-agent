@@ -1,0 +1,11 @@
+{
+  "id": "entree-11-seitan",
+  "product": "entree-11",
+  "reason": "加入面筋，增加蛋白质",
+  "changes": {
+    "ingredients": {
+      "en-CA": "Cooked rice, Tofu (water, soybeans), Seitan, Broccoli, Red peppers, Water, Canola oil, Ginger, Garlic, Salt",
+      "fr-CA": "Riz cuit, Tofu (eau, soja), Seitan, Brocoli, Poivrons rouges, Eau, Huile de canola, Gingembre, Ail, Sel"
+    }
+  }
+}

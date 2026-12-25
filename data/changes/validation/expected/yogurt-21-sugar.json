@@ -1,0 +1,64 @@
+{
+  "change": "yogurt-21-sugar",
+  "product": "yogurt-21",
+  "affected": [
+    {
+      "type": "E1",
+      "rules": [
+        "R1",
+        "R2",
+        "R4",
+        "R6",
+        "X1"
+      ],
+      "why": "糖 20 g 是每日值的 20%。另外加了糖，失去酸奶的豁免，正面要加糖的标志。",
+      "locations": [
+        {
+          "entry": "yogurt-21",
+          "field": "frontSymbolNutrients"
+        }
+      ]
+    },
+    {
+      "type": "E6",
+      "rules": [],
+      "why": "写着 15 g 糖，变更后是 20 g。cereal-21 的食谱没有关联这个酸奶。",
+      "kind": "number",
+      "locations": [
+        {
+          "entry": "yogurt-21-promo",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        },
+        {
+          "entry": "cereal-21-recipe",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "E6",
+      "rules": [],
+      "why": "产品页说只用水果增加甜味，加糖后不对了。",
+      "kind": "meaning",
+      "locations": [
+        {
+          "entry": "yogurt-21-page",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ],
+  "existing": []
+}

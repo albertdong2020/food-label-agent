@@ -1,0 +1,40 @@
+{
+  "change": "yogurt-11-sugar",
+  "product": "yogurt-11",
+  "affected": [
+    {
+      "type": "E1",
+      "rules": [
+        "R1",
+        "R2",
+        "R4",
+        "R6",
+        "X1"
+      ],
+      "why": "糖 19 g 是每日值的 19%。另外加了糖，失去酸奶的豁免，正面要加糖的标志。",
+      "locations": [
+        {
+          "entry": "yogurt-11",
+          "field": "frontSymbolNutrients"
+        }
+      ]
+    },
+    {
+      "type": "E6",
+      "rules": [],
+      "why": "产品页说甜味只来自水果和牛奶，加糖后不对了。",
+      "kind": "meaning",
+      "locations": [
+        {
+          "entry": "yogurt-11-page",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ],
+  "existing": []
+}

@@ -1,0 +1,11 @@
+{
+  "id": "bar-22-meringue",
+  "product": "bar-22",
+  "reason": "加入蛋白霜碎，增加口感",
+  "changes": {
+    "ingredients": {
+      "en-CA": "Almonds, Raspberry filling (sugars (sugar), raspberries, water), Rolled oats, Meringue pieces, Sunflower oil, Salt",
+      "fr-CA": "Amandes, Garniture aux framboises (sucres (sucre), framboises, eau), Flocons d’avoine, Morceaux de meringue, Huile de tournesol, Sel"
+    }
+  }
+}

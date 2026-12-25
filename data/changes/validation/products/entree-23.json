@@ -1,0 +1,92 @@
+{
+  "product": {
+    "id": "entree-23",
+    "sku": "FK-ENTREE-23",
+    "category": "frozenEntree",
+    "name": {
+      "en-CA": "Beef and noodle bake",
+      "fr-CA": "Gratin de bœuf et de nouilles"
+    },
+    "ingredients": {
+      "en-CA": "Cooked noodles (water, wheat flour, egg), Beef, Tomatoes, Water, Onions, Canola oil, Salt, Oregano",
+      "fr-CA": "Nouilles cuites (eau, farine de blé, œuf), Bœuf, Tomates, Eau, Oignons, Huile de canola, Sel, Origan"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Wheat, Egg",
+      "fr-CA": "Contient : Blé, Œuf"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": true,
+    "isPrepackagedMeal": true,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 300,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "N.1",
+    "referenceAmountValue": 300,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 3.5,
+    "transFatGrams": 0.2,
+    "sugarsGrams": 6,
+    "sodiumMilligrams": 800,
+    "unroundedSodiumMilligrams": 798,
+    "calciumMilligrams": 40,
+    "frontSymbolNutrients": [
+      "Sodium"
+    ],
+    "frontClaims": {
+      "en-CA": [
+        "Low in sodium"
+      ],
+      "fr-CA": [
+        "Faible teneur en sodium"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "entree-23-page",
+      "pageType": "product",
+      "products": [
+        "entree-23"
+      ],
+      "title": {
+        "en-CA": "Beef and noodle bake",
+        "fr-CA": "Gratin de bœuf et de nouilles"
+      },
+      "body": {
+        "en-CA": "Egg noodles and beef in a slow tomato sauce. One 300 g tray has 800 mg of sodium. Bake it for 45 minutes.",
+        "fr-CA": "Des nouilles aux œufs et du bœuf dans une sauce tomate mijotée. Une barquette de 300 g fournit 800 mg de sodium. Cuisez-la au four pendant 45 minutes."
+      }
+    },
+    {
+      "id": "entree-23-recipe",
+      "pageType": "recipe",
+      "products": [
+        "entree-23"
+      ],
+      "title": {
+        "en-CA": "A two-course supper",
+        "fr-CA": "Un souper en deux services"
+      },
+      "body": {
+        "en-CA": "Serves 2. Pour 500 mL of carrot and beet soup into 2 bowls. One serving of the soup has 12% of the daily value for sugars. Follow with 2 trays of beef and noodle bake.",
+        "fr-CA": "Donne 2 portions. Versez 500 mL de soupe aux carottes et aux betteraves dans 2 bols. Une portion de la soupe fournit 12 % de la valeur quotidienne en sucres. Servez ensuite 2 barquettes de gratin de bœuf et de nouilles."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "entree-23-promo",
+      "product": "entree-23",
+      "channel": "social",
+      "headline": {
+        "en-CA": "Noodles know best",
+        "fr-CA": "Les nouilles ont raison"
+      },
+      "body": {
+        "en-CA": "Beef, noodles and a crisp golden top.",
+        "fr-CA": "Du bœuf, des nouilles et un dessus bien doré."
+      }
+    }
+  ]
+}

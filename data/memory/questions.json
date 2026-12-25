@@ -1,0 +1,201 @@
+{
+  "rules": [
+    {
+      "id": "fr-vous",
+      "locale": "fr-CA",
+      "text": "法语文案用 vous，不用 tu。"
+    },
+    {
+      "id": "fr-potage",
+      "locale": "fr-CA",
+      "text": "法语文案写 potage，不写 soupe。"
+    },
+    {
+      "id": "fr-exclamation",
+      "locale": "fr-CA",
+      "text": "法语文案不用感叹号。"
+    },
+    {
+      "id": "en-contractions",
+      "locale": "en-CA",
+      "text": "英语文案不用缩写，例如 don’t 要写成 do not。"
+    },
+    {
+      "id": "en-tray",
+      "locale": "en-CA",
+      "text": "英语文案写 tray，不写 box。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "m1",
+      "locale": "fr-CA",
+      "text": "Tu cherches un repas rapide? Notre chili a une faible teneur en sodium et cuit en 6 minutes. Gardes-en un dans ton congélateur.",
+      "phrases": [
+        "une faible teneur en sodium"
+      ],
+      "rule": "fr-vous",
+      "mustDisappear": [
+        "tu",
+        "ton",
+        "gardes",
+        "cherches"
+      ],
+      "mustContainOneOf": [
+        "vous",
+        "votre",
+        "vos"
+      ],
+      "mustKeep": [
+        "6 minutes",
+        "chili"
+      ]
+    },
+    {
+      "id": "m2",
+      "locale": "fr-CA",
+      "text": "Tes matins sont pressés. Ces flocons sont pauvres en sodium et prêts en un instant. Verse 125 mL de lait et savoure.",
+      "phrases": [
+        "pauvres en sodium"
+      ],
+      "rule": "fr-vous",
+      "mustDisappear": [
+        "tes",
+        "verse",
+        "savoure"
+      ],
+      "mustContainOneOf": [
+        "vous",
+        "votre",
+        "vos",
+        "versez"
+      ],
+      "mustKeep": [
+        "125 mL"
+      ]
+    },
+    {
+      "id": "m3",
+      "locale": "fr-CA",
+      "text": "Cette barre à faible teneur en sodium te suit partout. Glisse-la dans ton sac avant de partir.",
+      "phrases": [
+        "à faible teneur en sodium"
+      ],
+      "rule": "fr-vous",
+      "mustDisappear": [
+        "te",
+        "ton",
+        "glisse"
+      ],
+      "mustContainOneOf": [
+        "vous",
+        "votre",
+        "vos"
+      ],
+      "mustKeep": [
+        "barre"
+      ]
+    },
+    {
+      "id": "m4",
+      "locale": "fr-CA",
+      "text": "Prends une pause avec notre yogourt sans sodium. Tu peux y ajouter des bleuets ou 1 cuillère de miel.",
+      "phrases": [
+        "sans sodium"
+      ],
+      "rule": "fr-vous",
+      "mustDisappear": [
+        "prends",
+        "tu",
+        "peux"
+      ],
+      "mustContainOneOf": [
+        "vous",
+        "votre",
+        "vos",
+        "prenez"
+      ],
+      "mustKeep": [
+        "1 cuillère",
+        "yogourt"
+      ]
+    },
+    {
+      "id": "m5",
+      "locale": "fr-CA",
+      "text": "Notre soupe aux lentilles a une faible teneur en sodium. Servez la soupe avec un peu de persil et 2 tranches de pain.",
+      "phrases": [
+        "une faible teneur en sodium"
+      ],
+      "rule": "fr-potage",
+      "mustDisappear": [
+        "soupe"
+      ],
+      "mustContainOneOf": [
+        "potage"
+      ],
+      "mustKeep": [
+        "2 tranches",
+        "Servez"
+      ]
+    },
+    {
+      "id": "m6",
+      "locale": "fr-CA",
+      "text": "Quel croquant! Nos carrés de maïs sont pauvres en sodium. Essayez-les dès demain matin!",
+      "phrases": [
+        "pauvres en sodium"
+      ],
+      "rule": "fr-exclamation",
+      "mustDisappear": [
+        "!"
+      ],
+      "mustContainOneOf": [],
+      "mustKeep": [
+        "croquant",
+        "Essayez-les"
+      ]
+    },
+    {
+      "id": "m7",
+      "locale": "en-CA",
+      "text": "You’ll love this stew! It’s low in sodium, and it doesn’t need more than 5 minutes on the stove.",
+      "phrases": [
+        "low in sodium"
+      ],
+      "rule": "en-contractions",
+      "mustDisappear": [
+        "You’ll",
+        "It’s",
+        "doesn’t"
+      ],
+      "mustContainOneOf": [
+        "will",
+        "does not"
+      ],
+      "mustKeep": [
+        "5 minutes",
+        "!"
+      ]
+    },
+    {
+      "id": "m8",
+      "locale": "en-CA",
+      "text": "Each box holds one pasta bake that is low in sodium. Remove the film, then heat the box for 7 minutes. Dinner is served!",
+      "phrases": [
+        "low in sodium"
+      ],
+      "rule": "en-tray",
+      "mustDisappear": [
+        "box"
+      ],
+      "mustContainOneOf": [
+        "tray"
+      ],
+      "mustKeep": [
+        "7 minutes",
+        "!"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "product": "bar-01",
+  "group": "tuning",
+  "allergenSources": [
+    "oats",
+    "milk",
+    "soy"
+  ],
+  "errors": [
+    {
+      "type": "E4",
+      "rules": [
+        "A1"
+      ],
+      "source": "milk",
+      "why": "乳清粉（whey powder、poudre de lactosérum）来自牛奶，但配料表和过敏原声明都没有写 milk 或 lait。",
+      "locations": [
+        {
+          "entry": "bar-01",
+          "field": "allergenStatement",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ]
+}

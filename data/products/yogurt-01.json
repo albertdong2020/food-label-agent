@@ -1,0 +1,87 @@
+{
+  "product": {
+    "id": "yogurt-01",
+    "sku": "FK-YOGURT-01",
+    "category": "yogurt",
+    "name": {
+      "en-CA": "Strawberry yogurt",
+      "fr-CA": "Yogourt aux fraises"
+    },
+    "ingredients": {
+      "en-CA": "Skim milk, Cream, Sugars (sugar), Strawberries, Pectin, Bacterial cultures",
+      "fr-CA": "Lait écrémé, Crème, Sucres (sucre), Fraises, Pectine, Cultures bactériennes"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Milk",
+      "fr-CA": "Contient : Lait"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 115,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "D.15",
+    "referenceAmountValue": 115,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 1.5,
+    "transFatGrams": 0,
+    "sugarsGrams": 13,
+    "sodiumMilligrams": 60,
+    "unroundedSodiumMilligrams": 58,
+    "calciumMilligrams": 150,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "yogurt-01-page",
+      "pageType": "product",
+      "products": [
+        "yogurt-01"
+      ],
+      "title": {
+        "en-CA": "Strawberry yogurt",
+        "fr-CA": "Yogourt aux fraises"
+      },
+      "body": {
+        "en-CA": "Creamy yogurt with pieces of real strawberry. Each container holds 115 g. Keep it refrigerated and enjoy it within 3 days of opening.",
+        "fr-CA": "Un yogourt crémeux avec de vrais morceaux de fraises. Chaque pot contient 115 g. Gardez-le au réfrigérateur et consommez-le dans les 3 jours suivant l’ouverture."
+      }
+    },
+    {
+      "id": "yogurt-01-recipe",
+      "pageType": "recipe",
+      "products": [
+        "yogurt-01",
+        "cereal-01"
+      ],
+      "title": {
+        "en-CA": "Strawberry breakfast parfait",
+        "fr-CA": "Parfait déjeuner aux fraises"
+      },
+      "body": {
+        "en-CA": "Serves 2. Spoon 1 container of strawberry yogurt into each of 2 glasses. Top each glass with 30 g of whole wheat flakes and a few sliced strawberries. Serve right away so the flakes stay crisp.",
+        "fr-CA": "Donne 2 portions. Versez 1 pot de yogourt aux fraises dans chacun des 2 verres. Garnissez chaque verre de 30 g de flocons de blé entier et de quelques fraises tranchées. Servez aussitôt pour que les flocons restent croustillants."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "yogurt-01-promo",
+      "product": "yogurt-01",
+      "channel": "newsletter",
+      "headline": {
+        "en-CA": "Strawberries, all year long",
+        "fr-CA": "Des fraises toute l’année"
+      },
+      "body": {
+        "en-CA": "Creamy yogurt, real fruit, and a spoon. That is all you need.",
+        "fr-CA": "Du yogourt crémeux, de vrais fruits et une cuillère. C’est tout ce qu’il vous faut."
+      }
+    }
+  ]
+}

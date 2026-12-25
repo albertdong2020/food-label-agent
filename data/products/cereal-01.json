@@ -1,0 +1,71 @@
+{
+  "product": {
+    "id": "cereal-01",
+    "sku": "FK-CEREAL-01",
+    "category": "cereal",
+    "name": {
+      "en-CA": "Whole wheat flakes",
+      "fr-CA": "Flocons de blé entier"
+    },
+    "ingredients": {
+      "en-CA": "Whole grain wheat, Wheat bran, Sugars (sugar), Barley malt extract, Salt, Vitamins and minerals",
+      "fr-CA": "Blé à grains entiers, Son de blé, Sucres (sucre), Extrait de malt d’orge, Sel, Vitamines et minéraux"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Wheat, Barley",
+      "fr-CA": "Contient : Blé, Orge"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 35,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "C.3",
+    "referenceAmountValue": 30,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 0.2,
+    "transFatGrams": 0,
+    "sugarsGrams": 8,
+    "sodiumMilligrams": 210,
+    "unroundedSodiumMilligrams": 208,
+    "calciumMilligrams": 10,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "cereal-01-page",
+      "pageType": "product",
+      "products": [
+        "cereal-01"
+      ],
+      "title": {
+        "en-CA": "Whole wheat flakes",
+        "fr-CA": "Flocons de blé entier"
+      },
+      "body": {
+        "en-CA": "Crisp flakes made from whole grain wheat and wheat bran, with a light malty taste. Each 1 cup (35 g) serving has 27 g of whole grain wheat. Pour on cold milk, or sprinkle a handful over yogurt.",
+        "fr-CA": "Des flocons croustillants faits de blé à grains entiers et de son de blé, au léger goût de malt. Chaque portion de 1 tasse (35 g) contient 17 g de blé à grains entiers. Ajoutez du lait froid ou parsemez-en une poignée sur du yogourt."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "cereal-01-promo",
+      "product": "cereal-01",
+      "channel": "store",
+      "headline": {
+        "en-CA": "A simple start to the day",
+        "fr-CA": "Commencez la journée simplement"
+      },
+      "body": {
+        "en-CA": "Whole wheat flakes with a satisfying crunch. Find them in the cereal aisle.",
+        "fr-CA": "Des flocons de blé entier bien croquants. Vous les trouverez dans l’allée des céréales."
+      }
+    }
+  ]
+}

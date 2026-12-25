@@ -1,0 +1,26 @@
+{
+  "product": "cereal-01",
+  "group": "tuning",
+  "allergenSources": [
+    "wheat",
+    "barley"
+  ],
+  "errors": [
+    {
+      "type": "E5",
+      "rules": [],
+      "kind": "number",
+      "why": "每份的全谷物，英语写 27 g，法语写 17 g。",
+      "locations": [
+        {
+          "entry": "cereal-01-page",
+          "field": "body",
+          "locales": [
+            "en-CA",
+            "fr-CA"
+          ]
+        }
+      ]
+    }
+  ]
+}

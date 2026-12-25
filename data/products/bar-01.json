@@ -1,0 +1,71 @@
+{
+  "product": {
+    "id": "bar-01",
+    "sku": "FK-BAR-01",
+    "category": "snackBar",
+    "name": {
+      "en-CA": "Chocolatey oat bar",
+      "fr-CA": "Barre d’avoine à saveur de chocolat"
+    },
+    "ingredients": {
+      "en-CA": "Rolled oats, Chocolatey coating (sugars (sugar), palm kernel oil, whey powder, cocoa powder, soy lecithin), Glucose syrup, Sunflower oil, Salt",
+      "fr-CA": "Flocons d’avoine, Enrobage chocolaté (sucres (sucre), huile de palmiste, poudre de lactosérum, poudre de cacao, lécithine de soja), Sirop de glucose, Huile de tournesol, Sel"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Oats, Soy",
+      "fr-CA": "Contient : Avoine, Soja"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 40,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "A.18",
+    "referenceAmountValue": 40,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 2.5,
+    "transFatGrams": 0,
+    "sugarsGrams": 11,
+    "sodiumMilligrams": 95,
+    "unroundedSodiumMilligrams": 93,
+    "calciumMilligrams": 20,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [],
+      "fr-CA": []
+    }
+  },
+  "pages": [
+    {
+      "id": "bar-01-page",
+      "pageType": "product",
+      "products": [
+        "bar-01"
+      ],
+      "title": {
+        "en-CA": "Chocolatey oat bar",
+        "fr-CA": "Barre d’avoine à saveur de chocolat"
+      },
+      "body": {
+        "en-CA": "Chewy rolled oats dipped in a smooth chocolatey coating. Each bar weighs 40 g, so it fits easily in a lunch bag or a coat pocket.",
+        "fr-CA": "Des flocons d’avoine moelleux trempés dans un enrobage chocolaté onctueux. Chaque barre pèse 40 g et se glisse facilement dans un sac à lunch ou une poche de manteau."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "bar-01-promo",
+      "product": "bar-01",
+      "channel": "social",
+      "headline": {
+        "en-CA": "Snack break?",
+        "fr-CA": "Une petite pause?"
+      },
+      "body": {
+        "en-CA": "Our chocolatey oat bar is made for the middle of the afternoon.",
+        "fr-CA": "Notre barre d’avoine à saveur de chocolat est idéale au milieu de l’après-midi."
+      }
+    }
+  ]
+}

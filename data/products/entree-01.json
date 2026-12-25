@@ -1,0 +1,77 @@
+{
+  "product": {
+    "id": "entree-01",
+    "sku": "FK-ENTREE-01",
+    "category": "frozenEntree",
+    "name": {
+      "en-CA": "Beef lasagna",
+      "fr-CA": "Lasagne au bœuf"
+    },
+    "ingredients": {
+      "en-CA": "Tomatoes, Cooked pasta (water, durum wheat semolina, egg), Beef, Ricotta cheese (milk), Mozzarella cheese (milk), Onions, Canola oil, Salt, Garlic, Basil",
+      "fr-CA": "Tomates, Pâtes alimentaires cuites (eau, semoule de blé dur, œuf), Bœuf, Fromage ricotta (lait), Fromage mozzarella (lait), Oignons, Huile de canola, Sel, Ail, Basilic"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Wheat, Egg, Milk",
+      "fr-CA": "Contient : Blé, Œuf, Lait"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": true,
+    "isPrepackagedMeal": true,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 300,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "N.1",
+    "referenceAmountValue": 300,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 5,
+    "transFatGrams": 0.2,
+    "sugarsGrams": 8,
+    "sodiumMilligrams": 720,
+    "unroundedSodiumMilligrams": 718,
+    "calciumMilligrams": 200,
+    "frontSymbolNutrients": [
+      "Sodium"
+    ],
+    "frontClaims": {
+      "en-CA": [
+        "Low in sodium"
+      ],
+      "fr-CA": [
+        "Faible teneur en sodium"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "entree-01-page",
+      "pageType": "product",
+      "products": [
+        "entree-01"
+      ],
+      "title": {
+        "en-CA": "Beef lasagna",
+        "fr-CA": "Lasagne au bœuf"
+      },
+      "body": {
+        "en-CA": "Layers of pasta, beef and tomato sauce, finished with ricotta and mozzarella. One 300 g tray makes a meal for one. Bake from frozen for 45 minutes.",
+        "fr-CA": "Des couches de pâtes, de bœuf et de sauce tomate, garnies de ricotta et de mozzarella. Une barquette de 300 g constitue un repas pour une personne. Cuisez au four sans décongeler pendant 45 minutes."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "entree-01-promo",
+      "product": "entree-01",
+      "channel": "store",
+      "headline": {
+        "en-CA": "Dinner is in the freezer",
+        "fr-CA": "Le souper est au congélateur"
+      },
+      "body": {
+        "en-CA": "Slide our beef lasagna into the oven and take the evening off.",
+        "fr-CA": "Glissez notre lasagne au bœuf dans le four et prenez congé de cuisine ce soir."
+      }
+    }
+  ]
+}

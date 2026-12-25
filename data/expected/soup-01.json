@@ -1,6 +1,9 @@
 {
   "product": "soup-01",
   "group": "tuning",
+  "allergenSources": [
+    "wheat"
+  ],
   "errors": [
     {
       "type": "E1",

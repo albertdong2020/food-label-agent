@@ -1,0 +1,8 @@
+{
+  "product": "yogurt-01",
+  "group": "tuning",
+  "allergenSources": [
+    "milk"
+  ],
+  "errors": []
+}

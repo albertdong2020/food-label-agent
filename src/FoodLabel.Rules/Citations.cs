@@ -100,6 +100,11 @@ public static class Citations
         "no person shall, on the label of or in any advertisement for a food that is intended solely for children under four years of age, make a statement or claim set out in column 4 of the Table of Permitted Nutrient Content Statements and Claims unless",
         RegulationsUrl + "page-17.html", "fdr-page-17.html");
 
+    public static readonly Citation AllergenSource = new(
+        "A1", "FDR B.01.010.1(2)",
+        "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+        RegulationsUrl + "section-B.01.010.1.html", "fdr-allergens.html");
+
     public static Citation DailyValue(Nutrient nutrient, IntendedConsumer consumer)
     {
         var column = consumer == IntendedConsumer.ChildrenOneToUnderFourOnly ? 2 : 3;
@@ -121,7 +126,7 @@ public static class Citations
         Column2, Column3, Column4, Column5, Column6, Column7,
         SaturatedFatOnly, Rounding, RoundingChoice, SodiumAmountRounding, PercentRounding,
         SodiumFree, SodiumLow, SodiumLowMeal, SodiumReduced, SodiumReducedReference,
-        ClaimSymbolConflict, ClaimSymbolExceptions, ClaimsForYoungChildren,
+        ClaimSymbolConflict, ClaimSymbolExceptions, ClaimsForYoungChildren, AllergenSource,
         .. from n in Enum.GetValues<Nutrient>()
            from c in Enum.GetValues<IntendedConsumer>()
            select DailyValue(n, c)

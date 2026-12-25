@@ -1,10 +1,12 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/FoodLabel.Content/FoodLabel.Content.csproj" />
+    <Project Path="src/FoodLabel.Import/FoodLabel.Import.csproj" />
     <Project Path="src/FoodLabel.Rules/FoodLabel.Rules.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/FoodLabel.Content.Tests/FoodLabel.Content.Tests.csproj" />
+    <Project Path="tests/FoodLabel.Import.Tests/FoodLabel.Import.Tests.csproj" />
     <Project Path="tests/FoodLabel.Rules.Tests/FoodLabel.Rules.Tests.csproj" />
   </Folder>
 </Solution>

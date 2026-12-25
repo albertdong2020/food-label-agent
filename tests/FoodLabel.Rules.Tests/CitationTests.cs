@@ -1,4 +1,5 @@
 using System.Net;
+using System.Security.Cryptography;
 using System.Text.RegularExpressions;
 using static FoodLabel.Rules.Tests.TestProducts;
 
@@ -15,6 +16,21 @@ public class CitationTests
             .ToDictionary(f => Path.GetFileName(f), f => ToPlainText(File.ReadAllText(f)));
 
         Assert.All(Citations.All(), c => Assert.Contains(c.Quote, pages[c.SourceFile]));
+    }
+
+    [Fact]
+    public void Downloaded_sources_match_the_manifest()
+    {
+        // manifest.csv 记录每份原文的校验值。重新下载却忘了更新清单，这里会失败。
+        var lines = File.ReadAllLines(Path.Combine(SourceFolder, "manifest.csv")).Skip(1).ToList();
+
+        Assert.Equal(Directory.GetFiles(SourceFolder, "*.html").Length, lines.Count);
+        Assert.All(lines, line =>
+        {
+            var file = line.Split(',')[0];
+            var hash = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(Path.Combine(SourceFolder, file))));
+            Assert.EndsWith(hash, line);
+        });
     }
 
     [Fact]

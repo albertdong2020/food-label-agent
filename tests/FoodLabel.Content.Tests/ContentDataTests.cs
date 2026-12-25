@@ -20,19 +20,8 @@ public class ContentDataTests
     };
 
     // 每种来源在标签上可以用的名称。英语按 FDR B.01.010.1(6)、(7)。
-    private static readonly Dictionary<string, (string[] English, string[] French)> AllergenNames = new()
-    {
-        ["wheat"] = (["wheat"], ["blé"]),
-        ["barley"] = (["barley"], ["orge"]),
-        ["oats"] = (["oats"], ["avoine"]),
-        ["milk"] = (["milk"], ["lait"]),
-        ["soy"] = (["soy", "soya", "soybean", "soybeans"], ["soja", "soya"]),
-        ["egg"] = (["egg", "eggs"], ["œuf", "œufs"]),
-        ["peanuts"] = (["peanut", "peanuts"], ["arachide", "arachides"]),
-        ["almonds"] = (["almond", "almonds"], ["amande", "amandes"]),
-        ["sesame"] = (["sesame", "sesame seed", "sesame seeds"], ["sésame"]),
-        ["mustard"] = (["mustard", "mustard seed", "mustard seeds"], ["moutarde"])
-    };
+    // 答案里的写法对应的来源；其余的名字相同，只是大小写不同。
+    private static AllergenSource ParseSource(string name) => name == "egg" ? AllergenSource.Eggs : Enum.Parse<AllergenSource>(name, ignoreCase: true);
 
     [Fact]
     public void Every_product_has_an_answer_file_and_ids_are_unique()
@@ -143,9 +132,9 @@ public class ContentDataTests
 
         foreach (var source in expected.AllergenSources)
         {
-            var names = AllergenNames[source];
-            if (!Shown(names.English, f.Product.Ingredients.English, f.Product.AllergenStatement.English)) missing.Add($"{source}/en-CA");
-            if (!Shown(names.French, f.Product.Ingredients.French, f.Product.AllergenStatement.French)) missing.Add($"{source}/fr-CA");
+            var check = f.Product.CheckAllergen(ParseSource(source));
+            if (check.ShownInEnglish != true) missing.Add($"{source}/en-CA");
+            if (check.ShownInFrench != true) missing.Add($"{source}/fr-CA");
         }
 
         SamePlaces($"{f.Product.Id} E4",
@@ -217,10 +206,6 @@ public class ContentDataTests
 
     private static bool HasAddedSugars(Product p) =>
         Regex.IsMatch(p.Ingredients.English, "sugar|syrup|honey|molasses|juice", RegexOptions.IgnoreCase);
-
-    // 椰奶不是牛奶，先去掉，免得把 "coconut milk" 当成已标明牛奶。
-    private static bool Shown(string[] names, params string[] texts) =>
-        texts.Select(t => Regex.Replace(t, "coconut milk|lait de coco", "", RegexOptions.IgnoreCase)).Any(t => names.Any(n => Regex.IsMatch(t, $@"(?<!\w){Regex.Escape(n)}(?!\w)", RegexOptions.IgnoreCase)));
 
     /// <summary>文字里的数字，排好序。法语的 "1,5" 当作 1.5。</summary>
     private static List<string> Numbers(string text) =>

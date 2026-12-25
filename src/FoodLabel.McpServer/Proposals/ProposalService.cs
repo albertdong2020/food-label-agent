@@ -76,8 +76,8 @@ public sealed class ProposalService(
         return await WriteAsync(entry, proposal, proposal.NewValue, ProposalStatus.Applying, ProposalStatus.Approved, ProposalStatus.Outdated);
     });
 
-    public Task<Decision> RejectAsync(Guid id) => DecideAsync(id, ProposalStatus.Pending, proposal =>
-        Task.FromResult(new Decision(Save(proposal, ProposalStatus.Rejected))));
+    public Task<Decision> RejectAsync(Guid id, string? reason = null) => DecideAsync(id, ProposalStatus.Pending, proposal =>
+        Task.FromResult(new Decision(Save(proposal, ProposalStatus.Rejected, string.IsNullOrWhiteSpace(reason) ? null : reason.Trim()))));
 
     /// <summary>把草稿恢复成原来的文字。发布以后不能用这个撤销，要重新提建议。</summary>
     public Task<Decision> UndoAsync(Guid id) => DecideAsync(id, ProposalStatus.Approved, async proposal =>

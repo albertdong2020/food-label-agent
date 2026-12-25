@@ -33,7 +33,7 @@ public sealed class ProposalTools(ProposalService service)
     }
 
     [McpServerTool(Name = "get_proposal", ReadOnly = true, OpenWorld = false)]
-    [Description("Returns one proposal and its status: Pending, Applying, Approved (saved as a draft, not published), Rejected, Outdated (the content changed, propose again), Undoing or Undone.")]
+    [Description("Returns one proposal and its status: Pending, Applying, Approved (saved as a draft, not published), Rejected (note holds the reason, if the person gave one), Outdated (the content changed, propose again), Undoing or Undone.")]
     public Proposal GetProposal([Description("Id returned by propose_change.")] string proposalId) =>
         (Guid.TryParse(proposalId, out var id) ? service.Find(id) : null) ?? throw new McpException($"Proposal '{proposalId}' does not exist.");
 }

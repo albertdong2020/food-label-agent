@@ -1,6 +1,6 @@
 # 第 5 阶段设计：LangGraph 流程 A（新产品审核）
 
-状态：**Albert 已同意**（2026-12-25）。5a 已完成，规则以 `docs/decisions.md` 第 27 条为准。
+状态：**Albert 已同意**（2026-12-25）。5a 已完成，规则以 `docs/decisions.md` 第 27 条为准。5b 已写好，和本稿不同的地方见第 28 条。
 
 ## 1. 要做到什么
 给一个产品，agent 查出标签和文案的问题，引用官方原文，起草修改，停下来等人批准，然后接着做完。
@@ -52,7 +52,7 @@ flowchart TD
 |---|---|---|
 | 流程 | `langgraph` 1.3.6 | 分支、循环、停下等人 |
 | 保存进度 | `langgraph-checkpoint-sqlite` 3.2.0 | 本机一个文件，关掉程序也能接着做 |
-| 连接 MCP | 官方的 `mcp` 2.4.1 | 已试过，能列出 6 个工具。`langchain-mcp-adapters` 已停止维护，新的 `langchain[mcp]` 还是测试版 |
+| 连接 MCP | 官方的 `mcp` 2.4.1 | 已试过，能连上 server。`langchain-mcp-adapters` 已停止维护，新的 `langchain[mcp]` 还是测试版 |
 | 调用模型 | `openai` + `azure-identity` | 用 `az login` 的身份，没有 API key |
 | 固定格式 | `pydantic` | 模型的回答不合格式就报错 |
 

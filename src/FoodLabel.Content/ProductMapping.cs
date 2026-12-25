@@ -35,6 +35,9 @@ public static class ProductMapping
     public static IReadOnlyList<ExemptionCheck> CheckExemptions(this Product p, SymbolAssessment assessment) =>
         p.ToYogurtFacts() is { } yogurt ? assessment.NutrientsMeetingThreshold.Select(n => YogurtExemption.Check(n, yogurt)).ToList() : [];
 
+    public static AllergenCheck CheckAllergen(this Product p, AllergenSource source) =>
+        AllergenSources.Check(source, [p.Ingredients.English, p.AllergenStatement.English], [p.Ingredients.French, p.AllergenStatement.French]);
+
     private static Quantity ServingSize(Product p) => new(p.ServingSizeValue, ParseUnit(p.ServingSizeUnit));
 
     private static Quantity ReferenceAmount(Product p) => new(p.ReferenceAmountValue, ParseUnit(p.ReferenceAmountUnit));

@@ -11,6 +11,10 @@ public sealed record ClaimReport(ClaimSubject Claim, CheckResult Result, string 
 public sealed record ExemptionReport(
     Nutrient Nutrient, ExemptionResult Result, string Explanation, IReadOnlyList<string> Rules);
 
+/// <param name="ShownInEnglish">null 表示代码不能判断，要由人看。</param>
+public sealed record AllergenReport(
+    AllergenSource Source, bool? ShownInEnglish, bool? ShownInFrench, string EnglishName, string FrenchName, IReadOnlyList<CitationReport> Citations);
+
 public sealed record CitationReport(string Rule, string Reference, string Quote, string Url);
 
 /// <param name="ThresholdPercent">达到每日值的百分之多少就需要标志。</param>
@@ -18,7 +22,8 @@ public sealed record CitationReport(string Rule, string Reference, string Quote,
 /// <param name="MissingFromSymbol">应该列在正面标志里、但没有列出的营养素。已扣除豁免的和要人判断的。</param>
 /// <param name="SymbolNeedsHumanReview">达到门槛、没有列出，但代码不能确定是否豁免。</param>
 /// <param name="SodiumClaimConditions">这个食品本身能不能用"无钠""低钠"。产品文字里有没有写这些话，不在这里判断。</param>
-/// <param name="ClaimsNotAllowedOnFront">和正面标志冲突，或者不能用在幼儿产品上的宣传语；标志按"现有的加上缺少的"算。</param>
+/// <param name="ClaimsNotAllowedOnFront">和现在的正面标志冲突，或者不能用在幼儿产品上的宣传语。</param>
+/// <param name="ClaimsNotAllowedOnceSymbolIsAdded">现在不冲突，但补上缺少的标志以后就不能放在正面的宣传语。</param>
 /// <param name="Citations">上面各项 Rules 编号对应的官方原文。</param>
 public sealed record LabelRuleReport(
     string ProductId,
@@ -29,6 +34,7 @@ public sealed record LabelRuleReport(
     IReadOnlyList<Nutrient> SymbolNeedsHumanReview,
     IReadOnlyList<ClaimReport> SodiumClaimConditions,
     IReadOnlyList<ClaimReport> ClaimsNotAllowedOnFront,
+    IReadOnlyList<ClaimReport> ClaimsNotAllowedOnceSymbolIsAdded,
     IReadOnlyList<string> NotChecked,
     IReadOnlyList<CitationReport> Citations);
 
@@ -47,18 +53,17 @@ public static class LabelRuleChecker
 
         ClaimCheck[] conditions = [SodiumClaimRules.CheckFree(product.ToSodiumFacts()), SodiumClaimRules.CheckLow(product.ToSodiumFacts())];
 
-        var completeSymbol = displayed.Concat(missing).ToList();
-        var restrictions = Enum.GetValues<ClaimSubject>()
-            .SelectMany(c => new[]
-            {
-                ClaimRestrictions.CheckAgainstSymbol(c, onPrincipalDisplayPanel: true, completeSymbol),
-                ClaimRestrictions.CheckIntendedConsumer(c, product.IntendedFor)
-            })
+        var restrictions = Conflicts(displayed)
+            .Concat(Enum.GetValues<ClaimSubject>().Select(c => ClaimRestrictions.CheckIntendedConsumer(c, product.IntendedFor)))
             .Where(c => c.Result != CheckResult.Pass).ToList();
+        var laterRestrictions = Conflicts(missing).Where(c => c.Result != CheckResult.Pass).ToList();
+
+        IEnumerable<ClaimCheck> Conflicts(IReadOnlyList<Nutrient> symbol) =>
+            Enum.GetValues<ClaimSubject>().Select(c => ClaimRestrictions.CheckAgainstSymbol(c, onPrincipalDisplayPanel: true, symbol));
 
         var citations = assessment.Findings.SelectMany(f => f.Citations)
             .Concat(exemptions.SelectMany(e => e.Citations))
-            .Concat(conditions.Concat(restrictions).SelectMany(c => c.Citations)).Distinct()
+            .Concat(conditions.Concat(restrictions).Concat(laterRestrictions).SelectMany(c => c.Citations)).Distinct()
             .Select(c => new CitationReport(c.RuleId, c.Reference, c.Quote, c.Url)).ToList();
 
         return new LabelRuleReport(
@@ -71,14 +76,20 @@ public static class LabelRuleChecker
             unclear,
             conditions.Select(ToReport).ToList(),
             restrictions.Select(ToReport).ToList(),
+            laterRestrictions.Select(ToReport).ToList(),
             [
                 .. assessment.NotChecked,
                 "\"reduced\"、\"lower\"、\"lightly salted\" 等要和参考食品比较的宣传语：产品数据里没有参考食品",
                 "糖和饱和脂肪宣传语本身的条件：只检查了和标志的冲突",
-                "过敏原、英法两种语言是否一致：不在这个工具里检查"
+                "过敏原：用 check_allergen_sources 检查；英法两种语言是否一致：没有工具检查"
             ],
             citations);
     }
+
+    public static IReadOnlyList<AllergenReport> CheckAllergens(Product product, IEnumerable<AllergenSource> sources) =>
+        sources.Distinct().Select(product.CheckAllergen).Select(c => new AllergenReport(
+            c.Source, c.ShownInEnglish, c.ShownInFrench, c.EnglishName, c.FrenchName,
+            c.Citations.Select(q => new CitationReport(q.RuleId, q.Reference, q.Quote, q.Url)).ToList())).ToList();
 
     private static ClaimReport ToReport(ClaimCheck c) => new(c.Subject, c.Result, c.Explanation, RuleIds(c.Citations));
 

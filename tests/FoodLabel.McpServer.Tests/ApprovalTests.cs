@@ -1,4 +1,5 @@
 using System.Net;
+using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 using FoodLabel.Rules;
 using ModelContextProtocol.Client;
@@ -86,6 +87,18 @@ public sealed class ApprovalTests : IDisposable
         await SuccessAsync(id, "reject");
         Assert.Equal(HttpStatusCode.Conflict, (await _server.DecideAsync(id, "approve")).StatusCode);
         Assert.Equal(0, Cms.Writes);
+    }
+
+    [Fact]
+    public async Task Rejection_reason_reaches_the_agent()
+    {
+        var id = (string)(await ProposeAsync())["id"]!;
+        var request = new HttpRequestMessage(HttpMethod.Post, $"/approvals/{id}/reject") { Content = JsonContent.Create(new { reason = "保留 five minutes" }) };
+        request.Headers.Add("X-Approval-Key", McpServerFixture.ApprovalKey);
+        Assert.Equal(HttpStatusCode.OK, (await _server.CreateClient().SendAsync(request)).StatusCode);
+
+        var proposal = JsonNode.Parse(Text(await CallAsync("get_proposal", new() { ["proposalId"] = id })))!;
+        Assert.Equal(("Rejected", "保留 five minutes"), ((string)proposal["status"]!, (string)proposal["note"]!));
     }
 
     [Theory]

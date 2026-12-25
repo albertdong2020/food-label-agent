@@ -24,6 +24,7 @@ public sealed record ProposalCitation(string Reference, string Quote, string Url
 /// 列表字段（frontClaims）写成文字，一行一项。
 /// </summary>
 /// <param name="PublishedRevision">提出建议时，这个条目发布过几次。</param>
+/// <param name="Note">拒绝的原因，或者没有执行的原因。</param>
 /// <param name="SavedVersion">server 最后一次写入后，Contentful 的版本号。</param>
 /// <param name="ChangedFields">最后一次写入实际改动了哪些字段，由代码比较写入前后得出。</param>
 public sealed record Proposal(

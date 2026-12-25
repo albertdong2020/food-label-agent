@@ -12,9 +12,12 @@ $line = dotnet user-secrets list --project $project | Where-Object { $_ -like 'A
 if (-not $line) { throw '还没有设置 Approval:Key' }
 $headers = @{ 'X-Approval-Key' = $line.Substring('Approval:Key = '.Length) }
 
-function Send-Decision([string]$id, [string]$action) {
+function Send-Decision([string]$id, [string]$action, [string]$reason) {
+    # 一定要写明是 JSON：没有内容时，Windows PowerShell 5.1 会自动标成表单格式，server 会返回 415
+    # 转成 UTF-8 的字节，5.1 才不会把中文变成问号
+    $body = [Text.Encoding]::UTF8.GetBytes((@{ reason = $reason } | ConvertTo-Json))
     try {
-        $p = Invoke-RestMethod "$url/$id/$action" -Method Post -Headers $headers
+        $p = Invoke-RestMethod "$url/$id/$action" -Method Post -Headers $headers -Body $body -ContentType 'application/json'
         Write-Host "完成：$($p.status)" -ForegroundColor Green
         if ($p.changedFields) { Write-Host "实际改动的字段：$($p.changedFields -join '、')" }
     }
@@ -41,6 +44,6 @@ foreach ($p in $pending) {
 
     switch (Read-Host "`ny = 批准并存为草稿，n = 拒绝，直接按 Enter = 先不处理") {
         'y' { Send-Decision $p.id 'approve' }
-        'n' { Send-Decision $p.id 'reject' }
+        'n' { Send-Decision $p.id 'reject' (Read-Host '原因（agent 会照着重写；可以不填）') }
     }
 }

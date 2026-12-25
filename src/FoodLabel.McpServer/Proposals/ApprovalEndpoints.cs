@@ -5,6 +5,9 @@ using Microsoft.Extensions.Options;
 
 namespace FoodLabel.McpServer.Proposals;
 
+/// <param name="Reason">选填，agent 会照着重写。</param>
+public sealed record Rejection(string? Reason);
+
 /// <summary>给人用的批准接口。每个请求都要带批准人的密钥。</summary>
 public static class ApprovalEndpoints
 {
@@ -21,7 +24,7 @@ public static class ApprovalEndpoints
         group.MapGet("/", (ProposalService service) => service.All);
         group.MapGet("/{id:guid}", (Guid id, ProposalService service) => ToResult(new Decision(service.Find(id), service.Find(id) is null ? "没有这条建议" : null)));
         group.MapPost("/{id:guid}/approve", (Guid id, ProposalService service) => RunAsync(() => service.ApproveAsync(id)));
-        group.MapPost("/{id:guid}/reject", (Guid id, ProposalService service) => RunAsync(() => service.RejectAsync(id)));
+        group.MapPost("/{id:guid}/reject", (Guid id, Rejection? body, ProposalService service) => RunAsync(() => service.RejectAsync(id, body?.Reason)));
         group.MapPost("/{id:guid}/undo", (Guid id, ProposalService service) => RunAsync(() => service.UndoAsync(id)));
     }
 

@@ -10,12 +10,12 @@ namespace FoodLabel.McpServer.Tests;
 public class ReadOnlyToolTests(McpServerFixture server) : IClassFixture<McpServerFixture>
 {
     [Fact]
-    public async Task Offers_six_tools_and_none_of_them_approves()
+    public async Task Offers_seven_tools_and_none_of_them_approves()
     {
         await using var client = await server.ConnectAsync();
         var tools = await client.ListToolsAsync();
 
-        Assert.Equal(["check_label_rules", "get_product_content", "get_proposal", "list_products", "propose_change", "search_regulations"], tools.Select(t => t.Name).Order());
+        Assert.Equal(["check_allergen_sources", "check_label_rules", "get_product_content", "get_proposal", "list_products", "propose_change", "search_regulations"], tools.Select(t => t.Name).Order());
         Assert.All(tools, t => Assert.Equal(t.Name != "propose_change", t.ProtocolTool.Annotations?.ReadOnlyHint));
         Assert.All(tools, t => Assert.False(string.IsNullOrWhiteSpace(t.Description), t.Name));
     }
@@ -69,21 +69,34 @@ public class ReadOnlyToolTests(McpServerFixture server) : IClassFixture<McpServe
 
             // 每个规则编号都要有对应的官方原文。
             var cited = report["citations"]!.AsArray().Select(c => (string)c!["rule"]!).ToHashSet();
-            Assert.All(new[] { "nutrients", "exemptions", "sodiumClaimConditions", "claimsNotAllowedOnFront" }.SelectMany(k => report[k]!.AsArray())
+            Assert.All(new[] { "nutrients", "exemptions", "sodiumClaimConditions", "claimsNotAllowedOnFront", "claimsNotAllowedOnceSymbolIsAdded" }.SelectMany(k => report[k]!.AsArray())
                 .SelectMany(r => r!["rules"]!.AsArray()), rule => Assert.Contains((string)rule!, cited));
         }
     }
 
-    [Fact]
-    public async Task Missing_symbol_also_blocks_claims_on_the_front()
+    [Theory]
+    [InlineData("soup-01", "claimsNotAllowedOnceSymbolIsAdded", "claimsNotAllowedOnFront")] // 现在没有标志，补上以后才冲突
+    [InlineData("soup-04", "claimsNotAllowedOnFront", "claimsNotAllowedOnceSymbolIsAdded")] // 现在就有钠的标志
+    public async Task Claim_conflicts_with_the_current_or_the_missing_symbol(string id, string expected, string other)
     {
-        // 番茄汤现在没有标志，但钠达到了门槛。补上标志后，"low in sodium" 就会冲突，"reduced in" 除外。
-        var report = JsonNode.Parse(await CallAsync("check_label_rules", ("productId", "soup-01")))!;
-        var blocked = report["claimsNotAllowedOnFront"]!.AsArray().Select(c => (string)c!["claim"]!).ToList();
+        var report = JsonNode.Parse(await CallAsync("check_label_rules", ("productId", id)))!;
+        List<string> Claims(string name) => report[name]!.AsArray().Select(c => (string)c!["claim"]!).ToList();
 
-        Assert.Contains("LowInSodium", blocked);
-        Assert.DoesNotContain("ReducedInSodium", blocked);
-        Assert.DoesNotContain("LowInSugars", blocked);
+        Assert.Contains("LowInSodium", Claims(expected));
+        Assert.DoesNotContain("ReducedInSodium", Claims(expected)); // "reduced in" 是例外
+        Assert.DoesNotContain("LowInSodium", Claims(other));
+    }
+
+    [Fact]
+    public async Task Checks_whether_allergen_sources_are_named()
+    {
+        // entree-06 只有法语漏写芥末。
+        var report = JsonNode.Parse(await CallAsync("check_allergen_sources", ("productId", "entree-06"), ("sources", new[] { "Mustard", "Fish" })))!.AsArray();
+
+        Assert.True((bool)report[0]!["shownInEnglish"]!);
+        Assert.False((bool)report[0]!["shownInFrench"]!);
+        Assert.Equal("Moutarde", (string)report[0]!["frenchName"]!);
+        Assert.Null(report[1]!["shownInEnglish"]); // 鱼要写具体名称，由人判断
     }
 
     [Fact]

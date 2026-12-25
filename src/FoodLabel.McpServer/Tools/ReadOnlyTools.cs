@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using FoodLabel.Content;
 using FoodLabel.Retrieval;
+using FoodLabel.Rules;
 using ModelContextProtocol;
 using ModelContextProtocol.Server;
 
@@ -46,6 +47,15 @@ public sealed class ReadOnlyTools(IProductStore store, IPassageSearch search)
     public async Task<LabelRuleReport> CheckLabelRules(
         [Description("Product id from list_products, for example soup-01.")] string productId, CancellationToken cancellationToken) =>
         LabelRuleChecker.Check(Find(await store.GetCatalogAsync(cancellationToken), productId));
+
+    [McpServerTool(Name = "check_allergen_sources", ReadOnly = true, OpenWorld = false)]
+    [Description("Given the allergen and gluten sources that a product contains, checks in code whether each one is named on the English and French label, "
+        + "in the ingredient list or the allergen statement. It does not detect allergens: pass every source you found in the ingredients. "
+        + "null means that a person must check.")]
+    public async Task<IReadOnlyList<AllergenReport>> CheckAllergenSources(
+        [Description("Product id from list_products, for example soup-01.")] string productId,
+        [Description("Sources present in the product.")] AllergenSource[] sources, CancellationToken cancellationToken) =>
+        LabelRuleChecker.CheckAllergens(Find(await store.GetCatalogAsync(cancellationToken), productId), sources);
 
     [McpServerTool(Name = "search_regulations", ReadOnly = true, OpenWorld = false)]
     [Description("Finds passages in the official Canadian food labelling regulations and guidance by meaning. Quote only from the quote field, word for word; context is not quotable. "

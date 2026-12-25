@@ -12,3 +12,9 @@ eval/retrieval/cache/
 .proposals/
 # Claude Code 的个人设置
 .claude/settings.local.json
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+# agent 的进度和结果，运行时产生
+agent/.data/

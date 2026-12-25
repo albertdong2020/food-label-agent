@@ -1,0 +1,571 @@
+{
+  "get_product_content": {
+    "product": {
+      "id": "bar-01",
+      "sku": "FK-BAR-01",
+      "category": "SnackBar",
+      "name": {
+        "en-CA": "Chocolatey oat bar",
+        "fr-CA": "Barre d’avoine à saveur de chocolat"
+      },
+      "ingredients": {
+        "en-CA": "Rolled oats, Chocolatey coating (sugars (sugar), palm kernel oil, whey powder, cocoa powder, soy lecithin), Sugars (glucose syrup), Sunflower oil, Salt",
+        "fr-CA": "Flocons d’avoine, Enrobage chocolaté (sucres (sucre), huile de palmiste, poudre de lactosérum, poudre de cacao, lécithine de soja), Sucres (sirop de glucose), Huile de tournesol, Sel"
+      },
+      "allergenStatement": {
+        "en-CA": "Contains: Oats, Soy",
+        "fr-CA": "Contient : Avoine, Soja"
+      },
+      "intendedFor": "ChildrenAndOrAdults",
+      "isMainDish": false,
+      "isPrepackagedMeal": false,
+      "referenceAmountIsForPreparedFoodOnly": false,
+      "servingSizeValue": 40,
+      "servingSizeUnit": "g",
+      "referenceAmountItem": "A.18",
+      "referenceAmountValue": 40,
+      "referenceAmountUnit": "g",
+      "saturatedFatGrams": 2.5,
+      "transFatGrams": 0,
+      "sugarsGrams": 11,
+      "sodiumMilligrams": 95,
+      "unroundedSodiumMilligrams": 93,
+      "calciumMilligrams": 20,
+      "frontSymbolNutrients": [],
+      "frontClaims": {
+        "en-CA": [],
+        "fr-CA": []
+      }
+    },
+    "pages": [
+      {
+        "id": "bar-01-page",
+        "pageType": "Product",
+        "products": [
+          "bar-01"
+        ],
+        "title": {
+          "en-CA": "Chocolatey oat bar",
+          "fr-CA": "Barre d’avoine à saveur de chocolat"
+        },
+        "body": {
+          "en-CA": "Chewy rolled oats dipped in a smooth chocolatey coating. Each bar weighs 40 g, so it fits easily in a lunch bag or a coat pocket.",
+          "fr-CA": "Des flocons d’avoine moelleux trempés dans un enrobage chocolaté onctueux. Chaque barre pèse 40 g et se glisse facilement dans un sac à lunch ou une poche de manteau."
+        }
+      }
+    ],
+    "promos": [
+      {
+        "id": "bar-01-promo",
+        "product": "bar-01",
+        "channel": "social",
+        "headline": {
+          "en-CA": "Snack break?",
+          "fr-CA": "Une petite pause?"
+        },
+        "body": {
+          "en-CA": "Our chocolatey oat bar is made for the middle of the afternoon.",
+          "fr-CA": "Notre barre d’avoine à saveur de chocolat est idéale au milieu de l’après-midi."
+        }
+      }
+    ]
+  },
+  "check_label_rules": {
+    "productId": "bar-01",
+    "thresholdPercent": 15,
+    "nutrients": [
+      {
+        "nutrient": "SaturatedFat",
+        "outcome": "BelowThreshold",
+        "percentDailyValue": 13,
+        "explanation": "13% < 15%",
+        "inFrontSymbol": false,
+        "rules": [
+          "R1",
+          "R2",
+          "R4",
+          "R6",
+          "R5"
+        ]
+      },
+      {
+        "nutrient": "Sugars",
+        "outcome": "BelowThreshold",
+        "percentDailyValue": 11,
+        "explanation": "11% < 15%",
+        "inFrontSymbol": false,
+        "rules": [
+          "R1",
+          "R2",
+          "R4",
+          "R6"
+        ]
+      },
+      {
+        "nutrient": "Sodium",
+        "outcome": "BelowThreshold",
+        "percentDailyValue": 4,
+        "explanation": "4% < 15%",
+        "inFrontSymbol": false,
+        "rules": [
+          "R1",
+          "R2",
+          "R4",
+          "R6"
+        ]
+      }
+    ],
+    "exemptions": [],
+    "missingFromSymbol": [],
+    "symbolNeedsHumanReview": [],
+    "sodiumClaimConditions": [
+      {
+        "claim": "FreeOfSodium",
+        "result": "Fail",
+        "explanation": "钠没有低于 5 mg",
+        "rules": [
+          "C1"
+        ]
+      },
+      {
+        "claim": "LowInSodium",
+        "result": "Pass",
+        "explanation": "每份和每参考量的钠不超过 140 mg",
+        "rules": [
+          "C2"
+        ]
+      }
+    ],
+    "claimsNotAllowedOnFront": [],
+    "claimsNotAllowedOnceSymbolIsAdded": [],
+    "notChecked": [
+      "豁免：FDR B.01.350(5) 至 (14)。只有酸奶的 (9) 和 (12) 由 YogurtExemption 另外检查",
+      "禁止带标志的产品：FDR B.01.350(15)",
+      "Health Canada 的临时政策和 marketing authorization，例如 2025-03-06 关于 granola 类谷物的政策",
+      "\"reduced\"、\"lower\"、\"lightly salted\" 等要和参考食品比较的宣传语：产品数据里没有参考食品",
+      "糖和饱和脂肪宣传语本身的条件：只检查了和标志的冲突",
+      "过敏原：用 check_allergen_sources 检查；英法两种语言是否一致：没有工具检查"
+    ],
+    "citations": [
+      {
+        "rule": "R1",
+        "reference": "FDR B.01.350(2)",
+        "quote": "the percentage of the daily value for the nutrient is calculated on the basis of the amount of the nutrient, by weight, per serving of stated size or per reference amount, whichever is greater.",
+        "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-9.html"
+      },
+      {
+        "rule": "R2",
+        "reference": "FDR B.01.350(1)(b)",
+        "quote": "the amount of the nutrient, calculated as a percentage of the daily value, meets or exceeds the applicable threshold set out in columns 2 to 7 of that table.",
+        "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-9.html"
+      },
+      {
+        "rule": "R2",
+        "reference": "FDR B.01.350, table, column 2",
+        "quote": "Prepackaged product with a reference amount greater than 30 g or 30 mL, unless the product is described in column 4",
+        "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-9.html"
+      },
+      {
+        "rule": "R4",
+        "reference": "Table of Daily Values, Part 1, item 2, column 3",
+        "quote": "Sum of saturated fatty acids and trans fatty acids 10 g 20 g",
+        "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-daily-values/nutrition-labelling.html"
+      },
+      {
+        "rule": "R6",
+        "reference": "FOP guide, 4.3",
+        "quote": "regulated parties should apply rounding rules that exist for calculating the % DV declared in the NFt.",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/legislation-guidelines/guidance-documents/front-package-nutrition-symbol-labelling-industry.html"
+      },
+      {
+        "rule": "R6",
+        "reference": "FDR B.01.401, table, column 4",
+        "quote": "in all other cases, to the nearest multiple of 1%.",
+        "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-10.html"
+      },
+      {
+        "rule": "R5",
+        "reference": "FOP guide, 4.2",
+        "quote": "the % DV must be calculated using only the saturated fat content of the food. Trans fat content is not included.",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/legislation-guidelines/guidance-documents/front-package-nutrition-symbol-labelling-industry.html"
+      },
+      {
+        "rule": "R4",
+        "reference": "Table of Daily Values, Part 1, item 4, column 3",
+        "quote": "Sugars 50 g 100 g",
+        "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-daily-values/nutrition-labelling.html"
+      },
+      {
+        "rule": "R4",
+        "reference": "Table of Daily Values, Part 1, item 6, column 3",
+        "quote": "Sodium 1200 mg 2300 mg",
+        "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-daily-values/nutrition-labelling.html"
+      },
+      {
+        "rule": "R6",
+        "reference": "FDR B.01.401, table, item 8, column 4",
+        "quote": "if it is more than 140 mg, to the nearest multiple of 10 mg.",
+        "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-10.html"
+      },
+      {
+        "rule": "C1",
+        "reference": "Table of Permitted Nutrient Content Statements and Claims, item 31, column 2",
+        "quote": "less than 5 mg of sodium per reference amount and serving of stated size; or (b) less than 5 mg of sodium per serving of stated size, if the food is a prepackaged meal.",
+        "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+      },
+      {
+        "rule": "C2",
+        "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+        "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+        "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+      }
+    ]
+  },
+  "check_allergen_sources": [
+    {
+      "source": "Almonds",
+      "shownInEnglish": false,
+      "shownInFrench": false,
+      "englishName": "Almonds",
+      "frenchName": "Amandes",
+      "citations": [
+        {
+          "rule": "A1",
+          "reference": "FDR B.01.010.1(2)",
+          "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+          "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+        }
+      ]
+    },
+    {
+      "source": "BrazilNuts",
+      "shownInEnglish": false,
+      "shownInFrench": false,
+      "englishName": "Brazil nuts",
+      "frenchName": "Noix du Brésil",
+      "citations": [
+        {
+          "rule": "A1",
+          "reference": "FDR B.01.010.1(2)",
+          "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+          "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+        }
+      ]
+    },
+    {
+      "source": "Cashews",
+      "shownInEnglish": false,
+      "shownInFrench": false,
+      "englishName": "Cashews",
+      "frenchName": "Noix de cajou",
+      "citations": [
+        {
+          "rule": "A1",
+          "reference": "FDR B.01.010.1(2)",
+          "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+          "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+        }
+      ]
+    },
+    {
+      "source": "Hazelnuts",
+      "shownInEnglish": false,
+      "shownInFrench": false,
+      "englishName": "Hazelnuts",
+      "frenchName": "Noisettes",
+      "citations": [
+        {
+          "rule": "A1",
+          "reference": "FDR B.01.010.1(2)",
+          "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+          "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+        }
+      ]
+    },
+    {
+      "source": "MacadamiaNuts",
+      "shownInEnglish": false,
+      "shownInFrench": false,
+      "englishName": "Macadamia nuts",
+      "frenchName": "Noix de macadamia",
+      "citations": [
+        {
+          "rule": "A1",
+          "reference": "FDR B.01.010.1(2)",
+          "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+          "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+        }
+      ]
+    },
+    {
+      "source": "Pecans",
+      "shownInEnglish": false,
+      "shownInFrench": false,
+      "englishName": "Pecans",
+      "frenchName": "Pacanes",
+      "citations": [
+        {
+          "rule": "A1",
+          "reference": "FDR B.01.010.1(2)",
+          "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+          "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+        }
+      ]
+    },
+    {
+      "source": "PineNuts",
+      "shownInEnglish": false,
+      "shownInFrench": false,
+      "englishName": "Pine nuts",
+      "frenchName": "Pignons",
+      "citations": [
+        {
+          "rule": "A1",
+          "reference": "FDR B.01.010.1(2)",
+          "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+          "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+        }
+      ]
+    },
+    {
+      "source": "Pistachios",
+      "shownInEnglish": false,
+      "shownInFrench": false,
+      "englishName": "Pistachios",
+      "frenchName": "Pistaches",
+      "citations": [
+        {
+          "rule": "A1",
+          "reference": "FDR B.01.010.1(2)",
+          "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+          "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+        }
+      ]
+    },
+    {
+      "source": "Walnuts",
+      "shownInEnglish": false,
+      "shownInFrench": false,
+      "englishName": "Walnuts",
+      "frenchName": "Noix",
+      "citations": [
+        {
+          "rule": "A1",
+          "reference": "FDR B.01.010.1(2)",
+          "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+          "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+        }
+      ]
+    },
+    {
+      "source": "Peanuts",
+      "shownInEnglish": false,
+      "shownInFrench": false,
+      "englishName": "Peanuts",
+      "frenchName": "Arachides",
+      "citations": [
+        {
+          "rule": "A1",
+          "reference": "FDR B.01.010.1(2)",
+          "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+          "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+        }
+      ]
+    },
+    {
+      "source": "Sesame",
+      "shownInEnglish": false,
+      "shownInFrench": false,
+      "englishName": "Sesame",
+      "frenchName": "Sésame",
+      "citations": [
+        {
+          "rule": "A1",
+          "reference": "FDR B.01.010.1(2)",
+          "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+          "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+        }
+      ]
+    },
+    {
+      "source": "Wheat",
+      "shownInEnglish": false,
+      "shownInFrench": false,
+      "englishName": "Wheat",
+      "frenchName": "Blé",
+      "citations": [
+        {
+          "rule": "A1",
+          "reference": "FDR B.01.010.1(2)",
+          "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+          "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+        }
+      ]
+    },
+    {
+      "source": "Triticale",
+      "shownInEnglish": false,
+      "shownInFrench": false,
+      "englishName": "Triticale",
+      "frenchName": "Triticale",
+      "citations": [
+        {
+          "rule": "A1",
+          "reference": "FDR B.01.010.1(2)",
+          "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+          "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+        }
+      ]
+    },
+    {
+      "source": "Eggs",
+      "shownInEnglish": false,
+      "shownInFrench": false,
+      "englishName": "Eggs",
+      "frenchName": "Œufs",
+      "citations": [
+        {
+          "rule": "A1",
+          "reference": "FDR B.01.010.1(2)",
+          "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+          "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+        }
+      ]
+    },
+    {
+      "source": "Milk",
+      "shownInEnglish": false,
+      "shownInFrench": false,
+      "englishName": "Milk",
+      "frenchName": "Lait",
+      "citations": [
+        {
+          "rule": "A1",
+          "reference": "FDR B.01.010.1(2)",
+          "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+          "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+        }
+      ]
+    },
+    {
+      "source": "Soy",
+      "shownInEnglish": true,
+      "shownInFrench": true,
+      "englishName": "Soy",
+      "frenchName": "Soja",
+      "citations": [
+        {
+          "rule": "A1",
+          "reference": "FDR B.01.010.1(2)",
+          "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+          "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+        }
+      ]
+    },
+    {
+      "source": "Crustaceans",
+      "shownInEnglish": null,
+      "shownInFrench": null,
+      "englishName": "",
+      "frenchName": "",
+      "citations": [
+        {
+          "rule": "A1",
+          "reference": "FDR B.01.010.1(2)",
+          "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+          "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+        }
+      ]
+    },
+    {
+      "source": "Molluscs",
+      "shownInEnglish": null,
+      "shownInFrench": null,
+      "englishName": "",
+      "frenchName": "",
+      "citations": [
+        {
+          "rule": "A1",
+          "reference": "FDR B.01.010.1(2)",
+          "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+          "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+        }
+      ]
+    },
+    {
+      "source": "Fish",
+      "shownInEnglish": null,
+      "shownInFrench": null,
+      "englishName": "",
+      "frenchName": "",
+      "citations": [
+        {
+          "rule": "A1",
+          "reference": "FDR B.01.010.1(2)",
+          "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+          "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+        }
+      ]
+    },
+    {
+      "source": "Mustard",
+      "shownInEnglish": false,
+      "shownInFrench": false,
+      "englishName": "Mustard",
+      "frenchName": "Moutarde",
+      "citations": [
+        {
+          "rule": "A1",
+          "reference": "FDR B.01.010.1(2)",
+          "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+          "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+        }
+      ]
+    },
+    {
+      "source": "Barley",
+      "shownInEnglish": false,
+      "shownInFrench": false,
+      "englishName": "Barley",
+      "frenchName": "Orge",
+      "citations": [
+        {
+          "rule": "A1",
+          "reference": "FDR B.01.010.1(2)",
+          "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+          "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+        }
+      ]
+    },
+    {
+      "source": "Oats",
+      "shownInEnglish": true,
+      "shownInFrench": true,
+      "englishName": "Oats",
+      "frenchName": "Avoine",
+      "citations": [
+        {
+          "rule": "A1",
+          "reference": "FDR B.01.010.1(2)",
+          "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+          "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+        }
+      ]
+    },
+    {
+      "source": "Rye",
+      "shownInEnglish": false,
+      "shownInFrench": false,
+      "englishName": "Rye",
+      "frenchName": "Seigle",
+      "citations": [
+        {
+          "rule": "A1",
+          "reference": "FDR B.01.010.1(2)",
+          "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+          "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+        }
+      ]
+    }
+  ]
+}

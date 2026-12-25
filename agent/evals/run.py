@@ -23,13 +23,18 @@ from .scoring import ROOT, expected_places, load_answers, load_sources, score_pr
 RESULTS = ROOT / "eval" / "agent"
 
 
-async def review_all(products, graph, budget, on_done):
-    """一个一个地跑。某个产品出错就记为失败，继续下一个；到了用量上限就整个停下。"""
+def review_start(product_id):
+    # 不用公司规定，和第 5 阶段一样
+    return {"product_id": product_id, "submit": False, "issues": [], "company_rules": []}
+
+
+async def review_all(products, graph, budget, on_done, make_start=review_start):
+    """一个一个地跑。流程 B 也用这个函数，只是开始时传入的内容不同。某个产品出错就记为失败，继续下一个；到了用量上限就整个停下。"""
     for number, product_id in enumerate(products, 1):
         budget.start_product()
         before, started, report, error = budget.tokens, time.monotonic(), None, ""
         try:
-            start = {"product_id": product_id, "submit": False, "issues": [], "company_rules": []}  # 不用公司规定，和第 5 阶段一样
+            start = make_start(product_id)
             try:
                 state = await graph.ainvoke(start, {"recursion_limit": 100})
             except ToolError:  # 可能只是临时断线，再试一次；还不行就整个停下

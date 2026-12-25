@@ -19,7 +19,7 @@ from food_label_agent.model import AzureModel, Budget, BudgetExceeded, create_cl
 from food_label_agent.tools import McpTools, ToolError
 
 from .change_scoring import CHANGES, load_group, score_change, summarize_changes
-from .run import review_all
+from .run import ServiceProblem, review_all
 from .scoring import ROOT, load_sources
 
 RESULTS = ROOT / "eval" / "change"
@@ -89,7 +89,7 @@ async def main(args):
         start = lambda name: {"change": cases[name], "submit": False, "issues": [], "company_rules": []}  # 不用公司规定
         try:
             await review_all(names, graph, budget, on_done, start)
-        except (BudgetExceeded, ToolError) as error:
+        except (BudgetExceeded, ToolError, ServiceProblem) as error:
             sys.exit(f"停止，没有保存结果：{error}")
 
     summary = summarize_changes(scores)

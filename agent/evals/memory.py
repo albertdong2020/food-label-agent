@@ -13,9 +13,10 @@ from azure.identity.aio import DefaultAzureCredential, get_bearer_token_provider
 from food_label_agent import checks, prompts
 from food_label_agent.answers import Draft
 from food_label_agent.approval import MAX_DRAFTS, apply_rules, rules_for
-from food_label_agent.model import AzureModel, Budget, BudgetExceeded, create_client
+from food_label_agent.model import AzureModel, Budget, create_client
 
 from .change_scoring import read, score_memory, summarize_memory
+from .run import ServiceProblem, raise_service_problem
 from .scoring import ROOT
 
 RESULTS = ROOT / "eval" / "memory"
@@ -59,8 +60,12 @@ async def main(args):
             budget.start_product()
             try:
                 scores.append(await answer(model, question, rules))
-            except BudgetExceeded as error:
-                sys.exit(f"停止，没有保存结果：{error}")
+            except Exception as error:  # 任何错误都停下。没有保存结果，就不算跑过
+                try:
+                    raise_service_problem(error)
+                except ServiceProblem as problem:
+                    error = problem
+                sys.exit(f"停止，没有保存结果：{type(error).__name__}: {error}")
             s = scores[-1]
             print(f"\n{s['id']}（{s['rule']}）{'通过' if not s['with'] else '不合格：' + '；'.join(s['with'])}")
             print(f"  没有规定：{s['draft']}\n  有规定：  {s['styled']}", flush=True)

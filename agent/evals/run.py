@@ -12,7 +12,9 @@ import os
 import sys
 import time
 
+from azure.core.exceptions import ClientAuthenticationError
 from azure.identity.aio import DefaultAzureCredential, get_bearer_token_provider
+from openai import APIConnectionError, APIStatusError
 
 from food_label_agent.graph import build_graph
 from food_label_agent.model import AzureModel, Budget, BudgetExceeded, create_client
@@ -21,6 +23,16 @@ from food_label_agent.tools import McpTools, ToolError
 from .scoring import ROOT, expected_places, load_answers, load_sources, score_product, summarize
 
 RESULTS = ROOT / "eval" / "agent"
+
+
+class ServiceProblem(Exception):
+    """连不上、没登录、没权限、太忙等。这不是模型答错，所以整个停下，不留结果，修好以后可以再跑。"""
+
+
+def raise_service_problem(error):
+    """是服务的问题就停下；400 是这一次请求本身的问题（例如内容过滤），仍算这个产品运行失败。"""
+    if isinstance(error, (APIConnectionError, ClientAuthenticationError)) or (isinstance(error, APIStatusError) and error.status_code != 400):
+        raise ServiceProblem(f"Azure OpenAI 用不了（{type(error).__name__}）。请检查 AZURE_OPENAI_ENDPOINT、az login 和部署名。{str(error)[:200]}") from error
 
 
 def review_start(product_id):
@@ -43,6 +55,7 @@ async def review_all(products, graph, budget, on_done, make_start=review_start):
         except (BudgetExceeded, ToolError):
             raise
         except Exception as e:  # 模型的错误种类很多，这里要的是记下来，不是处理
+            raise_service_problem(e)
             error = f"{type(e).__name__}: {e}"[:300]
         usage = {"calls": budget.calls, "tokens": budget.tokens - before, "seconds": round(time.monotonic() - started, 1)}
         on_done(number, product_id, report, error, usage)
@@ -98,7 +111,7 @@ async def main(args):
         client = create_client(endpoint, get_bearer_token_provider(credential, "https://cognitiveservices.azure.com/.default"))
         try:
             await review_all(products, build_graph(McpTools(), AzureModel(client, args.model, budget)), budget, on_done)
-        except (BudgetExceeded, ToolError) as error:
+        except (BudgetExceeded, ToolError, ServiceProblem) as error:
             sys.exit(f"停止，没有保存结果：{error}")
 
     summary = summarize(scores)

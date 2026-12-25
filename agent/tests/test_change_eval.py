@@ -5,7 +5,10 @@ import json
 import shutil
 from argparse import Namespace
 
+import httpx
 import pytest
+from azure.core.exceptions import ClientAuthenticationError
+from openai import APIConnectionError, APIStatusError
 
 from evals import change as run
 from evals import memory
@@ -163,6 +166,41 @@ async def test_the_wrong_products_on_the_server_stop_the_run(results, monkeypatc
     with pytest.raises(SystemExit, match="Content__Folder = data/changes/validation/products"):
         await run.main(Namespace(validation=True, only="", label="", model="gpt-large"))
     assert not results.exists()  # 没有算作跑过一次
+
+
+def service_error(kind):
+    request = httpx.Request("POST", "https://example.test")
+    if kind == "connection":
+        return APIConnectionError(request=request)
+    if kind == "login":
+        return ClientAuthenticationError("az login")
+    return APIStatusError("x", response=httpx.Response(kind, request=request), body=None)
+
+
+class BrokenGraph:
+    def __init__(self, error):
+        self.error = error
+
+    async def ainvoke(self, start, config):
+        raise self.error
+
+
+@pytest.mark.parametrize("kind", ["connection", "login", 401, 403, 404, 429, 500])
+async def test_service_problems_do_not_use_up_the_validation_run(results, monkeypatch, kind):
+    monkeypatch.setattr(run, "build_change_graph", lambda *_: BrokenGraph(service_error(kind)))
+    options = Namespace(validation=True, only="", label="", model="gpt-large")
+    with pytest.raises(SystemExit, match="没有保存结果.*Azure OpenAI 用不了"):
+        await run.main(options)
+    assert list(results.glob("*.json")) == []
+
+    monkeypatch.setattr(run, "build_change_graph", lambda *_: PerfectGraph())  # 修好以后还能跑
+    await run.main(options)
+
+
+async def test_a_request_the_model_refuses_still_counts_as_a_failure(results, monkeypatch, capsys):
+    monkeypatch.setattr(run, "build_change_graph", lambda *_: BrokenGraph(service_error(400)))
+    await run.main(Namespace(validation=True, only="", label="", model="gpt-large"))
+    assert "运行失败的变更 12" in capsys.readouterr().out
 
 
 async def test_an_earlier_result_is_never_overwritten(results, monkeypatch):

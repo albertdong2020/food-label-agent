@@ -80,7 +80,7 @@ def main():
     parser = argparse.ArgumentParser(prog="food_label_agent")
     parser.add_argument("command", choices=["review", "resume"])
     parser.add_argument("id", help="产品编号，或者运行编号")
-    parser.add_argument("--model", default="gpt-mini", help="Azure 里的部署名")
+    parser.add_argument("--model", default="gpt-large", help="Azure 里的部署名")
     parser.add_argument("--no-submit", action="store_true", help="只写草稿，不提建议")
     try:
         asyncio.run(run(parser.parse_args()))

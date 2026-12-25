@@ -1,7 +1,7 @@
 """运行 eval。先启动 MCP server，再运行：
     python -m evals.run --only soup-01,bar-01,entree-03     先试 3 个，看用量
     python -m evals.run                                     调整组 24 个
-    python -m evals.run --model gpt-large                   换模型比较
+    python -m evals.run --model gpt-mini                    换模型比较
     python -m evals.run --validation                        验证组 16 个，只能跑一次，只显示汇总
 """
 
@@ -108,7 +108,7 @@ async def main(args):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(prog="evals.run")
-    parser.add_argument("--model", default="gpt-mini", help="Azure 里的部署名")
+    parser.add_argument("--model", default="gpt-large", help="Azure 里的部署名")
     parser.add_argument("--only", default="", help="只跑这几个调整组产品，用逗号分开")
     parser.add_argument("--label", default="", help="给结果文件加个名字，免得盖掉上一次的")
     parser.add_argument("--validation", action="store_true")

@@ -98,20 +98,19 @@ async def test_bad_draft_is_retried_once_and_then_left_to_a_person():
 SUGAR = Claims(claims=[claim("soup-05", "frontClaims", "en-CA", "No added sugar", "NoAddedSugars")])
 
 
-async def test_search_again_with_other_words_then_quote():
-    model = FakeModel(Claims=SUGAR, EvidenceStep=[step("search", "no added sugar"), step("search", "conditions sugars"), step("quote", quote=PASSAGE["quote"][:60])])
+async def test_search_then_quote_goes_to_a_person():
+    model = FakeModel(Claims=SUGAR, EvidenceStep=[step("search", "no added sugar"), step("quote", quote=PASSAGE["quote"][:60])])
     tools = FakeTools("soup-05")
     state = await start(build_graph(tools, model, InMemorySaver()), "soup-05", submit=False)
     [found] = [i for i in state["report"]["issues"] if i["type"] == "CLAIM"]
     assert found["decision"] == "needs_human" and found["citations"][0]["reference"] == PASSAGE["reference"]
-    assert tools.names().count("search_regulations") == 2
 
 
-async def test_search_stops_after_three_times():
+async def test_search_stops_even_if_the_model_wants_more():
     model = FakeModel(Claims=SUGAR, EvidenceStep=step("search", "again"))
     tools = FakeTools("soup-05")
     state = await start(build_graph(tools, model, InMemorySaver()), "soup-05", submit=False)
-    assert tools.names().count("search_regulations") == 3 and model.count("EvidenceStep") == 4
+    assert tools.names().count("search_regulations") == 1 and model.count("EvidenceStep") == 2
     [found] = [i for i in state["report"]["issues"] if i["type"] == "CLAIM"]
     assert found["citations"] == [] and "没有找到" in found["explanation"]
 

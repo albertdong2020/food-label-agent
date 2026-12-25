@@ -21,6 +21,7 @@ from food_label_agent.tools import McpTools, ToolError
 from .scoring import ROOT
 
 FOLDER = ROOT / "eval" / "agent"
+MAX_SEARCHES = 3  # 实验时的上限。agent 自己现在只查一次
 KEEP_IF_MORE_BY = 2  # 多找到几题，才值得多查
 
 
@@ -34,7 +35,7 @@ async def ask_one(tools, model, question):
     seen, citations = [], None  # seen：每次查询后，一共看到了哪些条款
     while citations is None:
         before = len(item["queries"])
-        item, citations = await evidence_step(tools, model, item)
+        item, citations = await evidence_step(tools, model, item, MAX_SEARCHES)
         if len(item["queries"]) > before:
             seen.append([p["reference"] for p in item["passages"]])
     found = [any(matches(r, question["answers"]) for r in references) for references in seen]

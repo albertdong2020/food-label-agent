@@ -15,7 +15,7 @@ from langgraph.types import interrupt
 from . import checks, prompts
 from .answers import Allergens, AllergenSource, Claims, Differences, Draft, EvidenceStep
 
-MAX_SEARCHES = 3  # 第一次，加上换说法再查 2 轮
+MAX_SEARCHES = 1  # 实验结果：换说法再查没有多找到，见 docs/decisions.md 第 33 条
 MAX_DRAFTS = 2    # 第一次，加上重写 1 次
 WAITING = ("Pending", "Applying", "Undoing")
 
@@ -32,12 +32,12 @@ class State(TypedDict, total=False):
     report: dict
 
 
-async def evidence_step(tools, model, item):
+async def evidence_step(tools, model, item, max_searches=MAX_SEARCHES):
     """为一句宣传语找官方依据，只走一步。返回（更新后的 item，引文）；引文是 None 表示还要再查。
 
     单独放在外面，是因为检索实验（evals/evidence.py）也用它，保证测的就是 agent 真正的做法。
     """
-    left = MAX_SEARCHES - len(item["queries"])
+    left = max_searches - len(item["queries"])
     step = await model.ask(prompts.EVIDENCE, {
         "claim": item["phrase"], "subject": item["subject"], "searches_left": left,
         "earlier_queries": item["queries"], "passages": item["passages"],

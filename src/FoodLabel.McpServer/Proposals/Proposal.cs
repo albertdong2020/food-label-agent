@@ -17,7 +17,8 @@ public enum ProposalStatus
 }
 
 /// <summary>规范原文，由 server 逐字找到。条款号和网址也由 server 填，不用 agent 给的。</summary>
-public sealed record ProposalCitation(string Reference, string Quote, string Url);
+/// <param name="Version">官方编号和日期。以前存下的建议没有这一项。</param>
+public sealed record ProposalCitation(string Reference, string Quote, string Url, string? Version = null);
 
 /// <summary>
 /// 一条修改建议：一个条目、一个字段、一种语言。提出以后，内容不能再改，只有状态会变。

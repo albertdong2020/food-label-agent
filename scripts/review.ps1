@@ -40,7 +40,7 @@ foreach ($p in $pending) {
     Write-Host "`n改成：" -ForegroundColor Yellow; Write-Host $p.newValue
     Write-Host "`n理由（agent 写的）：" -ForegroundColor Yellow; Write-Host $p.reason
     Write-Host "`n依据（官方原文）：" -ForegroundColor Yellow
-    foreach ($c in $p.citations) { Write-Host "[$($c.reference)] $($c.quote)`n  $($c.url)" }
+    foreach ($c in $p.citations) { Write-Host "[$($c.reference)] $($c.quote)`n  $($c.version)`n  $($c.url)" }
 
     switch (Read-Host "`ny = 批准并存为草稿，n = 拒绝，直接按 Enter = 先不处理") {
         'y' { Send-Decision $p.id 'approve' }

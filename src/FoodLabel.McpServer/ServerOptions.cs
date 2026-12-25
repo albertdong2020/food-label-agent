@@ -18,6 +18,12 @@ public sealed class ContentfulOptions
     public string ManagementToken { get; set; } = "";
 }
 
+public sealed class ContentOptions
+{
+    /// <summary>不填就读 Contentful。填了就改读这个文件夹里的产品，相对路径从仓库根目录算起。只给 eval 用。</summary>
+    public string Folder { get; set; } = "";
+}
+
 public sealed class ApprovalOptions
 {
     /// <summary>批准人的密钥。agent 不能知道它。</summary>
@@ -43,6 +49,8 @@ public sealed class AzureOpenAIOptions
 /// <summary>仓库里的文件。只有原文和向量缓存；data/expected 是评分用的答案，server 不能读。</summary>
 public sealed class RepositoryFiles(string root)
 {
+    public string Root { get; } = root;
+
     public string Sources { get; } = Path.Combine(root, "docs", "sources", "2026-12-24");
 
     public string EmbeddingCache { get; } = Path.Combine(root, "eval", "retrieval", "cache", "text-embedding-3-small.bin");

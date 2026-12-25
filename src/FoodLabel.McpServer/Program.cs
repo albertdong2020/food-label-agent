@@ -16,6 +16,7 @@ var builder = WebApplication.CreateBuilder(args);
 // 缺少设置时启动就报错，不等到第一次调用。
 builder.Services.AddOptions<ContentfulOptions>().BindConfiguration("Contentful").ValidateDataAnnotations().ValidateOnStart();
 builder.Services.AddOptions<ApprovalOptions>().BindConfiguration("Approval").ValidateDataAnnotations().ValidateOnStart();
+builder.Services.AddOptions<ContentOptions>().BindConfiguration("Content");
 builder.Services.AddOptions<ProposalOptions>().BindConfiguration("Proposals");
 builder.Services.AddOptions<AzureOpenAIOptions>().BindConfiguration("AzureOpenAI").ValidateDataAnnotations().ValidateOnStart();
 
@@ -23,8 +24,10 @@ builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton(RepositoryFiles.Find(builder.Environment.ContentRootPath));
 builder.Services.AddHttpClient();
 
-builder.Services.AddSingleton<IProductStore>(s => new ContentfulProductStore(
-    s.GetRequiredService<IHttpClientFactory>().CreateClient("contentful"), s.GetRequiredService<IOptions<ContentfulOptions>>(), s.GetRequiredService<TimeProvider>()));
+builder.Services.AddSingleton<IProductStore>(s => s.GetRequiredService<IOptions<ContentOptions>>().Value.Folder is { Length: > 0 } folder
+    ? new FileProductStore(Path.Combine(s.GetRequiredService<RepositoryFiles>().Root, folder))
+    : new ContentfulProductStore(
+        s.GetRequiredService<IHttpClientFactory>().CreateClient("contentful"), s.GetRequiredService<IOptions<ContentfulOptions>>(), s.GetRequiredService<TimeProvider>()));
 
 // 能写入的 client 只交给 ProposalService，工具拿不到。
 builder.Services.AddSingleton(s =>
@@ -34,7 +37,7 @@ builder.Services.AddSingleton(s =>
         options.SpaceId, options.Environment, options.ManagementToken);
     var folder = s.GetRequiredService<IOptions<ProposalOptions>>().Value.Folder;
     return new ProposalService(client, new ProposalFiles(folder is "" ? s.GetRequiredService<RepositoryFiles>().Proposals : folder),
-        s.GetRequiredService<IProductStore>(), s.GetRequiredService<RegulationLibrary>(), s.GetRequiredService<TimeProvider>(),
+        s.GetRequiredService<IProductStore>(), s.GetRequiredService<RegulationLibrary>(), s.GetRequiredService<SourceVersions>(), s.GetRequiredService<TimeProvider>(),
         s.GetRequiredService<ILogger<ProposalService>>());
 });
 
@@ -49,6 +52,7 @@ builder.Services.AddSingleton<IEmbedder>(s =>
         async () => (await credential.GetTokenAsync(scope, CancellationToken.None)).Token, options.EmbeddingDeployment);
 });
 builder.Services.AddSingleton<RegulationLibrary>();
+builder.Services.AddSingleton(s => new SourceVersions(s.GetRequiredService<RepositoryFiles>().Sources));
 builder.Services.AddSingleton<IPassageSearch, RegulationSearch>();
 
 // 返回给模型的 JSON：枚举写成文字，法语字母不转成 \u00e9，省 token 也方便引用原文。
@@ -61,6 +65,7 @@ builder.Services.AddMcpServer(o => o.ServerInfo = new() { Name = "food-label", V
     // 每个请求都独立，server 不用记住会话。
     .WithHttpTransport(o => o.Stateless = true)
     .WithTools<ReadOnlyTools>(toolJson)
+    .WithTools<ChangeTools>(toolJson)
     .WithTools<ProposalTools>(toolJson);
 
 builder.Services.ConfigureHttpJsonOptions(o =>
@@ -73,4 +78,5 @@ var app = builder.Build();
 app.MapMcp("/mcp");
 // 给人用的，不是 MCP 工具，agent 在工具列表里看不到。
 app.MapApprovals();
+app.Logger.LogInformation("产品内容来自 {Source}", app.Services.GetRequiredService<IOptions<ContentOptions>>().Value.Folder is { Length: > 0 } source ? $"本机文件夹 {source}，不能提修改建议" : "Contentful");
 app.Run();

@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text.Json.Nodes;
 using FoodLabel.Content;
+using FoodLabel.Retrieval;
 using FoodLabel.Rules;
 
 namespace FoodLabel.McpServer.Proposals;
@@ -14,7 +15,7 @@ public sealed record Decision(Proposal? Proposal, string? Problem = null);
 
 /// <summary>整个 server 里唯一能写 Contentful 的地方，而且只在人批准或撤销时才写。</summary>
 public sealed class ProposalService(
-    ContentfulClient contentful, ProposalFiles proposals, IProductStore store, RegulationLibrary library, TimeProvider time, ILogger<ProposalService> logger)
+    ContentfulClient contentful, ProposalFiles proposals, IProductStore store, RegulationLibrary library, SourceVersions versions, TimeProvider time, ILogger<ProposalService> logger)
 {
     private const int MinQuoteLength = 20;
     private const int MaxQuotes = 5;
@@ -158,9 +159,9 @@ public sealed class ProposalService(
 
         // 先找规则代码引用的原文，再找规范段落。都是逐字比较。
         if (Citations.All().FirstOrDefault(c => c.Quote.Contains(text, StringComparison.Ordinal)) is { } rule)
-            return new ProposalCitation(rule.Reference, text, rule.Url);
+            return new ProposalCitation(rule.Reference, text, rule.Url, versions.Find(rule.Reference)?.Summary);
         if (library.Passages.FirstOrDefault(p => p.Text.Contains(text, StringComparison.Ordinal)) is { } passage)
-            return new ProposalCitation(passage.Reference, text, passage.Url);
+            return new ProposalCitation(passage.Reference, text, passage.Url, versions.Find(passage.Reference)?.Summary);
         throw new InvalidProposalException(
             $"This quote was not found word for word in the official sources: \"{(text.Length > 100 ? text[..100] + "…" : text)}\". Copy it exactly from search_regulations or check_label_rules.");
     }

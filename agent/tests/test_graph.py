@@ -33,7 +33,7 @@ async def test_full_run_stops_for_approval_and_then_reports():
     report = (await resume(graph))["report"]
     assert {f["status"] for f in report["fixes"]} == {"Approved"}
     assert sorted(i["type"] for i in report["issues"]) == ["E1", "E2", "E2", "E2", "E2"]
-    assert len(report["not_checked"]) == 5 and not any("过敏原" in n for n in report["not_checked"])
+    assert len(report["not_checked"]) == 6 and not any("过敏原" in n for n in report["not_checked"])
 
 
 async def test_resume_does_not_trust_the_caller():

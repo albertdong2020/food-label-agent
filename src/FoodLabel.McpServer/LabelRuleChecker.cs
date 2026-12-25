@@ -81,6 +81,7 @@ public static class LabelRuleChecker
                 .. assessment.NotChecked,
                 "\"reduced\"、\"lower\"、\"lightly salted\" 等要和参考食品比较的宣传语：产品数据里没有参考食品",
                 "糖和饱和脂肪宣传语本身的条件：只检查了和标志的冲突",
+                "参考量表的过渡期：2022 年 11 月的旧版可以用到 2027-12-31，这里只按 2024-10-18 的新版算",
                 "过敏原：用 check_allergen_sources 检查；英法两种语言是否一致：没有工具检查"
             ],
             citations);

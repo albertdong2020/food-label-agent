@@ -1,0 +1,270 @@
+{
+  "model": "gpt-large",
+  "first": 12,
+  "final": 12,
+  "decision": "只查一次",
+  "input_tokens": 33830,
+  "output_tokens": 3057,
+  "results": [
+    {
+      "id": "ev-en-01",
+      "claim": "Zero trans",
+      "queries": [
+        "Canada Food and Drug Regulations free of trans fatty acids claim conditions"
+      ],
+      "first": true,
+      "final": true,
+      "quoted": "Claims table, item 22",
+      "quoted_right": true,
+      "references": [
+        [
+          "Claims table, item 22",
+          "Claims table, item 17",
+          "FDR B.01.001(1) \"trans fatty acids\"",
+          "FDR B.01.506(1)",
+          "Claims table, item 18"
+        ]
+      ]
+    },
+    {
+      "id": "ev-en-02",
+      "claim": "Only 1 g of saturates per serving",
+      "queries": [
+        "Canada food labelling low in saturated fatty acids conditions claim"
+      ],
+      "first": true,
+      "final": true,
+      "quoted": "Claims table, item 19",
+      "quoted_right": true,
+      "references": [
+        [
+          "Claims table, item 17",
+          "Claims table, item 20",
+          "Claims table, item 19",
+          "Claims table, item 21",
+          "FDR B.01.401 table, item 4"
+        ]
+      ]
+    },
+    {
+      "id": "ev-en-03",
+      "claim": "Loaded with protein",
+      "queries": [
+        "Canada Food and Drug Regulations high source of protein claim conditions"
+      ],
+      "first": true,
+      "final": true,
+      "quoted": "Claims table, item 9",
+      "quoted_right": true,
+      "references": [
+        [
+          "FDR B.01.503(2)",
+          "Claims table, item 9",
+          "FDR B.01.001(1) \"Table of Permitted Nutrient Content Statements and Claims\"",
+          "FDR B.01.500(1) \"food group\"",
+          "FDR B.01.506(2)"
+        ]
+      ]
+    },
+    {
+      "id": "ev-en-04",
+      "claim": "A natural omega-3 boost",
+      "queries": [
+        "Canada food labelling omega-3 fatty acids source claim conditions natural"
+      ],
+      "first": true,
+      "final": true,
+      "quoted": "Claims table, item 25",
+      "quoted_right": true,
+      "references": [
+        [
+          "Claims table, item 25",
+          "Claims table, item 26",
+          "FDR B.01.001(1) \"omega-3 polyunsaturated fatty acids\"",
+          "Claims table, item 17",
+          "FDR B.01.001(1) \"Table of Permitted Nutrient Content Statements and Claims\""
+        ]
+      ]
+    },
+    {
+      "id": "ev-en-05",
+      "claim": "We never add oil or butter",
+      "queries": [
+        "Canada food label no added fat claim conditions"
+      ],
+      "first": true,
+      "final": true,
+      "quoted": "Claims table, item 17",
+      "quoted_right": true,
+      "references": [
+        [
+          "Claims table, item 17",
+          "Claims table, item 11",
+          "Claims table, item 15",
+          "FDR B.01.506(1)",
+          "Claims table, item 22"
+        ]
+      ]
+    },
+    {
+      "id": "ev-en-06",
+      "claim": "30% fewer sugars than our original",
+      "queries": [
+        "Canada Food and Drug Regulations reduced in sugars conditions comparative claim"
+      ],
+      "first": true,
+      "final": true,
+      "quoted": "Claims table, item 38",
+      "quoted_right": true,
+      "references": [
+        [
+          "Claims table, item 38",
+          "Claims table, item 39",
+          "Claims table, item 37.1",
+          "FDR B.01.506(1)",
+          "Claims table, item 37"
+        ]
+      ]
+    },
+    {
+      "id": "ev-fr-01",
+      "claim": "Zéro cholestérol",
+      "queries": [
+        "Règlement aliments allégation « sans cholestérol » conditions tableau"
+      ],
+      "first": true,
+      "final": true,
+      "quoted": "Claims table, item 27",
+      "quoted_right": true,
+      "references": [
+        [
+          "Claims table, item 27",
+          "FDR B.01.401 table, item 7",
+          "Claims table, item 30",
+          "Claims table, item 28",
+          "Claims table, item 29"
+        ]
+      ]
+    },
+    {
+      "id": "ev-fr-02",
+      "claim": "Très peu gras",
+      "queries": [
+        "Règlement aliments « très peu gras » conditions allégation",
+        "site:canada.ca « très peu gras » allégation conditions lipides",
+        "site:canada.ca allégation « très peu gras » conditions gras"
+      ],
+      "first": true,
+      "final": true,
+      "quoted": "",
+      "quoted_right": false,
+      "references": [
+        [
+          "Claims table, item 47",
+          "Claims table, item 12",
+          "Claims table, item 16",
+          "Claims table, item 13",
+          "Claims table, item 14"
+        ],
+        [
+          "Claims table, item 47",
+          "Claims table, item 12",
+          "Claims table, item 16",
+          "Claims table, item 13",
+          "Claims table, item 14",
+          "Claims table, item 17",
+          "Claims table, item 19"
+        ],
+        [
+          "Claims table, item 47",
+          "Claims table, item 12",
+          "Claims table, item 16",
+          "Claims table, item 13",
+          "Claims table, item 14",
+          "Claims table, item 17",
+          "Claims table, item 19"
+        ]
+      ]
+    },
+    {
+      "id": "ev-fr-03",
+      "claim": "Plus protéiné que notre recette d’origine",
+      "queries": [
+        "ACIA allégation comparative « plus de protéines » conditions aliment de référence"
+      ],
+      "first": true,
+      "final": true,
+      "quoted": "Claims table, item 10",
+      "quoted_right": true,
+      "references": [
+        [
+          "Claims table, item 10",
+          "Claims table, item 9",
+          "Claims table, item 8",
+          "Claims table, item 7",
+          "Claims table, item 6"
+        ]
+      ]
+    },
+    {
+      "id": "ev-fr-04",
+      "claim": "À peine 30 Calories par portion",
+      "queries": [
+        "site:inspection.canada.ca « peu de calories » conditions allégation valeur nutritive"
+      ],
+      "first": true,
+      "final": true,
+      "quoted": "Claims table, item 2",
+      "quoted_right": true,
+      "references": [
+        [
+          "Claims table, item 2",
+          "Claims table, item 4",
+          "Claims table, item 1",
+          "FDR B.01.506(1)",
+          "Guide 4.3"
+        ]
+      ]
+    },
+    {
+      "id": "ev-fr-05",
+      "claim": "25 % moins de gras saturés",
+      "queries": [
+        "Canada allégation teneur réduite acides gras saturés conditions aliment de référence"
+      ],
+      "first": true,
+      "final": true,
+      "quoted": "Claims table, item 20",
+      "quoted_right": true,
+      "references": [
+        [
+          "Claims table, item 20",
+          "Claims table, item 17",
+          "Claims table, item 21",
+          "Claims table, item 19",
+          "Claims table, item 23"
+        ]
+      ]
+    },
+    {
+      "id": "ev-fr-06",
+      "claim": "Une viande extra-maigre",
+      "queries": [
+        "Canada allégation « extra maigre » viande conditions tableau mentions teneur nutritive"
+      ],
+      "first": true,
+      "final": true,
+      "quoted": "Claims table, item 47",
+      "quoted_right": true,
+      "references": [
+        [
+          "Claims table, item 47",
+          "Claims table, item 46",
+          "Claims table, item 17",
+          "Claims table, item 7",
+          "Claims table, item 45"
+        ]
+      ]
+    }
+  ]
+}

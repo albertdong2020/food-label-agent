@@ -1,0 +1,14 @@
+[
+  { "id": "ev-en-01", "claim": "Zero trans", "subject": "Other", "answers": ["Claims table, item 22"] },
+  { "id": "ev-en-02", "claim": "Only 1 g of saturates per serving", "subject": "LowInSaturatedFattyAcids", "answers": ["Claims table, item 19"] },
+  { "id": "ev-en-03", "claim": "Loaded with protein", "subject": "Other", "answers": ["Claims table, item 8", "Claims table, item 9"] },
+  { "id": "ev-en-04", "claim": "A natural omega-3 boost", "subject": "Other", "answers": ["Claims table, item 25"] },
+  { "id": "ev-en-05", "claim": "We never add oil or butter", "subject": "Other", "answers": ["Claims table, item 17"] },
+  { "id": "ev-en-06", "claim": "30% fewer sugars than our original", "subject": "ReducedInSugars", "answers": ["Claims table, item 38", "Claims table, item 39"] },
+  { "id": "ev-fr-01", "claim": "Zéro cholestérol", "subject": "Other", "answers": ["Claims table, item 27"] },
+  { "id": "ev-fr-02", "claim": "Très peu gras", "subject": "Other", "answers": ["Claims table, item 12"] },
+  { "id": "ev-fr-03", "claim": "Plus protéiné que notre recette d’origine", "subject": "Other", "answers": ["Claims table, item 10"] },
+  { "id": "ev-fr-04", "claim": "À peine 30 Calories par portion", "subject": "Other", "answers": ["Claims table, item 2"] },
+  { "id": "ev-fr-05", "claim": "25 % moins de gras saturés", "subject": "ReducedInSaturatedFattyAcids", "answers": ["Claims table, item 20", "Claims table, item 21"] },
+  { "id": "ev-fr-06", "claim": "Une viande extra-maigre", "subject": "ExtraLean", "answers": ["Claims table, item 47"] }
+]

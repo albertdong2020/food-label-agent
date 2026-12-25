@@ -32,6 +32,33 @@ class State(TypedDict, total=False):
     report: dict
 
 
+async def evidence_step(tools, model, item):
+    """为一句宣传语找官方依据，只走一步。返回（更新后的 item，引文）；引文是 None 表示还要再查。
+
+    单独放在外面，是因为检索实验（evals/evidence.py）也用它，保证测的就是 agent 真正的做法。
+    """
+    left = MAX_SEARCHES - len(item["queries"])
+    step = await model.ask(prompts.EVIDENCE, {
+        "claim": item["phrase"], "subject": item["subject"], "searches_left": left,
+        "earlier_queries": item["queries"], "passages": item["passages"],
+    }, EvidenceStep)
+
+    if step.action == "search" and left > 0 and step.query.strip():
+        found = await tools.call("search_regulations", query=step.query, language=step.language)
+        known = {p["quote"] for p in item["passages"]}
+        item = item | {  # dict 的 | 相当于 C# 的 with：复制一份，换掉几项
+            "queries": item["queries"] + [step.query],
+            "passages": item["passages"] + [p for p in found if p["quote"] not in known],
+        }
+        return item, None
+
+    quote = step.quote.strip()
+    source = next((p for p in item["passages"] if quote in p["quote"]), None) if len(quote) >= checks.MIN_QUOTE else None
+    if source is None or step.action != "quote":
+        return item, []
+    return item, [{"rule": "", "reference": source["reference"], "quote": quote, "url": source["url"]}]
+
+
 def build_graph(tools, model, checkpointer=None):
     """tools 和 model 从外面传进来（就是依赖注入），测试时换成假的。"""
 
@@ -60,24 +87,10 @@ def build_graph(tools, model, checkpointer=None):
     async def find_evidence(state):
         """每次只走一步：查一次，或者给出结论。没查完就由 after_claims 再绕回来。"""
         item, rest = state["to_search"][0], state["to_search"][1:]
-        left = MAX_SEARCHES - len(item["queries"])
-        step = await model.ask(prompts.EVIDENCE, {
-            "claim": item["phrase"], "subject": item["subject"], "searches_left": left,
-            "earlier_queries": item["queries"], "passages": item["passages"],
-        }, EvidenceStep)
-
-        if step.action == "search" and left > 0 and step.query.strip():
-            found = await tools.call("search_regulations", query=step.query, language=step.language)
-            known = {p["quote"] for p in item["passages"]}
-            item = item | {  # dict 的 | 相当于 C# 的 with：复制一份，换掉几项
-                "queries": item["queries"] + [step.query],
-                "passages": item["passages"] + [p for p in found if p["quote"] not in known],
-            }
+        item, citations = await evidence_step(tools, model, item)
+        if citations is None:
             return {"to_search": [item] + rest}
 
-        quote = step.quote.strip()
-        source = next((p for p in item["passages"] if quote in p["quote"]), None) if len(quote) >= checks.MIN_QUOTE else None
-        citations = [{"rule": "", "reference": source["reference"], "quote": quote, "url": source["url"]}] if source and step.action == "quote" else []
         why = "代码没有这条规则，请对照原文判断" if citations else f"查了 {len(item['queries'])} 次，没有找到官方依据"
         return {"to_search": rest, "issues": [
             checks.issue("CLAIM", *place, "needs_human", f"\"{item['phrase']}\"：{why}", item["phrase"], citations) for place in item["places"]]}

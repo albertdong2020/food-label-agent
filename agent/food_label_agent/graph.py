@@ -10,14 +10,12 @@ import operator
 from typing import Annotated, TypedDict, get_args
 
 from langgraph.graph import END, START, StateGraph
-from langgraph.types import interrupt
 
 from . import checks, prompts
-from .answers import Allergens, AllergenSource, Claims, Differences, Draft, EvidenceStep
+from .answers import Allergens, AllergenSource, Claims, Differences, EvidenceStep
+from .approval import add_approval
 
 MAX_SEARCHES = 1  # 实验结果：换说法再查没有多找到，见 docs/decisions.md 第 33 条
-MAX_DRAFTS = 2    # 第一次，加上重写 1 次
-WAITING = ("Pending", "Applying", "Undoing")
 
 
 class State(TypedDict, total=False):
@@ -117,67 +115,6 @@ def build_graph(tools, model, checkpointer=None):
     async def collect(state):
         return {"fixes": checks.group_fixes(state["content"], checks.unique(state["issues"]))}
 
-    def unfinished(fix):
-        return fix["new"] is None and fix["attempts"] < MAX_DRAFTS
-
-    async def write_drafts(state):
-        """给还没有合格草稿的位置各写一次，写完马上由代码检查。"""
-        fixes = []
-        for fix in state["fixes"]:
-            if unfinished(fix):
-                text = None if fix["feedback"] else checks.simple_fix(fix)
-                if text is None:
-                    draft = await model.ask(prompts.DRAFT, {
-                        "text": fix["old"], "language": fix["locale"], "remove": fix["phrases"], "must_name": fix["sources"],
-                        "feedback": fix["feedback"], "previous_problem": fix["problem"],
-                    }, Draft)
-                    text = draft.text.strip()
-                problem = checks.draft_problem(fix, text)
-                fix = fix | {"new": None if problem else text, "problem": problem, "attempts": fix["attempts"] + 1}
-            fixes.append(fix)
-        return {"fixes": fixes}
-
-    def after_drafts(state):
-        if any(unfinished(f) for f in state["fixes"]):
-            return "write_drafts"
-        ready = any(f["new"] is not None and not f["proposal_id"] for f in state["fixes"])
-        return "propose" if ready and state.get("submit", True) else "finish"
-
-    async def propose(state):
-        """交给 server。引文找不到、数字字段等，server 会再检查一遍并拒绝。"""
-        fixes = []
-        for fix in state["fixes"]:
-            if fix["new"] is not None and not fix["proposal_id"]:
-                proposal = await tools.call("propose_change", entryId=fix["entry"], field=fix["field"], locale=fix["locale"],
-                                            newValue=fix["new"], reason="；".join(fix["reasons"])[:1000], quotes=fix["quotes"])
-                fix = fix | {"proposal_id": proposal["id"], "status": proposal["status"]}
-            fixes.append(fix)
-        return {"fixes": fixes}
-
-    async def wait_for_person(state):
-        # interrupt 会存好进度并停下，程序可以关掉。恢复时这个函数从头再跑一次，
-        # 所以它前面不能有会产生影响的动作；提建议放在上一个 node，就是这个原因。
-        interrupt([f["proposal_id"] for f in state["fixes"] if f["status"] in WAITING])
-        return {}
-
-    async def read_decisions(state):
-        """自己向 server 查状态，不相信恢复时别人告诉它的话。"""
-        fixes = []
-        for fix in state["fixes"]:
-            if fix["status"] in WAITING:
-                proposal = await tools.call("get_proposal", proposalId=fix["proposal_id"])
-                fix = fix | {"status": proposal["status"]}
-                if proposal["status"] == "Rejected" and proposal["note"] and not fix["revised"]:
-                    # 只重写一次，免得和人来回争论。
-                    fix = fix | {"new": None, "attempts": 0, "problem": "", "feedback": proposal["note"], "proposal_id": None, "revised": True}
-            fixes.append(fix)
-        return {"fixes": fixes}
-
-    def after_decisions(state):
-        if any(unfinished(f) for f in state["fixes"]):
-            return "write_drafts"
-        return "wait_for_person" if any(f["status"] in WAITING for f in state["fixes"]) else "finish"
-
     async def finish(state):
         return {"report": {
             "product_id": state["product_id"],
@@ -188,7 +125,7 @@ def build_graph(tools, model, checkpointer=None):
         }}
 
     graph = StateGraph(State)
-    for node in (load, find_claims, find_evidence, find_allergens, compare_languages, collect, write_drafts, propose, wait_for_person, read_decisions, finish):
+    for node in (load, find_claims, find_evidence, find_allergens, compare_languages, collect, finish):
         graph.add_node(node.__name__, node)
     graph.add_node("claims_done", lambda state: {})  # 只用来等分支 1 查完
 
@@ -198,10 +135,6 @@ def build_graph(tools, model, checkpointer=None):
     graph.add_conditional_edges("find_claims", after_claims, ["find_evidence", "claims_done"])
     graph.add_conditional_edges("find_evidence", after_claims, ["find_evidence", "claims_done"])
     graph.add_edge(["claims_done", "find_allergens", "compare_languages"], "collect")  # 三条都到了才继续
-    graph.add_edge("collect", "write_drafts")
-    graph.add_conditional_edges("write_drafts", after_drafts, ["write_drafts", "propose", "finish"])
-    graph.add_edge("propose", "wait_for_person")
-    graph.add_edge("wait_for_person", "read_decisions")
-    graph.add_conditional_edges("read_decisions", after_decisions, ["write_drafts", "wait_for_person", "finish"])
+    add_approval(graph, tools, model, after="collect")  # 起草、提建议、等人批准，最后到 finish
     graph.add_edge("finish", END)
     return graph.compile(checkpointer=checkpointer)

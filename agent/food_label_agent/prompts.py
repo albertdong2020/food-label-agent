@@ -30,3 +30,20 @@ DRAFT = """Rewrite one text field so that the listed phrases are gone. Remove th
 Keep everything else word for word, including numbers and sentences that look odd. Change only what grammar needs. Keep the same language.
 If feedback is present, it comes from the person who reviews your work: follow it as far as these rules allow.
 If previous_problem is present, your last draft was refused for that reason."""
+
+# ---- 流程 B：配方变更。流程 A 的提示词在上面，验证过以后不再改。 ----
+
+MENTIONS = """A formula change is planned for one product. The candidates are pages and promo copy that are not linked to this product but share a word with its name or category.
+Report every candidate that refers to this product, in either language. Look at each language separately: a text may name the product in one language only.
+A reference can be the full name, a shorter or different name for the same product, or a group that includes it, such as "all our soups" for a soup.
+Do not report a different product that only shares a word, a generic use of the word, or an ingredient of another food."""
+
+CHANGE_CLAIMS = CLAIMS + """
+The data names one product and its category. Set about_this_product to true for claims about this product and for claims about a group that includes it, such as "all our soups" for a soup.
+Set it to false when the claim describes another product in the same text."""
+
+STATEMENTS = """A formula change is planned for the product in the data. Find statements in the texts that may no longer be correct.
+1. For each nutrient in changed_nutrients: every statement that gives an amount or a percentage of the daily value. Code compares the numbers, so report the statement even if it looks right.
+2. If ingredients_before and ingredients_after are present: every statement about what the product contains, does not contain, is made with, or is suitable for (such as "vegan"), that is untrue with the new ingredients. Use your knowledge of what each ingredient is made of.
+Report the English and French versions separately. Do not report claims such as "low in sodium"; another step finds them.
+Do not report product names, taste words, serving sizes, or statements that stay true."""

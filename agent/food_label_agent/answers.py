@@ -71,3 +71,31 @@ class EvidenceStep(BaseModel):
 
 class Draft(BaseModel):
     text: str = Field(description="The complete new text of the field.")
+
+
+# ---- 流程 B：配方变更 ----
+
+class Mention(BaseModel):
+    entry: str
+    locale: Locale
+    words: str = Field(description="The words that refer to the product or to a group that includes it, copied character for character from the text.")
+
+
+class Mentions(BaseModel):
+    mentions: list[Mention]
+
+
+class Statement(BaseModel):
+    entry: str
+    field: str
+    locale: Locale
+    phrase: str = Field(description="The shortest part that carries the statement, copied character for character from the text.")
+    topic: Literal["SaturatedFat", "TransFat", "Sugars", "Sodium", "Calcium", "Ingredients"]
+    about_this_product: bool = Field(description="False if the statement describes another product.")
+    true_before: bool = Field(description="Only for Ingredients: was it true with the old ingredient list? Otherwise true.")
+    true_after: bool = Field(description="Only for Ingredients: is it true with the new ingredient list? Otherwise true.")
+    replacement: str = Field(description="Only for Ingredients that are no longer true: corrected words for a person to consider, without numbers. Otherwise empty.")
+
+
+class Statements(BaseModel):
+    statements: list[Statement]

@@ -270,3 +270,8 @@ Albert 在本机运行 `dotnet test`：71 个测试，71 通过，0 失败。笔
 - 在本机，密钥存在用户目录里，能运行任意命令的 agent（例如 Claude Code）读得到。所以"agent 拿不到密钥"只对只能通过 MCP 做事的 agent 成立，也就是第 5 阶段的 LangGraph agent。
 - 只有一个共用的批准密钥，记录里看不出是谁批准的。第 7 阶段换成正式登录。
 - CMA token 能进账号下所有的 space，免费版没法限制到一个 space。server 只写设置里的那一个。
+
+## 26. 第 4 阶段完成（2026-12-25）
+- 在真实的 Contentful 上试了 soup-01-page 的英文 body：Claude Code 提建议，Albert 批准。实际只改了 `body（en-CA）`，存为草稿；直接读已发布的版本，文字没变；之后撤销成功。
+- 建议里的官方原文由 server 逐字找到，条款是 Table of Permitted Nutrient Content Statements and Claims 第 32 项。
+- 笔记在 `docs/notes/stage-4.md`。

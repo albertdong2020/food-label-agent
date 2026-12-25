@@ -1,0 +1,6 @@
+bin/
+obj/
+.vs/
+TestResults/
+# 浏览器保存网页时附带的脚本和样式，不需要
+docs/sources/**/*_files/

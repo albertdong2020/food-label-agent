@@ -1,0 +1,2 @@
+# 官方原文保持原样，不让 git 改换行，否则 manifest.csv 的校验值会对不上
+docs/sources/** -text

@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FoodLabel.Rules/FoodLabel.Rules.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FoodLabel.Rules.Tests/FoodLabel.Rules.Tests.csproj" />
+  </Folder>
+</Solution>

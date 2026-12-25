@@ -3,9 +3,12 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json.Nodes;
 
-namespace FoodLabel.Import;
+namespace FoodLabel.Content;
 
-public sealed class ContentfulException(string message) : Exception(message);
+public sealed class ContentfulException(HttpStatusCode statusCode, string message) : Exception(message)
+{
+    public HttpStatusCode StatusCode { get; } = statusCode;
+}
 
 /// <summary>Content Management API 里用得到的几个接口。</summary>
 public sealed class ContentfulClient
@@ -57,6 +60,20 @@ public sealed class ContentfulClient
         await SendAsync(HttpMethod.Put, $"{url}/published", version: Version(saved));
     }
 
+    public Task<JsonObject> GetEntryAsync(string id) => SendAsync(HttpMethod.Get, EntryUrl(id));
+
+    /// <summary>只存为草稿，不发布。已发布的版本不受影响。</summary>
+    /// <param name="existing">刚读到的内容，用它的版本号防止盖掉别人的修改。</param>
+    /// <param name="fields">全部字段。Contentful 是整条替换，漏掉的字段会被删除。</param>
+    public Task<JsonObject> SaveDraftAsync(JsonObject existing, JsonObject fields)
+    {
+        var body = new JsonObject { ["fields"] = fields.DeepClone() };
+        if (existing["metadata"] is { } metadata) body["metadata"] = metadata.DeepClone();
+        return SendAsync(HttpMethod.Put, EntryUrl((string)existing["sys"]!["id"]!), body, Version(existing));
+    }
+
+    private string EntryUrl(string id) => $"{_environment}/entries/{Uri.EscapeDataString(id)}";
+
     /// <summary>发布时版本号会加 1，所以"没有未发布的修改"就是 version = publishedVersion + 1。</summary>
     public static bool IsPublished(JsonObject resource) =>
         resource["sys"]!["publishedVersion"] is { } published && Version(resource) == (int)published + 1;
@@ -93,7 +110,7 @@ public sealed class ContentfulClient
                 continue;
             }
 
-            throw new ContentfulException($"{method} {new Uri(url).AbsolutePath} 失败：{(int)response.StatusCode}\n{text}");
+            throw new ContentfulException(response.StatusCode, $"{method} {new Uri(url).AbsolutePath} 失败：{(int)response.StatusCode}\n{text}");
         }
     }
 

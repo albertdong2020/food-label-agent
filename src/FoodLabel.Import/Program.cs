@@ -1,4 +1,5 @@
 using System.Text;
+using FoodLabel.Content;
 using FoodLabel.Import;
 
 Console.OutputEncoding = Encoding.UTF8;

@@ -23,17 +23,20 @@ public sealed class AzureEmbedder : IEmbedder
     private readonly HttpClient _http;
     private readonly string _url;
     private readonly string _deployment;
+    private readonly Func<Task<string>> _getAccessToken;
     private readonly Func<TimeSpan, Task> _wait;
 
     /// <summary>到目前为止用了多少 token，由 Azure 返回。</summary>
     public int TokensUsed { get; private set; }
 
     /// <param name="endpoint">只用其中的主机名，后面多带了路径也没关系。</param>
-    /// <param name="accessToken">Entra ID 的 token。资源关闭了 API key（disableLocalAuth），所以不支持 key。</param>
-    public AzureEmbedder(HttpClient http, string endpoint, string accessToken, string deployment, Func<TimeSpan, Task>? wait = null)
+    /// <param name="getAccessToken">
+    /// 取 Entra ID 的 token，每次请求前调用，因为 token 大约一小时就过期。资源关闭了 API key（disableLocalAuth），所以不支持 key。
+    /// </param>
+    public AzureEmbedder(HttpClient http, string endpoint, Func<Task<string>> getAccessToken, string deployment, Func<TimeSpan, Task>? wait = null)
     {
         _http = http;
-        _http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
+        _getAccessToken = getAccessToken;
         _url = new Uri(endpoint).GetLeftPart(UriPartial.Authority) + "/openai/v1/embeddings";
         _deployment = deployment;
         _wait = wait ?? Task.Delay;
@@ -43,7 +46,9 @@ public sealed class AzureEmbedder : IEmbedder
     {
         for (var attempt = 1; ; attempt++)
         {
-            using var response = await _http.PostAsJsonAsync(_url, new { model = _deployment, input = texts });
+            using var request = new HttpRequestMessage(HttpMethod.Post, _url) { Content = JsonContent.Create(new { model = _deployment, input = texts }) };
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", await _getAccessToken());
+            using var response = await _http.SendAsync(request);
 
             if (response.StatusCode == HttpStatusCode.TooManyRequests && attempt < MaxAttempts)
             {

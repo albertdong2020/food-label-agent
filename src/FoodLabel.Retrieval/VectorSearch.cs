@@ -11,10 +11,11 @@ public sealed class VectorSearch : IPassageSearch
     /// <summary>用来算向量的文字，和关键词检索的范围相同。</summary>
     public static string EmbeddingText(Passage passage) => $"{passage.Context}\n{passage.Text}";
 
-    public static async Task<VectorSearch> CreateAsync(IReadOnlyList<Passage> passages, IEmbedder embedder)
+    /// <param name="queryEmbedder">给问题算向量用；不填就和段落用同一个。</param>
+    public static async Task<VectorSearch> CreateAsync(IReadOnlyList<Passage> passages, IEmbedder embedder, IEmbedder? queryEmbedder = null)
     {
         var vectors = await embedder.EmbedAsync(passages.Select(EmbeddingText).ToList());
-        return new VectorSearch(embedder, passages.Zip(vectors, (p, v) => (p, Normalize(v))).ToList());
+        return new VectorSearch(queryEmbedder ?? embedder, passages.Zip(vectors, (p, v) => (p, Normalize(v))).ToList());
     }
 
     public async Task<IReadOnlyList<SearchResult>> SearchAsync(string query, Language language, int count)

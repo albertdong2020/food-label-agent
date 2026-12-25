@@ -6,3 +6,9 @@ TestResults/
 docs/sources/**/*_files/
 # 算好的向量，可以重新生成
 eval/retrieval/cache/
+# 给没有外网的环境用的 NuGet 包
+.nuget-offline/
+# 修改建议的记录，运行时产生
+.proposals/
+# Claude Code 的个人设置
+.claude/settings.local.json

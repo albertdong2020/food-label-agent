@@ -1,6 +1,6 @@
 # 第 4 阶段设计：MCP server
 
-状态：**草稿，等 Albert 审核**（2026-12-25）。
+状态：**Albert 已同意**（2026-12-25）。
 
 ## 1. 要做到什么
 用 .NET 写一个单独运行的 MCP server，让任何 agent（Claude Code，以后是 LangGraph）能读产品、查规则、查规范、提出修改建议。**agent 不能批准，也不能直接写入 Contentful。**

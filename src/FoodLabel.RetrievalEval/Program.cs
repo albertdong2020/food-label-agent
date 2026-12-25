@@ -86,7 +86,7 @@ static AzureEmbedder CreateAzureEmbedder(HttpClient http)
     var deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_EMBEDDING_DEPLOYMENT") is { Length: > 0 } d ? d : "embed-small";
     return string.IsNullOrEmpty(endpoint) || string.IsNullOrEmpty(token)
         ? throw new EmbeddingException("请先设置环境变量 AZURE_OPENAI_ENDPOINT 和 AZURE_OPENAI_TOKEN")
-        : new AzureEmbedder(http, endpoint, token, deployment);
+        : new AzureEmbedder(http, endpoint, () => Task.FromResult(token), deployment);
 }
 
 void PrintDetails(string name, IReadOnlyList<QuestionResult> results)

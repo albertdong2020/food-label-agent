@@ -73,7 +73,7 @@ public sealed class VectorSearchTests : IDisposable
     {
         var handler = new FakeAzure { RateLimited = 1 };
         List<TimeSpan> waits = [];
-        var embedder = new AzureEmbedder(new HttpClient(handler), "https://name.openai.azure.com/some/path", "secret-token", "embed-small",
+        var embedder = new AzureEmbedder(new HttpClient(handler), "https://name.openai.azure.com/some/path", () => Task.FromResult("secret-token"), "embed-small",
             t => { waits.Add(t); return Task.CompletedTask; });
 
         var vectors = await embedder.EmbedAsync(["first", "second"]);
@@ -88,7 +88,7 @@ public sealed class VectorSearchTests : IDisposable
     [Fact]
     public async Task Azure_errors_do_not_reveal_the_token()
     {
-        var embedder = new AzureEmbedder(new HttpClient(new FakeAzure()), "https://name.openai.azure.com", "wrong-token", "embed-small");
+        var embedder = new AzureEmbedder(new HttpClient(new FakeAzure()), "https://name.openai.azure.com", () => Task.FromResult("wrong-token"), "embed-small");
         var error = await Assert.ThrowsAsync<EmbeddingException>(() => embedder.EmbedAsync(["text"]));
 
         Assert.Contains("401", error.Message);

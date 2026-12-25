@@ -1,0 +1,78 @@
+using System.Collections.Concurrent;
+using FoodLabel.Content;
+using FoodLabel.McpServer.Proposals;
+using FoodLabel.Retrieval;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using ModelContextProtocol.Client;
+
+namespace FoodLabel.McpServer.Tests;
+
+/// <summary>在内存里启动真正的 server，用真正的 MCP client 连接。只有 Contentful 和 Azure 是假的。</summary>
+public sealed class McpServerFixture : WebApplicationFactory<Program>
+{
+    public static readonly string Root = FindRoot();
+    public static readonly IReadOnlyList<ProductFile> Files = ProductFileLoader.LoadFolder(Path.Combine(Root, "data", "products"));
+
+    public const string ApprovalKey = "secret-approval-key-0123456789abcdef";
+
+    /// <summary>这些都不能出现在日志或返回内容里。</summary>
+    public static readonly string[] Secrets = [ApprovalKey, "secret-delivery-token", FakeManagementApi.Token];
+
+    public FakeDeliveryApi Contentful { get; } = new();
+    public FakeManagementApi Management { get; } = new();
+    public LogRecorder Logs { get; } = new();
+    public string ProposalFolder { get; init; } = Directory.CreateTempSubdirectory("proposals-").FullName;
+
+    protected override void ConfigureWebHost(IWebHostBuilder builder)
+    {
+        builder.UseSetting("Contentful:SpaceId", "space1");
+        builder.UseSetting("Contentful:DeliveryToken", "secret-delivery-token");
+        builder.UseSetting("Contentful:ManagementToken", FakeManagementApi.Token);
+        builder.UseSetting("Approval:Key", ApprovalKey);
+        builder.UseSetting("Proposals:Folder", ProposalFolder);
+        builder.ConfigureLogging(l => l.SetMinimumLevel(LogLevel.Trace).AddProvider(Logs));
+        builder.UseSetting("AzureOpenAI:Endpoint", "https://example.openai.azure.com");
+        builder.ConfigureTestServices(services =>
+        {
+            services.AddHttpClient("contentful").ConfigurePrimaryHttpMessageHandler(() => Contentful);
+            services.AddHttpClient("contentful-management").ConfigurePrimaryHttpMessageHandler(() => Management);
+            services.AddSingleton<IPassageSearch>(new KeywordSearch(PassageBuilder.LoadFolder(Path.Combine(Root, "docs", "sources", "2026-12-24"), 1200)));
+        });
+    }
+
+    public async Task<McpClient> ConnectAsync() => await McpClient.CreateAsync(
+        new HttpClientTransport(new HttpClientTransportOptions { Endpoint = new Uri("http://localhost/mcp") }, CreateClient(), ownsHttpClient: true));
+
+    /// <summary>像人一样调用批准接口。</summary>
+    public Task<HttpResponseMessage> DecideAsync(object id, string action, string? key = ApprovalKey)
+    {
+        var request = new HttpRequestMessage(HttpMethod.Post, $"/approvals/{id}/{action}");
+        if (key is not null) request.Headers.Add(ApprovalEndpoints.KeyHeader, key);
+        return CreateClient().SendAsync(request);
+    }
+
+    private static string FindRoot()
+    {
+        for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
+            if (Directory.Exists(Path.Combine(dir.FullName, "data", "products"))) return dir.FullName;
+        throw new DirectoryNotFoundException("找不到 data/products");
+    }
+}
+
+public sealed class LogRecorder : ILoggerProvider, ILogger
+{
+    private readonly ConcurrentQueue<string> _lines = new();
+
+    public string Text => string.Join('\n', _lines);
+
+    public ILogger CreateLogger(string categoryName) => this;
+    public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+    public bool IsEnabled(LogLevel logLevel) => true;
+    public void Log<TState>(LogLevel level, EventId id, TState state, Exception? error, Func<TState, Exception?, string> format) =>
+        _lines.Enqueue($"{format(state, error)} {error}");
+    public void Dispose() { }
+}

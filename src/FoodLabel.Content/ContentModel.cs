@@ -1,6 +1,6 @@
 using System.Text.Json.Nodes;
 
-namespace FoodLabel.Import;
+namespace FoodLabel.Content;
 
 public enum FieldKind { Symbol, Text, Number, Boolean, SymbolList, EntryLink, EntryLinkList }
 

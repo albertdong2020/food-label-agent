@@ -3,6 +3,7 @@
     <Project Path="src/FoodLabel.Content/FoodLabel.Content.csproj" />
     <Project Path="src/FoodLabel.Import/FoodLabel.Import.csproj" />
     <Project Path="src/FoodLabel.Retrieval/FoodLabel.Retrieval.csproj" />
+    <Project Path="src/FoodLabel.RetrievalEval/FoodLabel.RetrievalEval.csproj" />
     <Project Path="src/FoodLabel.Rules/FoodLabel.Rules.csproj" />
   </Folder>
   <Folder Name="/tests/">

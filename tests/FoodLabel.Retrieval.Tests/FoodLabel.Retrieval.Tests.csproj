@@ -19,6 +19,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\FoodLabel.Retrieval\FoodLabel.Retrieval.csproj" />
+    <ProjectReference Include="..\..\src\FoodLabel.RetrievalEval\FoodLabel.RetrievalEval.csproj" />
     <ProjectReference Include="..\..\src\FoodLabel.Rules\FoodLabel.Rules.csproj" />
   </ItemGroup>
 

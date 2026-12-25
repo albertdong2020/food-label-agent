@@ -1,0 +1,663 @@
+[
+  {
+    "id": "en-01",
+    "language": "English",
+    "type": "close",
+    "group": "tuning",
+    "question": "What are the conditions for the claim \"low in sodium\"?",
+    "answers": [
+      "Claims table, item 32"
+    ]
+  },
+  {
+    "id": "en-02",
+    "language": "English",
+    "type": "close",
+    "group": "tuning",
+    "question": "How much sodium can a food contain and still be called \"sodium-free\"?",
+    "answers": [
+      "Claims table, item 31"
+    ]
+  },
+  {
+    "id": "en-03",
+    "language": "English",
+    "type": "close",
+    "group": "validation",
+    "question": "What conditions apply to the claim \"no added sugars\"?",
+    "answers": [
+      "Claims table, item 40"
+    ]
+  },
+  {
+    "id": "en-04",
+    "language": "English",
+    "type": "close",
+    "group": "tuning",
+    "question": "What is the reference amount for yogurt?",
+    "answers": [
+      "Reference amounts, item D.15"
+    ]
+  },
+  {
+    "id": "en-05",
+    "language": "English",
+    "type": "close",
+    "group": "tuning",
+    "question": "What is the daily value for sodium?",
+    "answers": [
+      "Daily values, Part 1, item 6"
+    ]
+  },
+  {
+    "id": "en-06",
+    "language": "English",
+    "type": "close",
+    "group": "validation",
+    "question": "Definition of main dish",
+    "answers": [
+      "FDR B.01.001(1) \"main dish\"",
+      "Guide 9"
+    ]
+  },
+  {
+    "id": "en-07",
+    "language": "English",
+    "type": "close",
+    "group": "tuning",
+    "question": "How is the amount of sodium rounded off in the nutrition facts table?",
+    "answers": [
+      "FDR B.01.401 table, item 8"
+    ]
+  },
+  {
+    "id": "en-08",
+    "language": "English",
+    "type": "close",
+    "group": "validation",
+    "question": "Which prepackaged products must not carry a nutrition symbol on the label?",
+    "answers": [
+      "FDR B.01.350(15)",
+      "Guide 3.1"
+    ]
+  },
+  {
+    "id": "en-09",
+    "language": "English",
+    "type": "close",
+    "group": "tuning",
+    "question": "Where must the source of a food allergen be shown on the label?",
+    "answers": [
+      "FDR B.01.010.1(2)"
+    ]
+  },
+  {
+    "id": "en-10",
+    "language": "English",
+    "type": "close",
+    "group": "validation",
+    "question": "How wide must the buffer around the nutrition symbol be?",
+    "answers": [
+      "FDR B.01.355(2)",
+      "Guide 6.3"
+    ]
+  },
+  {
+    "id": "en-11",
+    "language": "English",
+    "type": "different",
+    "group": "tuning",
+    "question": "Less salt than our regular soup",
+    "answers": [
+      "Claims table, item 33",
+      "Claims table, item 34"
+    ]
+  },
+  {
+    "id": "en-12",
+    "language": "English",
+    "type": "different",
+    "group": "validation",
+    "question": "We use half the salt of our original recipe",
+    "answers": [
+      "Claims table, item 33",
+      "Claims table, item 36"
+    ]
+  },
+  {
+    "id": "en-13",
+    "language": "English",
+    "type": "different",
+    "group": "tuning",
+    "question": "A sweet treat with zero sugar",
+    "answers": [
+      "Claims table, item 37"
+    ]
+  },
+  {
+    "id": "en-14",
+    "language": "English",
+    "type": "different",
+    "group": "tuning",
+    "question": "Can the front of the box brag about being low in salt if it already shows the magnifying glass for sodium?",
+    "answers": [
+      "FDR B.01.503(1.1)",
+      "Guide 8.1"
+    ]
+  },
+  {
+    "id": "en-15",
+    "language": "English",
+    "type": "different",
+    "group": "validation",
+    "question": "The ingredients mention tahini but nothing on the label says sesame",
+    "answers": [
+      "FDR B.01.010.1(2)",
+      "FDR B.01.010.1(6)",
+      "FDR B.01.010.1(1) \"food allergen\""
+    ]
+  },
+  {
+    "id": "en-16",
+    "language": "English",
+    "type": "different",
+    "group": "tuning",
+    "question": "Our product contains couscous. Do we have to tell people with celiac disease where the gluten comes from?",
+    "answers": [
+      "FDR B.01.010.1(2)",
+      "FDR B.01.010.1(7)",
+      "FDR B.01.010.1(1) \"gluten\""
+    ]
+  },
+  {
+    "id": "en-17",
+    "language": "English",
+    "type": "different",
+    "group": "validation",
+    "question": "Can we print the magnifying glass in our brand colours?",
+    "answers": [
+      "FDR B.01.351(1)"
+    ]
+  },
+  {
+    "id": "en-18",
+    "language": "English",
+    "type": "different",
+    "group": "tuning",
+    "question": "Does a tub of margarine need the high in fat warning on the front?",
+    "answers": [
+      "FDR B.01.350(5)",
+      "Guide 5.2",
+      "Guide 5.4"
+    ]
+  },
+  {
+    "id": "en-19",
+    "language": "English",
+    "type": "different",
+    "group": "validation",
+    "question": "Our plain yogurt is rich in milk fat. Does it still need the warning on the front?",
+    "answers": [
+      "FDR B.01.350(9)",
+      "FDR B.01.350(12)",
+      "Guide 5.3.2.2"
+    ]
+  },
+  {
+    "id": "en-20",
+    "language": "English",
+    "type": "different",
+    "group": "tuning",
+    "question": "Packed with fibre",
+    "answers": [
+      "Claims table, item 41",
+      "Claims table, item 42",
+      "Claims table, item 43"
+    ]
+  },
+  {
+    "id": "en-21",
+    "language": "English",
+    "type": "different",
+    "group": "tuning",
+    "question": "How big can the lettering of a health claim be when it sits on the same panel as the magnifying glass?",
+    "answers": [
+      "FDR B.01.357(1)",
+      "FDR B.01.357(2)",
+      "Guide 8.2"
+    ]
+  },
+  {
+    "id": "en-22",
+    "language": "English",
+    "type": "different",
+    "group": "validation",
+    "question": "The factory also handles peanuts, so traces may end up in this snack",
+    "answers": [
+      "FDR B.01.010.1(3)"
+    ]
+  },
+  {
+    "id": "en-23",
+    "language": "English",
+    "type": "conditional",
+    "group": "tuning",
+    "question": "Which percentage of the daily value triggers the symbol for a food with a reference amount of 30 g?",
+    "answers": [
+      "FDR B.01.350 table, item 1",
+      "FDR B.01.350 table, item 2",
+      "FDR B.01.350 table, item 3",
+      "Guide 4.2",
+      "Guide 4.4"
+    ]
+  },
+  {
+    "id": "en-24",
+    "language": "English",
+    "type": "conditional",
+    "group": "validation",
+    "question": "Which percentage of the daily value triggers the symbol for a frozen lasagna with a reference amount of 300 g?",
+    "answers": [
+      "FDR B.01.350 table, item 1",
+      "FDR B.01.350 table, item 2",
+      "FDR B.01.350 table, item 3",
+      "Guide 4.2",
+      "Guide Appendix 1, Example C"
+    ]
+  },
+  {
+    "id": "en-25",
+    "language": "English",
+    "type": "conditional",
+    "group": "tuning",
+    "question": "The serving size is smaller than the reference amount. Which quantity is used to assess the sodium content?",
+    "answers": [
+      "FDR B.01.350(2)",
+      "Guide 4.3",
+      "Guide Appendix 1, Example C"
+    ]
+  },
+  {
+    "id": "en-26",
+    "language": "English",
+    "type": "conditional",
+    "group": "tuning",
+    "question": "The product is a dry mix that needs water, and the reference amount only covers the prepared food. What is the percentage of the daily value based on?",
+    "answers": [
+      "FDR B.01.350(3)",
+      "FDR B.01.350(4)"
+    ]
+  },
+  {
+    "id": "en-27",
+    "language": "English",
+    "type": "conditional",
+    "group": "validation",
+    "question": "Daily value for sugars when the food is intended solely for children one to under four years old",
+    "answers": [
+      "Daily values, Part 1, item 4"
+    ]
+  },
+  {
+    "id": "en-28",
+    "language": "English",
+    "type": "conditional",
+    "group": "tuning",
+    "question": "Sodium limit per 100 g for a low sodium claim on a prepackaged meal",
+    "answers": [
+      "Claims table, item 32"
+    ]
+  },
+  {
+    "id": "en-29",
+    "language": "English",
+    "type": "conditional",
+    "group": "validation",
+    "question": "Which nutrient content claims are allowed on a food intended solely for children under four?",
+    "answers": [
+      "FDR B.01.503(2)"
+    ]
+  },
+  {
+    "id": "en-30",
+    "language": "English",
+    "type": "conditional",
+    "group": "tuning",
+    "question": "How much calcium must cheese contain to be exempt from the nutrition symbol?",
+    "answers": [
+      "FDR B.01.350(12)",
+      "Guide 5.3.2.2"
+    ]
+  },
+  {
+    "id": "fr-01",
+    "language": "French",
+    "type": "close",
+    "group": "tuning",
+    "question": "Quels sont les critères de l’allégation « teneur réduite en sodium »?",
+    "answers": [
+      "Claims table, item 33"
+    ]
+  },
+  {
+    "id": "fr-02",
+    "language": "French",
+    "type": "close",
+    "group": "tuning",
+    "question": "Quand peut-on écrire « non additionné de sel »?",
+    "answers": [
+      "Claims table, item 35"
+    ]
+  },
+  {
+    "id": "fr-03",
+    "language": "French",
+    "type": "close",
+    "group": "validation",
+    "question": "Quels sont les critères de la mention « faible teneur en sucre »?",
+    "answers": [
+      "Claims table, item 37.1"
+    ]
+  },
+  {
+    "id": "fr-04",
+    "language": "French",
+    "type": "close",
+    "group": "tuning",
+    "question": "Quelle est la quantité de référence pour la soupe?",
+    "answers": [
+      "Reference amounts, item T.1"
+    ]
+  },
+  {
+    "id": "fr-05",
+    "language": "French",
+    "type": "close",
+    "group": "tuning",
+    "question": "Quelle est la valeur quotidienne du calcium?",
+    "answers": [
+      "Daily values, Part 2, item 2"
+    ]
+  },
+  {
+    "id": "fr-06",
+    "language": "French",
+    "type": "close",
+    "group": "validation",
+    "question": "Définition de repas préemballé",
+    "answers": [
+      "FDR B.01.001(1) \"repas préemballé\""
+    ]
+  },
+  {
+    "id": "fr-07",
+    "language": "French",
+    "type": "close",
+    "group": "tuning",
+    "question": "Comment arrondir la teneur en acides gras saturés dans le tableau de la valeur nutritive?",
+    "answers": [
+      "FDR B.01.401 table, item 4"
+    ]
+  },
+  {
+    "id": "fr-08",
+    "language": "French",
+    "type": "close",
+    "group": "validation",
+    "question": "Quels produits sont exemptés du symbole nutritionnel?",
+    "answers": [
+      "FDR B.01.350(5)",
+      "FDR B.01.350(13)",
+      "Guide 5.1",
+      "Guide 5.2",
+      "Guide 5.3",
+      "Guide 5.3.1"
+    ]
+  },
+  {
+    "id": "fr-09",
+    "language": "French",
+    "type": "close",
+    "group": "tuning",
+    "question": "Sous quel nom faut-il indiquer la source de gluten?",
+    "answers": [
+      "FDR B.01.010.1(7)"
+    ]
+  },
+  {
+    "id": "fr-10",
+    "language": "French",
+    "type": "close",
+    "group": "validation",
+    "question": "Où placer le symbole nutritionnel sur l’espace principal?",
+    "answers": [
+      "FDR B.01.355(1)",
+      "Guide 6.1"
+    ]
+  },
+  {
+    "id": "fr-11",
+    "language": "French",
+    "type": "different",
+    "group": "tuning",
+    "question": "Deux fois moins salé que l’original",
+    "answers": [
+      "Claims table, item 33",
+      "Claims table, item 34",
+      "Claims table, item 36"
+    ]
+  },
+  {
+    "id": "fr-12",
+    "language": "French",
+    "type": "different",
+    "group": "validation",
+    "question": "Une collation sans aucun gras",
+    "answers": [
+      "Claims table, item 11",
+      "Claims table, item 15"
+    ]
+  },
+  {
+    "id": "fr-13",
+    "language": "French",
+    "type": "different",
+    "group": "tuning",
+    "question": "Riche en fibres",
+    "answers": [
+      "Claims table, item 41",
+      "Claims table, item 42",
+      "Claims table, item 43"
+    ]
+  },
+  {
+    "id": "fr-14",
+    "language": "French",
+    "type": "different",
+    "group": "tuning",
+    "question": "Tout le goût sucré vient des fruits, rien d’autre",
+    "answers": [
+      "Claims table, item 40"
+    ]
+  },
+  {
+    "id": "fr-15",
+    "language": "French",
+    "type": "different",
+    "group": "validation",
+    "question": "La boîte porte déjà la loupe pour le sucre. Peut-on écrire « sans sucre ajouté » sur le devant?",
+    "answers": [
+      "FDR B.01.503(1.1)",
+      "Guide 8.1"
+    ]
+  },
+  {
+    "id": "fr-16",
+    "language": "French",
+    "type": "different",
+    "group": "tuning",
+    "question": "La recette contient du caséinate, mais l’étiquette ne dit pas que cela vient du lait",
+    "answers": [
+      "FDR B.01.010.1(2)",
+      "FDR B.01.010.1(6)",
+      "FDR B.01.010.1(1) \"allergène alimentaire\""
+    ]
+  },
+  {
+    "id": "fr-17",
+    "language": "French",
+    "type": "different",
+    "group": "validation",
+    "question": "Faut-il mettre la loupe sur un sac de sel de table?",
+    "answers": [
+      "FDR B.01.350(5)",
+      "Guide 5.2"
+    ]
+  },
+  {
+    "id": "fr-18",
+    "language": "French",
+    "type": "different",
+    "group": "tuning",
+    "question": "Nos flocons de maïs se mangent dans un bol avec du lait. Quelle quantité prendre comme base?",
+    "answers": [
+      "Reference amounts, item C.3"
+    ]
+  },
+  {
+    "id": "fr-19",
+    "language": "French",
+    "type": "different",
+    "group": "validation",
+    "question": "Un plat congelé allégé en calories",
+    "answers": [
+      "Claims table, item 3",
+      "Claims table, item 4",
+      "Claims table, item 45"
+    ]
+  },
+  {
+    "id": "fr-20",
+    "language": "French",
+    "type": "different",
+    "group": "tuning",
+    "question": "Peut-on dessiner notre propre loupe pour montrer que le produit est bon pour la santé?",
+    "answers": [
+      "FDR B.01.358(1)",
+      "Guide 8.1"
+    ]
+  },
+  {
+    "id": "fr-21",
+    "language": "French",
+    "type": "different",
+    "group": "tuning",
+    "question": "Peut-on écrire le slogan sur le sodium seulement en anglais?",
+    "answers": [
+      "FDR B.01.501"
+    ]
+  },
+  {
+    "id": "fr-22",
+    "language": "French",
+    "type": "different",
+    "group": "validation",
+    "question": "Le paquet est minuscule, à peine la taille d’un bonbon. Faut-il quand même la loupe?",
+    "answers": [
+      "FDR B.01.350(5)",
+      "Guide 5.2"
+    ]
+  },
+  {
+    "id": "fr-23",
+    "language": "French",
+    "type": "conditional",
+    "group": "tuning",
+    "question": "Quel pourcentage de la valeur quotidienne déclenche le symbole pour une sauce dont la quantité de référence est de 15 mL?",
+    "answers": [
+      "FDR B.01.350 table, item 1",
+      "FDR B.01.350 table, item 2",
+      "FDR B.01.350 table, item 3",
+      "Guide 4.2",
+      "Guide 4.4",
+      "Guide Appendix 1, Example F"
+    ]
+  },
+  {
+    "id": "fr-24",
+    "language": "French",
+    "type": "conditional",
+    "group": "validation",
+    "question": "Quel seuil s’applique à un plat principal de 170 g destiné uniquement aux enfants de un à quatre ans?",
+    "answers": [
+      "FDR B.01.350 table, item 1",
+      "FDR B.01.350 table, item 2",
+      "FDR B.01.350 table, item 3",
+      "Guide 4.2"
+    ]
+  },
+  {
+    "id": "fr-25",
+    "language": "French",
+    "type": "conditional",
+    "group": "tuning",
+    "question": "La portion est de 45 g et la quantité de référence de 30 g. Sur quelle quantité évaluer le sodium?",
+    "answers": [
+      "FDR B.01.350(2)",
+      "Guide 4.3",
+      "Guide 4.4"
+    ]
+  },
+  {
+    "id": "fr-26",
+    "language": "French",
+    "type": "conditional",
+    "group": "tuning",
+    "question": "Limite de sodium pour écrire « sans sodium » sur un repas préemballé",
+    "answers": [
+      "Claims table, item 31"
+    ]
+  },
+  {
+    "id": "fr-27",
+    "language": "French",
+    "type": "conditional",
+    "group": "validation",
+    "question": "Valeur quotidienne du sodium pour un aliment destiné uniquement aux enfants de un à quatre ans",
+    "answers": [
+      "Daily values, Part 1, item 6"
+    ]
+  },
+  {
+    "id": "fr-28",
+    "language": "French",
+    "type": "conditional",
+    "group": "tuning",
+    "question": "Un yogourt auquel on a ajouté du sucre est-il exempté du symbole pour les sucres?",
+    "answers": [
+      "FDR B.01.350(9)",
+      "Guide 5.3.2.2"
+    ]
+  },
+  {
+    "id": "fr-29",
+    "language": "French",
+    "type": "conditional",
+    "group": "validation",
+    "question": "Un produit dont la surface exposée disponible est de moins de 15 cm2 doit-il porter un tableau de la valeur nutritive?",
+    "answers": [
+      "FDR B.01.469"
+    ]
+  },
+  {
+    "id": "fr-30",
+    "language": "French",
+    "type": "conditional",
+    "group": "tuning",
+    "question": "Une viande hachée crue à un seul ingrédient doit-elle porter le symbole nutritionnel?",
+    "answers": [
+      "FDR B.01.350(13.01)",
+      "Guide 5.3.1"
+    ]
+  }
+]

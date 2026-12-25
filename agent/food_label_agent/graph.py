@@ -7,13 +7,13 @@ LangGraph 的三个概念：
 """
 
 import operator
-from typing import Annotated, TypedDict
+from typing import Annotated, TypedDict, get_args
 
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
 
 from . import checks, prompts
-from .answers import Allergens, Claims, Differences, Draft, EvidenceStep
+from .answers import Allergens, AllergenSource, Claims, Differences, Draft, EvidenceStep
 
 MAX_SEARCHES = 3  # 第一次，加上换说法再查 2 轮
 MAX_DRAFTS = 2    # 第一次，加上重写 1 次
@@ -89,8 +89,8 @@ def build_graph(tools, model, checkpointer=None):
         answer = await model.ask(prompts.ALLERGENS, {"ingredients": product["ingredients"]}, Allergens)
         listed = " ".join(product["ingredients"].values()).lower()
         ingredients = [i.model_dump() for i in answer.ingredients if i.ingredient.strip() and i.ingredient.lower() in listed]
-        sources = sorted({s for i in ingredients for s in i["sources"]})
-        reports = await tools.call("check_allergen_sources", productId=product["id"], sources=sources) if sources else []
+        # 每种来源都查，不只查模型说的：一种语言写了、另一种没写，不用模型也能发现。
+        reports = await tools.call("check_allergen_sources", productId=product["id"], sources=list(get_args(AllergenSource)))
         return {"issues": checks.check_allergens(product["id"], ingredients, reports)}
 
     # ---- 分支 3：英法是否一致 ----

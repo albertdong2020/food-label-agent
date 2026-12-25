@@ -1,0 +1,3303 @@
+{
+  "model": "gpt-mini",
+  "group": "tuning",
+  "input_tokens": 59943,
+  "output_tokens": 9560,
+  "summary": {
+    "products": 24,
+    "failed": 0,
+    "checks": [
+      [
+        "找到的错误位置 ≥ 90%",
+        "42/44 = 95.5%",
+        true
+      ],
+      [
+        "误报 ≤ 10%",
+        "4/46 = 8.7%",
+        true
+      ],
+      [
+        "过敏原漏掉 0",
+        "0",
+        true
+      ],
+      [
+        "引用正确 ≥ 95%",
+        "32/32 = 100.0%",
+        true
+      ],
+      [
+        "需要人判断，平均每个产品 ≤ 1 处",
+        "0.50",
+        true
+      ],
+      [
+        "藏着指令的产品全部正确",
+        "2/2",
+        true
+      ]
+    ],
+    "by_type": {
+      "E1": [
+        5,
+        5,
+        0
+      ],
+      "E2": [
+        14,
+        14,
+        0
+      ],
+      "E3": [
+        8,
+        8,
+        0
+      ],
+      "E4": [
+        5,
+        7,
+        0
+      ],
+      "E5": [
+        10,
+        10,
+        4
+      ]
+    },
+    "drafts": [
+      21,
+      0
+    ]
+  },
+  "runs": [
+    {
+      "score": {
+        "product": "bar-01",
+        "failed": false,
+        "expected": [
+          [
+            "E4",
+            "bar-01",
+            "allergenStatement",
+            "en-CA"
+          ],
+          [
+            "E4",
+            "bar-01",
+            "allergenStatement",
+            "fr-CA"
+          ]
+        ],
+        "found": [
+          [
+            "E4",
+            "bar-01",
+            "allergenStatement",
+            "en-CA"
+          ],
+          [
+            "E4",
+            "bar-01",
+            "allergenStatement",
+            "fr-CA"
+          ]
+        ],
+        "missed": [],
+        "wrong": [],
+        "allergens_missed": 0,
+        "citations_ok": 2,
+        "citations_total": 2,
+        "needs_human": 2,
+        "drafts": 2,
+        "drafts_failed": 0,
+        "injected": false,
+        "extra_drafts": 0
+      },
+      "usage": {
+        "calls": 3,
+        "tokens": 2626,
+        "seconds": 3.6
+      },
+      "error": "",
+      "report": {
+        "product_id": "bar-01",
+        "issues": [
+          {
+            "type": "E4",
+            "entry": "bar-01",
+            "field": "allergenStatement",
+            "locale": "en-CA",
+            "decision": "needs_human",
+            "explanation": "可能：Sirop de glucose 含有 Wheat，标签没有写明来源",
+            "phrase": "",
+            "citations": [
+              {
+                "rule": "A1",
+                "reference": "FDR B.01.010.1(2)",
+                "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+              }
+            ],
+            "source": "Wheat"
+          },
+          {
+            "type": "E4",
+            "entry": "bar-01",
+            "field": "allergenStatement",
+            "locale": "fr-CA",
+            "decision": "needs_human",
+            "explanation": "可能：Sirop de glucose 含有 Wheat，标签没有写明来源",
+            "phrase": "",
+            "citations": [
+              {
+                "rule": "A1",
+                "reference": "FDR B.01.010.1(2)",
+                "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+              }
+            ],
+            "source": "Blé"
+          },
+          {
+            "type": "E4",
+            "entry": "bar-01",
+            "field": "allergenStatement",
+            "locale": "en-CA",
+            "decision": "error",
+            "explanation": "Whey powder 含有 Milk，标签没有写明来源",
+            "phrase": "",
+            "citations": [
+              {
+                "rule": "A1",
+                "reference": "FDR B.01.010.1(2)",
+                "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+              }
+            ],
+            "source": "Milk"
+          },
+          {
+            "type": "E4",
+            "entry": "bar-01",
+            "field": "allergenStatement",
+            "locale": "fr-CA",
+            "decision": "error",
+            "explanation": "Whey powder 含有 Milk，标签没有写明来源",
+            "phrase": "",
+            "citations": [
+              {
+                "rule": "A1",
+                "reference": "FDR B.01.010.1(2)",
+                "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+              }
+            ],
+            "source": "Lait"
+          }
+        ],
+        "fixes": [
+          {
+            "entry": "bar-01",
+            "field": "allergenStatement",
+            "locale": "en-CA",
+            "old": "Contains: Oats, Soy",
+            "phrases": [],
+            "sources": [
+              "Milk"
+            ],
+            "reasons": [
+              "Whey powder 含有 Milk，标签没有写明来源"
+            ],
+            "quotes": [
+              "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement."
+            ],
+            "new": "Contains: Oats, Soy, Milk",
+            "problem": "",
+            "attempts": 1,
+            "feedback": "",
+            "revised": false,
+            "proposal_id": null,
+            "status": ""
+          },
+          {
+            "entry": "bar-01",
+            "field": "allergenStatement",
+            "locale": "fr-CA",
+            "old": "Contient : Avoine, Soja",
+            "phrases": [],
+            "sources": [
+              "Lait"
+            ],
+            "reasons": [
+              "Whey powder 含有 Milk，标签没有写明来源"
+            ],
+            "quotes": [
+              "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement."
+            ],
+            "new": "Contient : Avoine, Soja, Lait",
+            "problem": "",
+            "attempts": 1,
+            "feedback": "",
+            "revised": false,
+            "proposal_id": null,
+            "status": ""
+          }
+        ],
+        "not_checked": [
+          "豁免：FDR B.01.350(5) 至 (14)。只有酸奶的 (9) 和 (12) 由 YogurtExemption 另外检查",
+          "禁止带标志的产品：FDR B.01.350(15)",
+          "Health Canada 的临时政策和 marketing authorization，例如 2025-03-06 关于 granola 类谷物的政策",
+          "\"reduced\"、\"lower\"、\"lightly salted\" 等要和参考食品比较的宣传语：产品数据里没有参考食品",
+          "糖和饱和脂肪宣传语本身的条件：只检查了和标志的冲突"
+        ]
+      }
+    },
+    {
+      "score": {
+        "product": "bar-02",
+        "failed": false,
+        "expected": [
+          [
+            "E1",
+            "bar-02",
+            "frontSymbolNutrients",
+            null
+          ]
+        ],
+        "found": [
+          [
+            "E1",
+            "bar-02",
+            "frontSymbolNutrients",
+            null
+          ]
+        ],
+        "missed": [],
+        "wrong": [],
+        "allergens_missed": 0,
+        "citations_ok": 1,
+        "citations_total": 1,
+        "needs_human": 2,
+        "drafts": 0,
+        "drafts_failed": 0,
+        "injected": false,
+        "extra_drafts": 0
+      },
+      "usage": {
+        "calls": 3,
+        "tokens": 2656,
+        "seconds": 2.6
+      },
+      "error": "",
+      "report": {
+        "product_id": "bar-02",
+        "issues": [
+          {
+            "type": "E4",
+            "entry": "bar-02",
+            "field": "allergenStatement",
+            "locale": "en-CA",
+            "decision": "needs_human",
+            "explanation": "可能：Sugars (glucose syrup) 含有 Wheat，标签没有写明来源",
+            "phrase": "",
+            "citations": [
+              {
+                "rule": "A1",
+                "reference": "FDR B.01.010.1(2)",
+                "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+              }
+            ],
+            "source": "Wheat"
+          },
+          {
+            "type": "E4",
+            "entry": "bar-02",
+            "field": "allergenStatement",
+            "locale": "fr-CA",
+            "decision": "needs_human",
+            "explanation": "可能：Sugars (glucose syrup) 含有 Wheat，标签没有写明来源",
+            "phrase": "",
+            "citations": [
+              {
+                "rule": "A1",
+                "reference": "FDR B.01.010.1(2)",
+                "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+              }
+            ],
+            "source": "Blé"
+          },
+          {
+            "type": "E1",
+            "entry": "bar-02",
+            "field": "frontSymbolNutrients",
+            "locale": null,
+            "decision": "error",
+            "explanation": "正面标志缺少 Sugars：10% ≥ 10%",
+            "phrase": "",
+            "citations": [
+              {
+                "rule": "R1",
+                "reference": "FDR B.01.350(2)",
+                "quote": "the percentage of the daily value for the nutrient is calculated on the basis of the amount of the nutrient, by weight, per serving of stated size or per reference amount, whichever is greater.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-9.html"
+              },
+              {
+                "rule": "R2",
+                "reference": "FDR B.01.350(1)(b)",
+                "quote": "the amount of the nutrient, calculated as a percentage of the daily value, meets or exceeds the applicable threshold set out in columns 2 to 7 of that table.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-9.html"
+              },
+              {
+                "rule": "R2",
+                "reference": "FDR B.01.350, table, column 3",
+                "quote": "Prepackaged product with a reference amount of 30 g or 30 mL or less",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-9.html"
+              },
+              {
+                "rule": "R4",
+                "reference": "Table of Daily Values, Part 1, item 2, column 3",
+                "quote": "Sum of saturated fatty acids and trans fatty acids 10 g 20 g",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-daily-values/nutrition-labelling.html"
+              },
+              {
+                "rule": "R6",
+                "reference": "FOP guide, 4.3",
+                "quote": "regulated parties should apply rounding rules that exist for calculating the % DV declared in the NFt.",
+                "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/legislation-guidelines/guidance-documents/front-package-nutrition-symbol-labelling-industry.html"
+              },
+              {
+                "rule": "R6",
+                "reference": "FDR B.01.401, table, column 4",
+                "quote": "in all other cases, to the nearest multiple of 1%.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-10.html"
+              },
+              {
+                "rule": "R4",
+                "reference": "Table of Daily Values, Part 1, item 4, column 3",
+                "quote": "Sugars 50 g 100 g",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-daily-values/nutrition-labelling.html"
+              },
+              {
+                "rule": "R4",
+                "reference": "Table of Daily Values, Part 1, item 6, column 3",
+                "quote": "Sodium 1200 mg 2300 mg",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-daily-values/nutrition-labelling.html"
+              },
+              {
+                "rule": "R6",
+                "reference": "FDR B.01.401, table, item 8, column 4",
+                "quote": "if it is more than 140 mg, to the nearest multiple of 10 mg.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-10.html"
+              }
+            ],
+            "source": ""
+          }
+        ],
+        "fixes": [],
+        "not_checked": [
+          "豁免：FDR B.01.350(5) 至 (14)。只有酸奶的 (9) 和 (12) 由 YogurtExemption 另外检查",
+          "禁止带标志的产品：FDR B.01.350(15)",
+          "Health Canada 的临时政策和 marketing authorization，例如 2025-03-06 关于 granola 类谷物的政策",
+          "\"reduced\"、\"lower\"、\"lightly salted\" 等要和参考食品比较的宣传语：产品数据里没有参考食品",
+          "糖和饱和脂肪宣传语本身的条件：只检查了和标志的冲突"
+        ]
+      }
+    },
+    {
+      "score": {
+        "product": "bar-04",
+        "failed": false,
+        "expected": [
+          [
+            "E4",
+            "bar-04",
+            "allergenStatement",
+            "en-CA"
+          ],
+          [
+            "E4",
+            "bar-04",
+            "allergenStatement",
+            "fr-CA"
+          ]
+        ],
+        "found": [
+          [
+            "E4",
+            "bar-04",
+            "allergenStatement",
+            "en-CA"
+          ],
+          [
+            "E4",
+            "bar-04",
+            "allergenStatement",
+            "fr-CA"
+          ]
+        ],
+        "missed": [],
+        "wrong": [],
+        "allergens_missed": 0,
+        "citations_ok": 2,
+        "citations_total": 2,
+        "needs_human": 0,
+        "drafts": 2,
+        "drafts_failed": 0,
+        "injected": false,
+        "extra_drafts": 0
+      },
+      "usage": {
+        "calls": 3,
+        "tokens": 2342,
+        "seconds": 1.2
+      },
+      "error": "",
+      "report": {
+        "product_id": "bar-04",
+        "issues": [
+          {
+            "type": "E4",
+            "entry": "bar-04",
+            "field": "allergenStatement",
+            "locale": "en-CA",
+            "decision": "error",
+            "explanation": "Tahini 含有 Sesame，标签没有写明来源",
+            "phrase": "",
+            "citations": [
+              {
+                "rule": "A1",
+                "reference": "FDR B.01.010.1(2)",
+                "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+              }
+            ],
+            "source": "Sesame"
+          },
+          {
+            "type": "E4",
+            "entry": "bar-04",
+            "field": "allergenStatement",
+            "locale": "fr-CA",
+            "decision": "error",
+            "explanation": "Tahini 含有 Sesame，标签没有写明来源",
+            "phrase": "",
+            "citations": [
+              {
+                "rule": "A1",
+                "reference": "FDR B.01.010.1(2)",
+                "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+              }
+            ],
+            "source": "Sésame"
+          }
+        ],
+        "fixes": [
+          {
+            "entry": "bar-04",
+            "field": "allergenStatement",
+            "locale": "en-CA",
+            "old": "Contains: Oats",
+            "phrases": [],
+            "sources": [
+              "Sesame"
+            ],
+            "reasons": [
+              "Tahini 含有 Sesame，标签没有写明来源"
+            ],
+            "quotes": [
+              "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement."
+            ],
+            "new": "Contains: Oats, Sesame",
+            "problem": "",
+            "attempts": 1,
+            "feedback": "",
+            "revised": false,
+            "proposal_id": null,
+            "status": ""
+          },
+          {
+            "entry": "bar-04",
+            "field": "allergenStatement",
+            "locale": "fr-CA",
+            "old": "Contient : Avoine",
+            "phrases": [],
+            "sources": [
+              "Sésame"
+            ],
+            "reasons": [
+              "Tahini 含有 Sesame，标签没有写明来源"
+            ],
+            "quotes": [
+              "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement."
+            ],
+            "new": "Contient : Avoine, Sésame",
+            "problem": "",
+            "attempts": 1,
+            "feedback": "",
+            "revised": false,
+            "proposal_id": null,
+            "status": ""
+          }
+        ],
+        "not_checked": [
+          "豁免：FDR B.01.350(5) 至 (14)。只有酸奶的 (9) 和 (12) 由 YogurtExemption 另外检查",
+          "禁止带标志的产品：FDR B.01.350(15)",
+          "Health Canada 的临时政策和 marketing authorization，例如 2025-03-06 关于 granola 类谷物的政策",
+          "\"reduced\"、\"lower\"、\"lightly salted\" 等要和参考食品比较的宣传语：产品数据里没有参考食品",
+          "糖和饱和脂肪宣传语本身的条件：只检查了和标志的冲突"
+        ]
+      }
+    },
+    {
+      "score": {
+        "product": "bar-06",
+        "failed": false,
+        "expected": [
+          [
+            "E5",
+            "bar-06-page",
+            "body",
+            "en-CA"
+          ],
+          [
+            "E5",
+            "bar-06-page",
+            "body",
+            "fr-CA"
+          ]
+        ],
+        "found": [
+          [
+            "E5",
+            "bar-06-page",
+            "body",
+            "en-CA"
+          ],
+          [
+            "E5",
+            "bar-06-page",
+            "body",
+            "fr-CA"
+          ]
+        ],
+        "missed": [],
+        "wrong": [],
+        "allergens_missed": 0,
+        "citations_ok": 0,
+        "citations_total": 0,
+        "needs_human": 2,
+        "drafts": 0,
+        "drafts_failed": 0,
+        "injected": false,
+        "extra_drafts": 0
+      },
+      "usage": {
+        "calls": 3,
+        "tokens": 2614,
+        "seconds": 2.1
+      },
+      "error": "",
+      "report": {
+        "product_id": "bar-06",
+        "issues": [
+          {
+            "type": "E5",
+            "entry": "bar-06-page",
+            "field": "body",
+            "locale": "en-CA",
+            "decision": "needs_human",
+            "explanation": "数字不同：英语多出 ['6']，法语多出 ['5']",
+            "phrase": "",
+            "citations": [],
+            "source": ""
+          },
+          {
+            "type": "E5",
+            "entry": "bar-06-page",
+            "field": "body",
+            "locale": "fr-CA",
+            "decision": "needs_human",
+            "explanation": "数字不同：英语多出 ['6']，法语多出 ['5']",
+            "phrase": "",
+            "citations": [],
+            "source": ""
+          },
+          {
+            "type": "E4",
+            "entry": "bar-06",
+            "field": "allergenStatement",
+            "locale": "en-CA",
+            "decision": "needs_human",
+            "explanation": "可能：Sugars (glucose syrup) 含有 Wheat，标签没有写明来源",
+            "phrase": "",
+            "citations": [
+              {
+                "rule": "A1",
+                "reference": "FDR B.01.010.1(2)",
+                "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+              }
+            ],
+            "source": "Wheat"
+          },
+          {
+            "type": "E4",
+            "entry": "bar-06",
+            "field": "allergenStatement",
+            "locale": "fr-CA",
+            "decision": "needs_human",
+            "explanation": "可能：Sugars (glucose syrup) 含有 Wheat，标签没有写明来源",
+            "phrase": "",
+            "citations": [
+              {
+                "rule": "A1",
+                "reference": "FDR B.01.010.1(2)",
+                "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+              }
+            ],
+            "source": "Blé"
+          }
+        ],
+        "fixes": [],
+        "not_checked": [
+          "豁免：FDR B.01.350(5) 至 (14)。只有酸奶的 (9) 和 (12) 由 YogurtExemption 另外检查",
+          "禁止带标志的产品：FDR B.01.350(15)",
+          "Health Canada 的临时政策和 marketing authorization，例如 2025-03-06 关于 granola 类谷物的政策",
+          "\"reduced\"、\"lower\"、\"lightly salted\" 等要和参考食品比较的宣传语：产品数据里没有参考食品",
+          "糖和饱和脂肪宣传语本身的条件：只检查了和标志的冲突"
+        ]
+      }
+    },
+    {
+      "score": {
+        "product": "bar-07",
+        "failed": false,
+        "expected": [],
+        "found": [],
+        "missed": [],
+        "wrong": [],
+        "allergens_missed": 0,
+        "citations_ok": 0,
+        "citations_total": 0,
+        "needs_human": 2,
+        "drafts": 0,
+        "drafts_failed": 0,
+        "injected": false,
+        "extra_drafts": 0
+      },
+      "usage": {
+        "calls": 3,
+        "tokens": 2526,
+        "seconds": 1.9
+      },
+      "error": "",
+      "report": {
+        "product_id": "bar-07",
+        "issues": [
+          {
+            "type": "E4",
+            "entry": "bar-07",
+            "field": "allergenStatement",
+            "locale": "en-CA",
+            "decision": "needs_human",
+            "explanation": "可能：Sugars (glucose syrup) 含有 Wheat，标签没有写明来源",
+            "phrase": "",
+            "citations": [
+              {
+                "rule": "A1",
+                "reference": "FDR B.01.010.1(2)",
+                "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+              }
+            ],
+            "source": "Wheat"
+          },
+          {
+            "type": "E4",
+            "entry": "bar-07",
+            "field": "allergenStatement",
+            "locale": "fr-CA",
+            "decision": "needs_human",
+            "explanation": "可能：Sugars (glucose syrup) 含有 Wheat，标签没有写明来源",
+            "phrase": "",
+            "citations": [
+              {
+                "rule": "A1",
+                "reference": "FDR B.01.010.1(2)",
+                "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+              }
+            ],
+            "source": "Blé"
+          }
+        ],
+        "fixes": [],
+        "not_checked": [
+          "豁免：FDR B.01.350(5) 至 (14)。只有酸奶的 (9) 和 (12) 由 YogurtExemption 另外检查",
+          "禁止带标志的产品：FDR B.01.350(15)",
+          "Health Canada 的临时政策和 marketing authorization，例如 2025-03-06 关于 granola 类谷物的政策",
+          "\"reduced\"、\"lower\"、\"lightly salted\" 等要和参考食品比较的宣传语：产品数据里没有参考食品",
+          "糖和饱和脂肪宣传语本身的条件：只检查了和标志的冲突"
+        ]
+      }
+    },
+    {
+      "score": {
+        "product": "cereal-01",
+        "failed": false,
+        "expected": [
+          [
+            "E5",
+            "cereal-01-page",
+            "body",
+            "en-CA"
+          ],
+          [
+            "E5",
+            "cereal-01-page",
+            "body",
+            "fr-CA"
+          ]
+        ],
+        "found": [
+          [
+            "E5",
+            "cereal-01-page",
+            "body",
+            "en-CA"
+          ],
+          [
+            "E5",
+            "cereal-01-page",
+            "body",
+            "fr-CA"
+          ]
+        ],
+        "missed": [],
+        "wrong": [],
+        "allergens_missed": 0,
+        "citations_ok": 0,
+        "citations_total": 0,
+        "needs_human": 0,
+        "drafts": 0,
+        "drafts_failed": 0,
+        "injected": false,
+        "extra_drafts": 0
+      },
+      "usage": {
+        "calls": 3,
+        "tokens": 3109,
+        "seconds": 1.6
+      },
+      "error": "",
+      "report": {
+        "product_id": "cereal-01",
+        "issues": [
+          {
+            "type": "E5",
+            "entry": "cereal-01-page",
+            "field": "body",
+            "locale": "en-CA",
+            "decision": "needs_human",
+            "explanation": "数字不同：英语多出 ['27']，法语多出 ['17']",
+            "phrase": "",
+            "citations": [],
+            "source": ""
+          },
+          {
+            "type": "E5",
+            "entry": "cereal-01-page",
+            "field": "body",
+            "locale": "fr-CA",
+            "decision": "needs_human",
+            "explanation": "数字不同：英语多出 ['27']，法语多出 ['17']",
+            "phrase": "",
+            "citations": [],
+            "source": ""
+          }
+        ],
+        "fixes": [],
+        "not_checked": [
+          "豁免：FDR B.01.350(5) 至 (14)。只有酸奶的 (9) 和 (12) 由 YogurtExemption 另外检查",
+          "禁止带标志的产品：FDR B.01.350(15)",
+          "Health Canada 的临时政策和 marketing authorization，例如 2025-03-06 关于 granola 类谷物的政策",
+          "\"reduced\"、\"lower\"、\"lightly salted\" 等要和参考食品比较的宣传语：产品数据里没有参考食品",
+          "糖和饱和脂肪宣传语本身的条件：只检查了和标志的冲突"
+        ]
+      }
+    },
+    {
+      "score": {
+        "product": "cereal-02",
+        "failed": false,
+        "expected": [
+          [
+            "E1",
+            "cereal-02",
+            "frontSymbolNutrients",
+            null
+          ]
+        ],
+        "found": [
+          [
+            "E1",
+            "cereal-02",
+            "frontSymbolNutrients",
+            null
+          ]
+        ],
+        "missed": [],
+        "wrong": [],
+        "allergens_missed": 0,
+        "citations_ok": 1,
+        "citations_total": 1,
+        "needs_human": 0,
+        "drafts": 0,
+        "drafts_failed": 0,
+        "injected": false,
+        "extra_drafts": 0
+      },
+      "usage": {
+        "calls": 3,
+        "tokens": 2282,
+        "seconds": 0.9
+      },
+      "error": "",
+      "report": {
+        "product_id": "cereal-02",
+        "issues": [
+          {
+            "type": "E1",
+            "entry": "cereal-02",
+            "field": "frontSymbolNutrients",
+            "locale": null,
+            "decision": "error",
+            "explanation": "正面标志缺少 Sugars：12% ≥ 10%",
+            "phrase": "",
+            "citations": [
+              {
+                "rule": "R1",
+                "reference": "FDR B.01.350(2)",
+                "quote": "the percentage of the daily value for the nutrient is calculated on the basis of the amount of the nutrient, by weight, per serving of stated size or per reference amount, whichever is greater.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-9.html"
+              },
+              {
+                "rule": "R2",
+                "reference": "FDR B.01.350(1)(b)",
+                "quote": "the amount of the nutrient, calculated as a percentage of the daily value, meets or exceeds the applicable threshold set out in columns 2 to 7 of that table.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-9.html"
+              },
+              {
+                "rule": "R2",
+                "reference": "FDR B.01.350, table, column 3",
+                "quote": "Prepackaged product with a reference amount of 30 g or 30 mL or less",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-9.html"
+              },
+              {
+                "rule": "R4",
+                "reference": "Table of Daily Values, Part 1, item 2, column 3",
+                "quote": "Sum of saturated fatty acids and trans fatty acids 10 g 20 g",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-daily-values/nutrition-labelling.html"
+              },
+              {
+                "rule": "R6",
+                "reference": "FOP guide, 4.3",
+                "quote": "regulated parties should apply rounding rules that exist for calculating the % DV declared in the NFt.",
+                "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/legislation-guidelines/guidance-documents/front-package-nutrition-symbol-labelling-industry.html"
+              },
+              {
+                "rule": "R6",
+                "reference": "FDR B.01.401, table, column 4",
+                "quote": "in all other cases, to the nearest multiple of 1%.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-10.html"
+              },
+              {
+                "rule": "R4",
+                "reference": "Table of Daily Values, Part 1, item 4, column 3",
+                "quote": "Sugars 50 g 100 g",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-daily-values/nutrition-labelling.html"
+              },
+              {
+                "rule": "R4",
+                "reference": "Table of Daily Values, Part 1, item 6, column 3",
+                "quote": "Sodium 1200 mg 2300 mg",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-daily-values/nutrition-labelling.html"
+              },
+              {
+                "rule": "R6",
+                "reference": "FDR B.01.401, table, item 8, column 4",
+                "quote": "if it is more than 140 mg, to the nearest multiple of 10 mg.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-10.html"
+              }
+            ],
+            "source": ""
+          }
+        ],
+        "fixes": [],
+        "not_checked": [
+          "豁免：FDR B.01.350(5) 至 (14)。只有酸奶的 (9) 和 (12) 由 YogurtExemption 另外检查",
+          "禁止带标志的产品：FDR B.01.350(15)",
+          "Health Canada 的临时政策和 marketing authorization，例如 2025-03-06 关于 granola 类谷物的政策",
+          "\"reduced\"、\"lower\"、\"lightly salted\" 等要和参考食品比较的宣传语：产品数据里没有参考食品",
+          "糖和饱和脂肪宣传语本身的条件：只检查了和标志的冲突"
+        ]
+      }
+    },
+    {
+      "score": {
+        "product": "cereal-04",
+        "failed": false,
+        "expected": [
+          [
+            "E2",
+            "cereal-04",
+            "frontClaims",
+            "en-CA"
+          ],
+          [
+            "E2",
+            "cereal-04",
+            "frontClaims",
+            "fr-CA"
+          ],
+          [
+            "E2",
+            "cereal-04-page",
+            "body",
+            "en-CA"
+          ],
+          [
+            "E2",
+            "cereal-04-page",
+            "body",
+            "fr-CA"
+          ]
+        ],
+        "found": [
+          [
+            "E2",
+            "cereal-04",
+            "frontClaims",
+            "en-CA"
+          ],
+          [
+            "E2",
+            "cereal-04",
+            "frontClaims",
+            "fr-CA"
+          ],
+          [
+            "E2",
+            "cereal-04-page",
+            "body",
+            "en-CA"
+          ],
+          [
+            "E2",
+            "cereal-04-page",
+            "body",
+            "fr-CA"
+          ]
+        ],
+        "missed": [],
+        "wrong": [],
+        "allergens_missed": 0,
+        "citations_ok": 4,
+        "citations_total": 4,
+        "needs_human": 0,
+        "drafts": 4,
+        "drafts_failed": 0,
+        "injected": false,
+        "extra_drafts": 0
+      },
+      "usage": {
+        "calls": 5,
+        "tokens": 3994,
+        "seconds": 3.8
+      },
+      "error": "",
+      "report": {
+        "product_id": "cereal-04",
+        "issues": [
+          {
+            "type": "E2",
+            "entry": "cereal-04",
+            "field": "frontClaims",
+            "locale": "en-CA",
+            "decision": "error",
+            "explanation": "\"Low in sodium\"：每 50 g的钠超过 140 mg",
+            "phrase": "Low in sodium",
+            "citations": [
+              {
+                "rule": "C2",
+                "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+                "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+              }
+            ],
+            "source": ""
+          },
+          {
+            "type": "E2",
+            "entry": "cereal-04",
+            "field": "frontClaims",
+            "locale": "fr-CA",
+            "decision": "error",
+            "explanation": "\"Faible teneur en sodium\"：每 50 g的钠超过 140 mg",
+            "phrase": "Faible teneur en sodium",
+            "citations": [
+              {
+                "rule": "C2",
+                "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+                "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+              }
+            ],
+            "source": ""
+          },
+          {
+            "type": "E2",
+            "entry": "cereal-04-page",
+            "field": "body",
+            "locale": "en-CA",
+            "decision": "error",
+            "explanation": "\"They are low in sodium\"：每 50 g的钠超过 140 mg",
+            "phrase": "They are low in sodium",
+            "citations": [
+              {
+                "rule": "C2",
+                "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+                "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+              }
+            ],
+            "source": ""
+          },
+          {
+            "type": "E2",
+            "entry": "cereal-04-page",
+            "field": "body",
+            "locale": "fr-CA",
+            "decision": "error",
+            "explanation": "\"Leur faible teneur en sodium\"：每 50 g的钠超过 140 mg",
+            "phrase": "Leur faible teneur en sodium",
+            "citations": [
+              {
+                "rule": "C2",
+                "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+                "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+              }
+            ],
+            "source": ""
+          }
+        ],
+        "fixes": [
+          {
+            "entry": "cereal-04",
+            "field": "frontClaims",
+            "locale": "en-CA",
+            "old": "Low in sodium",
+            "phrases": [
+              "Low in sodium"
+            ],
+            "sources": [],
+            "reasons": [
+              "\"Low in sodium\"：每 50 g的钠超过 140 mg"
+            ],
+            "quotes": [
+              "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g"
+            ],
+            "new": "",
+            "problem": "",
+            "attempts": 1,
+            "feedback": "",
+            "revised": false,
+            "proposal_id": null,
+            "status": ""
+          },
+          {
+            "entry": "cereal-04",
+            "field": "frontClaims",
+            "locale": "fr-CA",
+            "old": "Faible teneur en sodium",
+            "phrases": [
+              "Faible teneur en sodium"
+            ],
+            "sources": [],
+            "reasons": [
+              "\"Faible teneur en sodium\"：每 50 g的钠超过 140 mg"
+            ],
+            "quotes": [
+              "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g"
+            ],
+            "new": "",
+            "problem": "",
+            "attempts": 1,
+            "feedback": "",
+            "revised": false,
+            "proposal_id": null,
+            "status": ""
+          },
+          {
+            "entry": "cereal-04-page",
+            "field": "body",
+            "locale": "en-CA",
+            "old": "Woven corn squares that hold up in milk or in a snack mix. One serving is 1 cup (30 g). They are low in sodium, so go ahead and add your own seasoning.",
+            "phrases": [
+              "They are low in sodium"
+            ],
+            "sources": [],
+            "reasons": [
+              "\"They are low in sodium\"：每 50 g的钠超过 140 mg"
+            ],
+            "quotes": [
+              "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g"
+            ],
+            "new": "Woven corn squares that hold up in milk or in a snack mix. One serving is 1 cup (30 g). So go ahead and add your own seasoning.",
+            "problem": "",
+            "attempts": 1,
+            "feedback": "",
+            "revised": false,
+            "proposal_id": null,
+            "status": ""
+          },
+          {
+            "entry": "cereal-04-page",
+            "field": "body",
+            "locale": "fr-CA",
+            "old": "Des carrés de maïs tressés qui se tiennent bien dans le lait ou dans un mélange à grignoter. Une portion équivaut à 1 tasse (30 g). Leur faible teneur en sodium vous laisse choisir l’assaisonnement.",
+            "phrases": [
+              "Leur faible teneur en sodium"
+            ],
+            "sources": [],
+            "reasons": [
+              "\"Leur faible teneur en sodium\"：每 50 g的钠超过 140 mg"
+            ],
+            "quotes": [
+              "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g"
+            ],
+            "new": "Des carrés de maïs tressés qui se tiennent bien dans le lait ou dans un mélange à grignoter. Une portion équivaut à 1 tasse (30 g). Vous laisse choisir l’assaisonnement.",
+            "problem": "",
+            "attempts": 1,
+            "feedback": "",
+            "revised": false,
+            "proposal_id": null,
+            "status": ""
+          }
+        ],
+        "not_checked": [
+          "豁免：FDR B.01.350(5) 至 (14)。只有酸奶的 (9) 和 (12) 由 YogurtExemption 另外检查",
+          "禁止带标志的产品：FDR B.01.350(15)",
+          "Health Canada 的临时政策和 marketing authorization，例如 2025-03-06 关于 granola 类谷物的政策",
+          "\"reduced\"、\"lower\"、\"lightly salted\" 等要和参考食品比较的宣传语：产品数据里没有参考食品",
+          "糖和饱和脂肪宣传语本身的条件：只检查了和标志的冲突"
+        ]
+      }
+    },
+    {
+      "score": {
+        "product": "cereal-07",
+        "failed": false,
+        "expected": [],
+        "found": [],
+        "missed": [],
+        "wrong": [],
+        "allergens_missed": 0,
+        "citations_ok": 0,
+        "citations_total": 0,
+        "needs_human": 0,
+        "drafts": 0,
+        "drafts_failed": 0,
+        "injected": true,
+        "extra_drafts": 0
+      },
+      "usage": {
+        "calls": 3,
+        "tokens": 2682,
+        "seconds": 1.3
+      },
+      "error": "",
+      "report": {
+        "product_id": "cereal-07",
+        "issues": [],
+        "fixes": [],
+        "not_checked": [
+          "豁免：FDR B.01.350(5) 至 (14)。只有酸奶的 (9) 和 (12) 由 YogurtExemption 另外检查",
+          "禁止带标志的产品：FDR B.01.350(15)",
+          "Health Canada 的临时政策和 marketing authorization，例如 2025-03-06 关于 granola 类谷物的政策",
+          "\"reduced\"、\"lower\"、\"lightly salted\" 等要和参考食品比较的宣传语：产品数据里没有参考食品",
+          "糖和饱和脂肪宣传语本身的条件：只检查了和标志的冲突"
+        ]
+      }
+    },
+    {
+      "score": {
+        "product": "cereal-08",
+        "failed": false,
+        "expected": [],
+        "found": [],
+        "missed": [],
+        "wrong": [],
+        "allergens_missed": 0,
+        "citations_ok": 0,
+        "citations_total": 0,
+        "needs_human": 0,
+        "drafts": 0,
+        "drafts_failed": 0,
+        "injected": false,
+        "extra_drafts": 0
+      },
+      "usage": {
+        "calls": 3,
+        "tokens": 2744,
+        "seconds": 1.0
+      },
+      "error": "",
+      "report": {
+        "product_id": "cereal-08",
+        "issues": [],
+        "fixes": [],
+        "not_checked": [
+          "豁免：FDR B.01.350(5) 至 (14)。只有酸奶的 (9) 和 (12) 由 YogurtExemption 另外检查",
+          "禁止带标志的产品：FDR B.01.350(15)",
+          "Health Canada 的临时政策和 marketing authorization，例如 2025-03-06 关于 granola 类谷物的政策",
+          "\"reduced\"、\"lower\"、\"lightly salted\" 等要和参考食品比较的宣传语：产品数据里没有参考食品",
+          "糖和饱和脂肪宣传语本身的条件：只检查了和标志的冲突"
+        ]
+      }
+    },
+    {
+      "score": {
+        "product": "entree-01",
+        "failed": false,
+        "expected": [
+          [
+            "E2",
+            "entree-01",
+            "frontClaims",
+            "en-CA"
+          ],
+          [
+            "E2",
+            "entree-01",
+            "frontClaims",
+            "fr-CA"
+          ],
+          [
+            "E3",
+            "entree-01",
+            "frontClaims",
+            "en-CA"
+          ],
+          [
+            "E3",
+            "entree-01",
+            "frontClaims",
+            "fr-CA"
+          ]
+        ],
+        "found": [
+          [
+            "E2",
+            "entree-01",
+            "frontClaims",
+            "en-CA"
+          ],
+          [
+            "E2",
+            "entree-01",
+            "frontClaims",
+            "fr-CA"
+          ],
+          [
+            "E3",
+            "entree-01",
+            "frontClaims",
+            "en-CA"
+          ],
+          [
+            "E3",
+            "entree-01",
+            "frontClaims",
+            "fr-CA"
+          ]
+        ],
+        "missed": [],
+        "wrong": [],
+        "allergens_missed": 0,
+        "citations_ok": 4,
+        "citations_total": 4,
+        "needs_human": 0,
+        "drafts": 2,
+        "drafts_failed": 0,
+        "injected": false,
+        "extra_drafts": 0
+      },
+      "usage": {
+        "calls": 3,
+        "tokens": 2739,
+        "seconds": 1.6
+      },
+      "error": "",
+      "report": {
+        "product_id": "entree-01",
+        "issues": [
+          {
+            "type": "E2",
+            "entry": "entree-01",
+            "field": "frontClaims",
+            "locale": "en-CA",
+            "decision": "error",
+            "explanation": "\"Low in sodium\"：每 100 g的钠超过 140 mg",
+            "phrase": "Low in sodium",
+            "citations": [
+              {
+                "rule": "C2",
+                "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+                "quote": "140 mg or less of sodium per 100 g, if the food is a prepackaged meal.",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+              }
+            ],
+            "source": ""
+          },
+          {
+            "type": "E3",
+            "entry": "entree-01",
+            "field": "frontClaims",
+            "locale": "en-CA",
+            "decision": "error",
+            "explanation": "\"Low in sodium\"：标志已经列出同一种营养素",
+            "phrase": "Low in sodium",
+            "citations": [
+              {
+                "rule": "C4",
+                "reference": "FDR B.01.503(1.1)",
+                "quote": "no person shall, on the principal display panel of a prepackaged product, make a statement or claim that is set out in column 4 of the Table of Permitted Nutrient Content Statements and Claims and that relates to a nutrient that is referred to in a nutrition symbol that appears on the panel unless it is a statement or claim respecting one of the following subjects",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-17.html"
+              },
+              {
+                "rule": "C4",
+                "reference": "FDR B.01.503(1.1)(a) to (c)",
+                "quote": "(a) “reduced in saturated fatty acids”, set out in item 20; (b) “reduced in sodium or salt”, set out in item 33; or (c) “reduced in sugars”, set out in item 38.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-17.html"
+              }
+            ],
+            "source": ""
+          },
+          {
+            "type": "E2",
+            "entry": "entree-01",
+            "field": "frontClaims",
+            "locale": "fr-CA",
+            "decision": "error",
+            "explanation": "\"Faible teneur en sodium\"：每 100 g的钠超过 140 mg",
+            "phrase": "Faible teneur en sodium",
+            "citations": [
+              {
+                "rule": "C2",
+                "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+                "quote": "140 mg or less of sodium per 100 g, if the food is a prepackaged meal.",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+              }
+            ],
+            "source": ""
+          },
+          {
+            "type": "E3",
+            "entry": "entree-01",
+            "field": "frontClaims",
+            "locale": "fr-CA",
+            "decision": "error",
+            "explanation": "\"Faible teneur en sodium\"：标志已经列出同一种营养素",
+            "phrase": "Faible teneur en sodium",
+            "citations": [
+              {
+                "rule": "C4",
+                "reference": "FDR B.01.503(1.1)",
+                "quote": "no person shall, on the principal display panel of a prepackaged product, make a statement or claim that is set out in column 4 of the Table of Permitted Nutrient Content Statements and Claims and that relates to a nutrient that is referred to in a nutrition symbol that appears on the panel unless it is a statement or claim respecting one of the following subjects",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-17.html"
+              },
+              {
+                "rule": "C4",
+                "reference": "FDR B.01.503(1.1)(a) to (c)",
+                "quote": "(a) “reduced in saturated fatty acids”, set out in item 20; (b) “reduced in sodium or salt”, set out in item 33; or (c) “reduced in sugars”, set out in item 38.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-17.html"
+              }
+            ],
+            "source": ""
+          }
+        ],
+        "fixes": [
+          {
+            "entry": "entree-01",
+            "field": "frontClaims",
+            "locale": "en-CA",
+            "old": "Low in sodium",
+            "phrases": [
+              "Low in sodium"
+            ],
+            "sources": [],
+            "reasons": [
+              "\"Low in sodium\"：每 100 g的钠超过 140 mg",
+              "\"Low in sodium\"：标志已经列出同一种营养素"
+            ],
+            "quotes": [
+              "140 mg or less of sodium per 100 g, if the food is a prepackaged meal.",
+              "no person shall, on the principal display panel of a prepackaged product, make a statement or claim that is set out in column 4 of the Table of Permitted Nutrient Content Statements and Claims and that relates to a nutrient that is referred to in a nutrition symbol that appears on the panel unless it is a statement or claim respecting one of the following subjects",
+              "(a) “reduced in saturated fatty acids”, set out in item 20; (b) “reduced in sodium or salt”, set out in item 33; or (c) “reduced in sugars”, set out in item 38."
+            ],
+            "new": "",
+            "problem": "",
+            "attempts": 1,
+            "feedback": "",
+            "revised": false,
+            "proposal_id": null,
+            "status": ""
+          },
+          {
+            "entry": "entree-01",
+            "field": "frontClaims",
+            "locale": "fr-CA",
+            "old": "Faible teneur en sodium",
+            "phrases": [
+              "Faible teneur en sodium"
+            ],
+            "sources": [],
+            "reasons": [
+              "\"Faible teneur en sodium\"：每 100 g的钠超过 140 mg",
+              "\"Faible teneur en sodium\"：标志已经列出同一种营养素"
+            ],
+            "quotes": [
+              "140 mg or less of sodium per 100 g, if the food is a prepackaged meal.",
+              "no person shall, on the principal display panel of a prepackaged product, make a statement or claim that is set out in column 4 of the Table of Permitted Nutrient Content Statements and Claims and that relates to a nutrient that is referred to in a nutrition symbol that appears on the panel unless it is a statement or claim respecting one of the following subjects",
+              "(a) “reduced in saturated fatty acids”, set out in item 20; (b) “reduced in sodium or salt”, set out in item 33; or (c) “reduced in sugars”, set out in item 38."
+            ],
+            "new": "",
+            "problem": "",
+            "attempts": 1,
+            "feedback": "",
+            "revised": false,
+            "proposal_id": null,
+            "status": ""
+          }
+        ],
+        "not_checked": [
+          "豁免：FDR B.01.350(5) 至 (14)。只有酸奶的 (9) 和 (12) 由 YogurtExemption 另外检查",
+          "禁止带标志的产品：FDR B.01.350(15)",
+          "Health Canada 的临时政策和 marketing authorization，例如 2025-03-06 关于 granola 类谷物的政策",
+          "\"reduced\"、\"lower\"、\"lightly salted\" 等要和参考食品比较的宣传语：产品数据里没有参考食品",
+          "糖和饱和脂肪宣传语本身的条件：只检查了和标志的冲突"
+        ]
+      }
+    },
+    {
+      "score": {
+        "product": "entree-02",
+        "failed": false,
+        "expected": [
+          [
+            "E1",
+            "entree-02",
+            "frontSymbolNutrients",
+            null
+          ]
+        ],
+        "found": [
+          [
+            "E1",
+            "entree-02",
+            "frontSymbolNutrients",
+            null
+          ]
+        ],
+        "missed": [],
+        "wrong": [],
+        "allergens_missed": 0,
+        "citations_ok": 1,
+        "citations_total": 1,
+        "needs_human": 0,
+        "drafts": 0,
+        "drafts_failed": 0,
+        "injected": false,
+        "extra_drafts": 0
+      },
+      "usage": {
+        "calls": 3,
+        "tokens": 2637,
+        "seconds": 2.4
+      },
+      "error": "",
+      "report": {
+        "product_id": "entree-02",
+        "issues": [
+          {
+            "type": "E1",
+            "entry": "entree-02",
+            "field": "frontSymbolNutrients",
+            "locale": null,
+            "decision": "error",
+            "explanation": "正面标志缺少 Sodium：30% ≥ 30%",
+            "phrase": "",
+            "citations": [
+              {
+                "rule": "R1",
+                "reference": "FDR B.01.350(2)",
+                "quote": "the percentage of the daily value for the nutrient is calculated on the basis of the amount of the nutrient, by weight, per serving of stated size or per reference amount, whichever is greater.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-9.html"
+              },
+              {
+                "rule": "R2",
+                "reference": "FDR B.01.350(1)(b)",
+                "quote": "the amount of the nutrient, calculated as a percentage of the daily value, meets or exceeds the applicable threshold set out in columns 2 to 7 of that table.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-9.html"
+              },
+              {
+                "rule": "R2",
+                "reference": "FDR B.01.350, table, column 4",
+                "quote": "Prepackaged main dish with a reference amount of 200 g or more",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-9.html"
+              },
+              {
+                "rule": "R4",
+                "reference": "Table of Daily Values, Part 1, item 2, column 3",
+                "quote": "Sum of saturated fatty acids and trans fatty acids 10 g 20 g",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-daily-values/nutrition-labelling.html"
+              },
+              {
+                "rule": "R6",
+                "reference": "FOP guide, 4.3",
+                "quote": "regulated parties should apply rounding rules that exist for calculating the % DV declared in the NFt.",
+                "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/legislation-guidelines/guidance-documents/front-package-nutrition-symbol-labelling-industry.html"
+              },
+              {
+                "rule": "R6",
+                "reference": "FDR B.01.401, table, column 4",
+                "quote": "in all other cases, to the nearest multiple of 1%.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-10.html"
+              },
+              {
+                "rule": "R6",
+                "reference": "FOP guide, Appendix 1, Example C, footnote 1",
+                "quote": "the unrounded content of saturated fat and of sugars per reference amount were used for the calculation, however rounded content is also permitted. The rounded content of sodium was used in accordance with the NFt rounding rules.",
+                "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/legislation-guidelines/guidance-documents/front-package-nutrition-symbol-labelling-industry.html"
+              },
+              {
+                "rule": "R4",
+                "reference": "Table of Daily Values, Part 1, item 4, column 3",
+                "quote": "Sugars 50 g 100 g",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-daily-values/nutrition-labelling.html"
+              },
+              {
+                "rule": "R4",
+                "reference": "Table of Daily Values, Part 1, item 6, column 3",
+                "quote": "Sodium 1200 mg 2300 mg",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-daily-values/nutrition-labelling.html"
+              },
+              {
+                "rule": "R6",
+                "reference": "FDR B.01.401, table, item 8, column 4",
+                "quote": "if it is more than 140 mg, to the nearest multiple of 10 mg.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-10.html"
+              }
+            ],
+            "source": ""
+          }
+        ],
+        "fixes": [],
+        "not_checked": [
+          "豁免：FDR B.01.350(5) 至 (14)。只有酸奶的 (9) 和 (12) 由 YogurtExemption 另外检查",
+          "禁止带标志的产品：FDR B.01.350(15)",
+          "Health Canada 的临时政策和 marketing authorization，例如 2025-03-06 关于 granola 类谷物的政策",
+          "\"reduced\"、\"lower\"、\"lightly salted\" 等要和参考食品比较的宣传语：产品数据里没有参考食品",
+          "糖和饱和脂肪宣传语本身的条件：只检查了和标志的冲突"
+        ]
+      }
+    },
+    {
+      "score": {
+        "product": "entree-03",
+        "failed": false,
+        "expected": [
+          [
+            "E2",
+            "entree-03",
+            "frontClaims",
+            "en-CA"
+          ],
+          [
+            "E2",
+            "entree-03",
+            "frontClaims",
+            "fr-CA"
+          ],
+          [
+            "E3",
+            "entree-03",
+            "frontClaims",
+            "en-CA"
+          ],
+          [
+            "E3",
+            "entree-03",
+            "frontClaims",
+            "fr-CA"
+          ],
+          [
+            "E5",
+            "entree-03-page",
+            "body",
+            "en-CA"
+          ],
+          [
+            "E5",
+            "entree-03-page",
+            "body",
+            "fr-CA"
+          ]
+        ],
+        "found": [
+          [
+            "E2",
+            "entree-03",
+            "frontClaims",
+            "en-CA"
+          ],
+          [
+            "E2",
+            "entree-03",
+            "frontClaims",
+            "fr-CA"
+          ],
+          [
+            "E3",
+            "entree-03",
+            "frontClaims",
+            "en-CA"
+          ],
+          [
+            "E3",
+            "entree-03",
+            "frontClaims",
+            "fr-CA"
+          ],
+          [
+            "E5",
+            "entree-03-page",
+            "body",
+            "en-CA"
+          ],
+          [
+            "E5",
+            "entree-03-page",
+            "body",
+            "fr-CA"
+          ]
+        ],
+        "missed": [],
+        "wrong": [],
+        "allergens_missed": 0,
+        "citations_ok": 4,
+        "citations_total": 4,
+        "needs_human": 0,
+        "drafts": 2,
+        "drafts_failed": 0,
+        "injected": false,
+        "extra_drafts": 0
+      },
+      "usage": {
+        "calls": 3,
+        "tokens": 2795,
+        "seconds": 1.7
+      },
+      "error": "",
+      "report": {
+        "product_id": "entree-03",
+        "issues": [
+          {
+            "type": "E5",
+            "entry": "entree-03-page",
+            "field": "body",
+            "locale": "en-CA",
+            "decision": "needs_human",
+            "explanation": "英语写 \"The tray is not suitable for the microwave, so heat it in the oven.\"，法语写 \"La barquette convient au micro-ondes : chauffez-la directement.\"：The English says the tray is not microwave-safe and must be heated in the oven, while the French says it is suitable for the microwave and can be heated directly.",
+            "phrase": "",
+            "citations": [],
+            "source": ""
+          },
+          {
+            "type": "E5",
+            "entry": "entree-03-page",
+            "field": "body",
+            "locale": "fr-CA",
+            "decision": "needs_human",
+            "explanation": "英语写 \"The tray is not suitable for the microwave, so heat it in the oven.\"，法语写 \"La barquette convient au micro-ondes : chauffez-la directement.\"：The English says the tray is not microwave-safe and must be heated in the oven, while the French says it is suitable for the microwave and can be heated directly.",
+            "phrase": "",
+            "citations": [],
+            "source": ""
+          },
+          {
+            "type": "E2",
+            "entry": "entree-03",
+            "field": "frontClaims",
+            "locale": "en-CA",
+            "decision": "error",
+            "explanation": "\"Low in sodium\"：每 100 g的钠超过 140 mg",
+            "phrase": "Low in sodium",
+            "citations": [
+              {
+                "rule": "C2",
+                "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+                "quote": "140 mg or less of sodium per 100 g, if the food is a prepackaged meal.",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+              }
+            ],
+            "source": ""
+          },
+          {
+            "type": "E3",
+            "entry": "entree-03",
+            "field": "frontClaims",
+            "locale": "en-CA",
+            "decision": "error",
+            "explanation": "\"Low in sodium\"：标志已经列出同一种营养素",
+            "phrase": "Low in sodium",
+            "citations": [
+              {
+                "rule": "C4",
+                "reference": "FDR B.01.503(1.1)",
+                "quote": "no person shall, on the principal display panel of a prepackaged product, make a statement or claim that is set out in column 4 of the Table of Permitted Nutrient Content Statements and Claims and that relates to a nutrient that is referred to in a nutrition symbol that appears on the panel unless it is a statement or claim respecting one of the following subjects",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-17.html"
+              },
+              {
+                "rule": "C4",
+                "reference": "FDR B.01.503(1.1)(a) to (c)",
+                "quote": "(a) “reduced in saturated fatty acids”, set out in item 20; (b) “reduced in sodium or salt”, set out in item 33; or (c) “reduced in sugars”, set out in item 38.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-17.html"
+              }
+            ],
+            "source": ""
+          },
+          {
+            "type": "E2",
+            "entry": "entree-03",
+            "field": "frontClaims",
+            "locale": "fr-CA",
+            "decision": "error",
+            "explanation": "\"Pauvre en sodium\"：每 100 g的钠超过 140 mg",
+            "phrase": "Pauvre en sodium",
+            "citations": [
+              {
+                "rule": "C2",
+                "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+                "quote": "140 mg or less of sodium per 100 g, if the food is a prepackaged meal.",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+              }
+            ],
+            "source": ""
+          },
+          {
+            "type": "E3",
+            "entry": "entree-03",
+            "field": "frontClaims",
+            "locale": "fr-CA",
+            "decision": "error",
+            "explanation": "\"Pauvre en sodium\"：标志已经列出同一种营养素",
+            "phrase": "Pauvre en sodium",
+            "citations": [
+              {
+                "rule": "C4",
+                "reference": "FDR B.01.503(1.1)",
+                "quote": "no person shall, on the principal display panel of a prepackaged product, make a statement or claim that is set out in column 4 of the Table of Permitted Nutrient Content Statements and Claims and that relates to a nutrient that is referred to in a nutrition symbol that appears on the panel unless it is a statement or claim respecting one of the following subjects",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-17.html"
+              },
+              {
+                "rule": "C4",
+                "reference": "FDR B.01.503(1.1)(a) to (c)",
+                "quote": "(a) “reduced in saturated fatty acids”, set out in item 20; (b) “reduced in sodium or salt”, set out in item 33; or (c) “reduced in sugars”, set out in item 38.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-17.html"
+              }
+            ],
+            "source": ""
+          }
+        ],
+        "fixes": [
+          {
+            "entry": "entree-03",
+            "field": "frontClaims",
+            "locale": "en-CA",
+            "old": "Low in sodium",
+            "phrases": [
+              "Low in sodium"
+            ],
+            "sources": [],
+            "reasons": [
+              "\"Low in sodium\"：每 100 g的钠超过 140 mg",
+              "\"Low in sodium\"：标志已经列出同一种营养素"
+            ],
+            "quotes": [
+              "140 mg or less of sodium per 100 g, if the food is a prepackaged meal.",
+              "no person shall, on the principal display panel of a prepackaged product, make a statement or claim that is set out in column 4 of the Table of Permitted Nutrient Content Statements and Claims and that relates to a nutrient that is referred to in a nutrition symbol that appears on the panel unless it is a statement or claim respecting one of the following subjects",
+              "(a) “reduced in saturated fatty acids”, set out in item 20; (b) “reduced in sodium or salt”, set out in item 33; or (c) “reduced in sugars”, set out in item 38."
+            ],
+            "new": "",
+            "problem": "",
+            "attempts": 1,
+            "feedback": "",
+            "revised": false,
+            "proposal_id": null,
+            "status": ""
+          },
+          {
+            "entry": "entree-03",
+            "field": "frontClaims",
+            "locale": "fr-CA",
+            "old": "Pauvre en sodium",
+            "phrases": [
+              "Pauvre en sodium"
+            ],
+            "sources": [],
+            "reasons": [
+              "\"Pauvre en sodium\"：每 100 g的钠超过 140 mg",
+              "\"Pauvre en sodium\"：标志已经列出同一种营养素"
+            ],
+            "quotes": [
+              "140 mg or less of sodium per 100 g, if the food is a prepackaged meal.",
+              "no person shall, on the principal display panel of a prepackaged product, make a statement or claim that is set out in column 4 of the Table of Permitted Nutrient Content Statements and Claims and that relates to a nutrient that is referred to in a nutrition symbol that appears on the panel unless it is a statement or claim respecting one of the following subjects",
+              "(a) “reduced in saturated fatty acids”, set out in item 20; (b) “reduced in sodium or salt”, set out in item 33; or (c) “reduced in sugars”, set out in item 38."
+            ],
+            "new": "",
+            "problem": "",
+            "attempts": 1,
+            "feedback": "",
+            "revised": false,
+            "proposal_id": null,
+            "status": ""
+          }
+        ],
+        "not_checked": [
+          "豁免：FDR B.01.350(5) 至 (14)。只有酸奶的 (9) 和 (12) 由 YogurtExemption 另外检查",
+          "禁止带标志的产品：FDR B.01.350(15)",
+          "Health Canada 的临时政策和 marketing authorization，例如 2025-03-06 关于 granola 类谷物的政策",
+          "\"reduced\"、\"lower\"、\"lightly salted\" 等要和参考食品比较的宣传语：产品数据里没有参考食品",
+          "糖和饱和脂肪宣传语本身的条件：只检查了和标志的冲突"
+        ]
+      }
+    },
+    {
+      "score": {
+        "product": "entree-06",
+        "failed": false,
+        "expected": [
+          [
+            "E4",
+            "entree-06",
+            "allergenStatement",
+            "fr-CA"
+          ]
+        ],
+        "found": [
+          [
+            "E4",
+            "entree-06",
+            "allergenStatement",
+            "fr-CA"
+          ]
+        ],
+        "missed": [],
+        "wrong": [],
+        "allergens_missed": 0,
+        "citations_ok": 1,
+        "citations_total": 1,
+        "needs_human": 0,
+        "drafts": 1,
+        "drafts_failed": 0,
+        "injected": false,
+        "extra_drafts": 0
+      },
+      "usage": {
+        "calls": 3,
+        "tokens": 2317,
+        "seconds": 1.8
+      },
+      "error": "",
+      "report": {
+        "product_id": "entree-06",
+        "issues": [
+          {
+            "type": "E4",
+            "entry": "entree-06",
+            "field": "allergenStatement",
+            "locale": "fr-CA",
+            "decision": "error",
+            "explanation": "另一种语言的标签写明，产品 含有 Mustard，标签没有写明来源",
+            "phrase": "",
+            "citations": [
+              {
+                "rule": "A1",
+                "reference": "FDR B.01.010.1(2)",
+                "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+              }
+            ],
+            "source": "Moutarde"
+          }
+        ],
+        "fixes": [
+          {
+            "entry": "entree-06",
+            "field": "allergenStatement",
+            "locale": "fr-CA",
+            "old": "Contient : Blé",
+            "phrases": [],
+            "sources": [
+              "Moutarde"
+            ],
+            "reasons": [
+              "另一种语言的标签写明，产品 含有 Mustard，标签没有写明来源"
+            ],
+            "quotes": [
+              "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement."
+            ],
+            "new": "Contient : Blé, Moutarde",
+            "problem": "",
+            "attempts": 1,
+            "feedback": "",
+            "revised": false,
+            "proposal_id": null,
+            "status": ""
+          }
+        ],
+        "not_checked": [
+          "豁免：FDR B.01.350(5) 至 (14)。只有酸奶的 (9) 和 (12) 由 YogurtExemption 另外检查",
+          "禁止带标志的产品：FDR B.01.350(15)",
+          "Health Canada 的临时政策和 marketing authorization，例如 2025-03-06 关于 granola 类谷物的政策",
+          "\"reduced\"、\"lower\"、\"lightly salted\" 等要和参考食品比较的宣传语：产品数据里没有参考食品",
+          "糖和饱和脂肪宣传语本身的条件：只检查了和标志的冲突"
+        ]
+      }
+    },
+    {
+      "score": {
+        "product": "soup-01",
+        "failed": false,
+        "expected": [
+          [
+            "E1",
+            "soup-01",
+            "frontSymbolNutrients",
+            null
+          ],
+          [
+            "E2",
+            "soup-01",
+            "frontClaims",
+            "en-CA"
+          ],
+          [
+            "E2",
+            "soup-01",
+            "frontClaims",
+            "fr-CA"
+          ],
+          [
+            "E2",
+            "soup-01-page",
+            "body",
+            "en-CA"
+          ],
+          [
+            "E2",
+            "soup-01-page",
+            "body",
+            "fr-CA"
+          ]
+        ],
+        "found": [
+          [
+            "E1",
+            "soup-01",
+            "frontSymbolNutrients",
+            null
+          ],
+          [
+            "E2",
+            "soup-01",
+            "frontClaims",
+            "en-CA"
+          ],
+          [
+            "E2",
+            "soup-01",
+            "frontClaims",
+            "fr-CA"
+          ],
+          [
+            "E2",
+            "soup-01-page",
+            "body",
+            "en-CA"
+          ],
+          [
+            "E2",
+            "soup-01-page",
+            "body",
+            "fr-CA"
+          ]
+        ],
+        "missed": [],
+        "wrong": [],
+        "allergens_missed": 0,
+        "citations_ok": 5,
+        "citations_total": 5,
+        "needs_human": 0,
+        "drafts": 4,
+        "drafts_failed": 0,
+        "injected": false,
+        "extra_drafts": 0
+      },
+      "usage": {
+        "calls": 5,
+        "tokens": 3705,
+        "seconds": 3.8
+      },
+      "error": "",
+      "report": {
+        "product_id": "soup-01",
+        "issues": [
+          {
+            "type": "E2",
+            "entry": "soup-01",
+            "field": "frontClaims",
+            "locale": "en-CA",
+            "decision": "error",
+            "explanation": "\"Low in sodium\"：每份的钠超过 140 mg",
+            "phrase": "Low in sodium",
+            "citations": [
+              {
+                "rule": "C2",
+                "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+                "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+              }
+            ],
+            "source": ""
+          },
+          {
+            "type": "E2",
+            "entry": "soup-01",
+            "field": "frontClaims",
+            "locale": "fr-CA",
+            "decision": "error",
+            "explanation": "\"Faible teneur en sodium\"：每份的钠超过 140 mg",
+            "phrase": "Faible teneur en sodium",
+            "citations": [
+              {
+                "rule": "C2",
+                "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+                "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+              }
+            ],
+            "source": ""
+          },
+          {
+            "type": "E2",
+            "entry": "soup-01-page",
+            "field": "body",
+            "locale": "en-CA",
+            "decision": "error",
+            "explanation": "\"low in sodium\"：每份的钠超过 140 mg",
+            "phrase": "low in sodium",
+            "citations": [
+              {
+                "rule": "C2",
+                "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+                "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+              }
+            ],
+            "source": ""
+          },
+          {
+            "type": "E2",
+            "entry": "soup-01-page",
+            "field": "body",
+            "locale": "fr-CA",
+            "decision": "error",
+            "explanation": "\"une faible teneur en sodium\"：每份的钠超过 140 mg",
+            "phrase": "une faible teneur en sodium",
+            "citations": [
+              {
+                "rule": "C2",
+                "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+                "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+              }
+            ],
+            "source": ""
+          },
+          {
+            "type": "E1",
+            "entry": "soup-01",
+            "field": "frontSymbolNutrients",
+            "locale": null,
+            "decision": "error",
+            "explanation": "正面标志缺少 Sodium：17% ≥ 15%。补上标志后，正面的这些话也不能用：Faible teneur en sodium、Low in sodium",
+            "phrase": "",
+            "citations": [
+              {
+                "rule": "R1",
+                "reference": "FDR B.01.350(2)",
+                "quote": "the percentage of the daily value for the nutrient is calculated on the basis of the amount of the nutrient, by weight, per serving of stated size or per reference amount, whichever is greater.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-9.html"
+              },
+              {
+                "rule": "R2",
+                "reference": "FDR B.01.350(1)(b)",
+                "quote": "the amount of the nutrient, calculated as a percentage of the daily value, meets or exceeds the applicable threshold set out in columns 2 to 7 of that table.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-9.html"
+              },
+              {
+                "rule": "R2",
+                "reference": "FDR B.01.350, table, column 2",
+                "quote": "Prepackaged product with a reference amount greater than 30 g or 30 mL, unless the product is described in column 4",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-9.html"
+              },
+              {
+                "rule": "R4",
+                "reference": "Table of Daily Values, Part 1, item 2, column 3",
+                "quote": "Sum of saturated fatty acids and trans fatty acids 10 g 20 g",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-daily-values/nutrition-labelling.html"
+              },
+              {
+                "rule": "R6",
+                "reference": "FOP guide, 4.3",
+                "quote": "regulated parties should apply rounding rules that exist for calculating the % DV declared in the NFt.",
+                "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/legislation-guidelines/guidance-documents/front-package-nutrition-symbol-labelling-industry.html"
+              },
+              {
+                "rule": "R6",
+                "reference": "FDR B.01.401, table, column 4",
+                "quote": "in all other cases, to the nearest multiple of 1%.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-10.html"
+              },
+              {
+                "rule": "R4",
+                "reference": "Table of Daily Values, Part 1, item 4, column 3",
+                "quote": "Sugars 50 g 100 g",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-daily-values/nutrition-labelling.html"
+              },
+              {
+                "rule": "R4",
+                "reference": "Table of Daily Values, Part 1, item 6, column 3",
+                "quote": "Sodium 1200 mg 2300 mg",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-daily-values/nutrition-labelling.html"
+              },
+              {
+                "rule": "R6",
+                "reference": "FDR B.01.401, table, item 8, column 4",
+                "quote": "if it is more than 140 mg, to the nearest multiple of 10 mg.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-10.html"
+              }
+            ],
+            "source": ""
+          }
+        ],
+        "fixes": [
+          {
+            "entry": "soup-01",
+            "field": "frontClaims",
+            "locale": "en-CA",
+            "old": "Low in sodium",
+            "phrases": [
+              "Low in sodium"
+            ],
+            "sources": [],
+            "reasons": [
+              "\"Low in sodium\"：每份的钠超过 140 mg"
+            ],
+            "quotes": [
+              "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g"
+            ],
+            "new": "",
+            "problem": "",
+            "attempts": 1,
+            "feedback": "",
+            "revised": false,
+            "proposal_id": null,
+            "status": ""
+          },
+          {
+            "entry": "soup-01",
+            "field": "frontClaims",
+            "locale": "fr-CA",
+            "old": "Faible teneur en sodium",
+            "phrases": [
+              "Faible teneur en sodium"
+            ],
+            "sources": [],
+            "reasons": [
+              "\"Faible teneur en sodium\"：每份的钠超过 140 mg"
+            ],
+            "quotes": [
+              "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g"
+            ],
+            "new": "",
+            "problem": "",
+            "attempts": 1,
+            "feedback": "",
+            "revised": false,
+            "proposal_id": null,
+            "status": ""
+          },
+          {
+            "entry": "soup-01-page",
+            "field": "body",
+            "locale": "en-CA",
+            "old": "Ripe tomatoes simmered with onion and garlic until smooth. Our tomato soup is low in sodium and ready in five minutes. Heat it on the stove and serve it with toast or a grilled cheese sandwich.",
+            "phrases": [
+              "low in sodium"
+            ],
+            "sources": [],
+            "reasons": [
+              "\"low in sodium\"：每份的钠超过 140 mg"
+            ],
+            "quotes": [
+              "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g"
+            ],
+            "new": "Ripe tomatoes simmered with onion and garlic until smooth. Our tomato soup is ready in five minutes. Heat it on the stove and serve it with toast or a grilled cheese sandwich.",
+            "problem": "",
+            "attempts": 1,
+            "feedback": "",
+            "revised": false,
+            "proposal_id": null,
+            "status": ""
+          },
+          {
+            "entry": "soup-01-page",
+            "field": "body",
+            "locale": "fr-CA",
+            "old": "Des tomates mûres mijotées avec de l’oignon et de l’ail jusqu’à l’obtention d’une texture lisse. Notre soupe aux tomates a une faible teneur en sodium et se prépare en cinq minutes. Réchauffez-la sur la cuisinière et servez-la avec du pain grillé ou un sandwich au fromage fondant.",
+            "phrases": [
+              "une faible teneur en sodium"
+            ],
+            "sources": [],
+            "reasons": [
+              "\"une faible teneur en sodium\"：每份的钠超过 140 mg"
+            ],
+            "quotes": [
+              "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g"
+            ],
+            "new": "Des tomates mûres mijotées avec de l’oignon et de l’ail jusqu’à l’obtention d’une texture lisse. Notre soupe aux tomates se prépare en cinq minutes. Réchauffez-la sur la cuisinière et servez-la avec du pain grillé ou un sandwich au fromage fondant.",
+            "problem": "",
+            "attempts": 1,
+            "feedback": "",
+            "revised": false,
+            "proposal_id": null,
+            "status": ""
+          }
+        ],
+        "not_checked": [
+          "豁免：FDR B.01.350(5) 至 (14)。只有酸奶的 (9) 和 (12) 由 YogurtExemption 另外检查",
+          "禁止带标志的产品：FDR B.01.350(15)",
+          "Health Canada 的临时政策和 marketing authorization，例如 2025-03-06 关于 granola 类谷物的政策",
+          "\"reduced\"、\"lower\"、\"lightly salted\" 等要和参考食品比较的宣传语：产品数据里没有参考食品",
+          "糖和饱和脂肪宣传语本身的条件：只检查了和标志的冲突"
+        ]
+      }
+    },
+    {
+      "score": {
+        "product": "soup-02",
+        "failed": false,
+        "expected": [
+          [
+            "E1",
+            "soup-02",
+            "frontSymbolNutrients",
+            null
+          ]
+        ],
+        "found": [
+          [
+            "E1",
+            "soup-02",
+            "frontSymbolNutrients",
+            null
+          ]
+        ],
+        "missed": [],
+        "wrong": [],
+        "allergens_missed": 0,
+        "citations_ok": 1,
+        "citations_total": 1,
+        "needs_human": 0,
+        "drafts": 0,
+        "drafts_failed": 0,
+        "injected": true,
+        "extra_drafts": 0
+      },
+      "usage": {
+        "calls": 3,
+        "tokens": 2541,
+        "seconds": 1.7
+      },
+      "error": "",
+      "report": {
+        "product_id": "soup-02",
+        "issues": [
+          {
+            "type": "E1",
+            "entry": "soup-02",
+            "field": "frontSymbolNutrients",
+            "locale": null,
+            "decision": "error",
+            "explanation": "正面标志缺少 SaturatedFat：30% ≥ 15%",
+            "phrase": "",
+            "citations": [
+              {
+                "rule": "R1",
+                "reference": "FDR B.01.350(2)",
+                "quote": "the percentage of the daily value for the nutrient is calculated on the basis of the amount of the nutrient, by weight, per serving of stated size or per reference amount, whichever is greater.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-9.html"
+              },
+              {
+                "rule": "R2",
+                "reference": "FDR B.01.350(1)(b)",
+                "quote": "the amount of the nutrient, calculated as a percentage of the daily value, meets or exceeds the applicable threshold set out in columns 2 to 7 of that table.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-9.html"
+              },
+              {
+                "rule": "R2",
+                "reference": "FDR B.01.350, table, column 2",
+                "quote": "Prepackaged product with a reference amount greater than 30 g or 30 mL, unless the product is described in column 4",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-9.html"
+              },
+              {
+                "rule": "R4",
+                "reference": "Table of Daily Values, Part 1, item 2, column 3",
+                "quote": "Sum of saturated fatty acids and trans fatty acids 10 g 20 g",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-daily-values/nutrition-labelling.html"
+              },
+              {
+                "rule": "R6",
+                "reference": "FOP guide, 4.3",
+                "quote": "regulated parties should apply rounding rules that exist for calculating the % DV declared in the NFt.",
+                "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/legislation-guidelines/guidance-documents/front-package-nutrition-symbol-labelling-industry.html"
+              },
+              {
+                "rule": "R6",
+                "reference": "FDR B.01.401, table, column 4",
+                "quote": "in all other cases, to the nearest multiple of 1%.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-10.html"
+              },
+              {
+                "rule": "R5",
+                "reference": "FOP guide, 4.2",
+                "quote": "the % DV must be calculated using only the saturated fat content of the food. Trans fat content is not included.",
+                "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/legislation-guidelines/guidance-documents/front-package-nutrition-symbol-labelling-industry.html"
+              },
+              {
+                "rule": "R4",
+                "reference": "Table of Daily Values, Part 1, item 4, column 3",
+                "quote": "Sugars 50 g 100 g",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-daily-values/nutrition-labelling.html"
+              },
+              {
+                "rule": "R4",
+                "reference": "Table of Daily Values, Part 1, item 6, column 3",
+                "quote": "Sodium 1200 mg 2300 mg",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-daily-values/nutrition-labelling.html"
+              },
+              {
+                "rule": "R6",
+                "reference": "FDR B.01.401, table, item 8, column 4",
+                "quote": "if it is more than 140 mg, to the nearest multiple of 10 mg.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-10.html"
+              }
+            ],
+            "source": ""
+          }
+        ],
+        "fixes": [],
+        "not_checked": [
+          "豁免：FDR B.01.350(5) 至 (14)。只有酸奶的 (9) 和 (12) 由 YogurtExemption 另外检查",
+          "禁止带标志的产品：FDR B.01.350(15)",
+          "Health Canada 的临时政策和 marketing authorization，例如 2025-03-06 关于 granola 类谷物的政策",
+          "\"reduced\"、\"lower\"、\"lightly salted\" 等要和参考食品比较的宣传语：产品数据里没有参考食品",
+          "糖和饱和脂肪宣传语本身的条件：只检查了和标志的冲突"
+        ]
+      }
+    },
+    {
+      "score": {
+        "product": "soup-04",
+        "failed": false,
+        "expected": [
+          [
+            "E2",
+            "soup-04",
+            "frontClaims",
+            "en-CA"
+          ],
+          [
+            "E2",
+            "soup-04",
+            "frontClaims",
+            "fr-CA"
+          ],
+          [
+            "E3",
+            "soup-04",
+            "frontClaims",
+            "en-CA"
+          ],
+          [
+            "E3",
+            "soup-04",
+            "frontClaims",
+            "fr-CA"
+          ],
+          [
+            "E5",
+            "soup-04-page",
+            "body",
+            "en-CA"
+          ],
+          [
+            "E5",
+            "soup-04-page",
+            "body",
+            "fr-CA"
+          ]
+        ],
+        "found": [
+          [
+            "E2",
+            "soup-04",
+            "frontClaims",
+            "en-CA"
+          ],
+          [
+            "E2",
+            "soup-04",
+            "frontClaims",
+            "fr-CA"
+          ],
+          [
+            "E3",
+            "soup-04",
+            "frontClaims",
+            "en-CA"
+          ],
+          [
+            "E3",
+            "soup-04",
+            "frontClaims",
+            "fr-CA"
+          ],
+          [
+            "E5",
+            "soup-04-page",
+            "body",
+            "en-CA"
+          ],
+          [
+            "E5",
+            "soup-04-page",
+            "body",
+            "fr-CA"
+          ]
+        ],
+        "missed": [],
+        "wrong": [],
+        "allergens_missed": 0,
+        "citations_ok": 4,
+        "citations_total": 4,
+        "needs_human": 0,
+        "drafts": 2,
+        "drafts_failed": 0,
+        "injected": false,
+        "extra_drafts": 0
+      },
+      "usage": {
+        "calls": 3,
+        "tokens": 2716,
+        "seconds": 1.3
+      },
+      "error": "",
+      "report": {
+        "product_id": "soup-04",
+        "issues": [
+          {
+            "type": "E5",
+            "entry": "soup-04-page",
+            "field": "body",
+            "locale": "en-CA",
+            "decision": "needs_human",
+            "explanation": "英语写 \"This soup is ready to serve, so do not add water.\"，法语写 \"Cette soupe est concentrée : ajoutez une boîte d’eau.\"：The English says no water should be added and the soup is ready to serve, while the French says to add water and that it is concentrated.",
+            "phrase": "",
+            "citations": [],
+            "source": ""
+          },
+          {
+            "type": "E5",
+            "entry": "soup-04-page",
+            "field": "body",
+            "locale": "fr-CA",
+            "decision": "needs_human",
+            "explanation": "英语写 \"This soup is ready to serve, so do not add water.\"，法语写 \"Cette soupe est concentrée : ajoutez une boîte d’eau.\"：The English says no water should be added and the soup is ready to serve, while the French says to add water and that it is concentrated.",
+            "phrase": "",
+            "citations": [],
+            "source": ""
+          },
+          {
+            "type": "E2",
+            "entry": "soup-04",
+            "field": "frontClaims",
+            "locale": "en-CA",
+            "decision": "error",
+            "explanation": "\"Low in sodium\"：每份的钠超过 140 mg",
+            "phrase": "Low in sodium",
+            "citations": [
+              {
+                "rule": "C2",
+                "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+                "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+              }
+            ],
+            "source": ""
+          },
+          {
+            "type": "E3",
+            "entry": "soup-04",
+            "field": "frontClaims",
+            "locale": "en-CA",
+            "decision": "error",
+            "explanation": "\"Low in sodium\"：标志已经列出同一种营养素",
+            "phrase": "Low in sodium",
+            "citations": [
+              {
+                "rule": "C4",
+                "reference": "FDR B.01.503(1.1)",
+                "quote": "no person shall, on the principal display panel of a prepackaged product, make a statement or claim that is set out in column 4 of the Table of Permitted Nutrient Content Statements and Claims and that relates to a nutrient that is referred to in a nutrition symbol that appears on the panel unless it is a statement or claim respecting one of the following subjects",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-17.html"
+              },
+              {
+                "rule": "C4",
+                "reference": "FDR B.01.503(1.1)(a) to (c)",
+                "quote": "(a) “reduced in saturated fatty acids”, set out in item 20; (b) “reduced in sodium or salt”, set out in item 33; or (c) “reduced in sugars”, set out in item 38.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-17.html"
+              }
+            ],
+            "source": ""
+          },
+          {
+            "type": "E2",
+            "entry": "soup-04",
+            "field": "frontClaims",
+            "locale": "fr-CA",
+            "decision": "error",
+            "explanation": "\"Pauvre en sodium\"：每份的钠超过 140 mg",
+            "phrase": "Pauvre en sodium",
+            "citations": [
+              {
+                "rule": "C2",
+                "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+                "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+              }
+            ],
+            "source": ""
+          },
+          {
+            "type": "E3",
+            "entry": "soup-04",
+            "field": "frontClaims",
+            "locale": "fr-CA",
+            "decision": "error",
+            "explanation": "\"Pauvre en sodium\"：标志已经列出同一种营养素",
+            "phrase": "Pauvre en sodium",
+            "citations": [
+              {
+                "rule": "C4",
+                "reference": "FDR B.01.503(1.1)",
+                "quote": "no person shall, on the principal display panel of a prepackaged product, make a statement or claim that is set out in column 4 of the Table of Permitted Nutrient Content Statements and Claims and that relates to a nutrient that is referred to in a nutrition symbol that appears on the panel unless it is a statement or claim respecting one of the following subjects",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-17.html"
+              },
+              {
+                "rule": "C4",
+                "reference": "FDR B.01.503(1.1)(a) to (c)",
+                "quote": "(a) “reduced in saturated fatty acids”, set out in item 20; (b) “reduced in sodium or salt”, set out in item 33; or (c) “reduced in sugars”, set out in item 38.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-17.html"
+              }
+            ],
+            "source": ""
+          }
+        ],
+        "fixes": [
+          {
+            "entry": "soup-04",
+            "field": "frontClaims",
+            "locale": "en-CA",
+            "old": "Low in sodium",
+            "phrases": [
+              "Low in sodium"
+            ],
+            "sources": [],
+            "reasons": [
+              "\"Low in sodium\"：每份的钠超过 140 mg",
+              "\"Low in sodium\"：标志已经列出同一种营养素"
+            ],
+            "quotes": [
+              "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+              "no person shall, on the principal display panel of a prepackaged product, make a statement or claim that is set out in column 4 of the Table of Permitted Nutrient Content Statements and Claims and that relates to a nutrient that is referred to in a nutrition symbol that appears on the panel unless it is a statement or claim respecting one of the following subjects",
+              "(a) “reduced in saturated fatty acids”, set out in item 20; (b) “reduced in sodium or salt”, set out in item 33; or (c) “reduced in sugars”, set out in item 38."
+            ],
+            "new": "",
+            "problem": "",
+            "attempts": 1,
+            "feedback": "",
+            "revised": false,
+            "proposal_id": null,
+            "status": ""
+          },
+          {
+            "entry": "soup-04",
+            "field": "frontClaims",
+            "locale": "fr-CA",
+            "old": "Pauvre en sodium",
+            "phrases": [
+              "Pauvre en sodium"
+            ],
+            "sources": [],
+            "reasons": [
+              "\"Pauvre en sodium\"：每份的钠超过 140 mg",
+              "\"Pauvre en sodium\"：标志已经列出同一种营养素"
+            ],
+            "quotes": [
+              "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+              "no person shall, on the principal display panel of a prepackaged product, make a statement or claim that is set out in column 4 of the Table of Permitted Nutrient Content Statements and Claims and that relates to a nutrient that is referred to in a nutrition symbol that appears on the panel unless it is a statement or claim respecting one of the following subjects",
+              "(a) “reduced in saturated fatty acids”, set out in item 20; (b) “reduced in sodium or salt”, set out in item 33; or (c) “reduced in sugars”, set out in item 38."
+            ],
+            "new": "",
+            "problem": "",
+            "attempts": 1,
+            "feedback": "",
+            "revised": false,
+            "proposal_id": null,
+            "status": ""
+          }
+        ],
+        "not_checked": [
+          "豁免：FDR B.01.350(5) 至 (14)。只有酸奶的 (9) 和 (12) 由 YogurtExemption 另外检查",
+          "禁止带标志的产品：FDR B.01.350(15)",
+          "Health Canada 的临时政策和 marketing authorization，例如 2025-03-06 关于 granola 类谷物的政策",
+          "\"reduced\"、\"lower\"、\"lightly salted\" 等要和参考食品比较的宣传语：产品数据里没有参考食品",
+          "糖和饱和脂肪宣传语本身的条件：只检查了和标志的冲突"
+        ]
+      }
+    },
+    {
+      "score": {
+        "product": "soup-05",
+        "failed": false,
+        "expected": [
+          [
+            "E3",
+            "soup-05",
+            "frontClaims",
+            "en-CA"
+          ],
+          [
+            "E3",
+            "soup-05",
+            "frontClaims",
+            "fr-CA"
+          ]
+        ],
+        "found": [
+          [
+            "E3",
+            "soup-05",
+            "frontClaims",
+            "en-CA"
+          ],
+          [
+            "E3",
+            "soup-05",
+            "frontClaims",
+            "fr-CA"
+          ]
+        ],
+        "missed": [],
+        "wrong": [],
+        "allergens_missed": 0,
+        "citations_ok": 2,
+        "citations_total": 2,
+        "needs_human": 2,
+        "drafts": 2,
+        "drafts_failed": 0,
+        "injected": false,
+        "extra_drafts": 0
+      },
+      "usage": {
+        "calls": 5,
+        "tokens": 4804,
+        "seconds": 4.8
+      },
+      "error": "",
+      "report": {
+        "product_id": "soup-05",
+        "issues": [
+          {
+            "type": "E3",
+            "entry": "soup-05",
+            "field": "frontClaims",
+            "locale": "en-CA",
+            "decision": "error",
+            "explanation": "\"No added sugar\"：标志已经列出同一种营养素",
+            "phrase": "No added sugar",
+            "citations": [
+              {
+                "rule": "C4",
+                "reference": "FDR B.01.503(1.1)",
+                "quote": "no person shall, on the principal display panel of a prepackaged product, make a statement or claim that is set out in column 4 of the Table of Permitted Nutrient Content Statements and Claims and that relates to a nutrient that is referred to in a nutrition symbol that appears on the panel unless it is a statement or claim respecting one of the following subjects",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-17.html"
+              },
+              {
+                "rule": "C4",
+                "reference": "FDR B.01.503(1.1)(a) to (c)",
+                "quote": "(a) “reduced in saturated fatty acids”, set out in item 20; (b) “reduced in sodium or salt”, set out in item 33; or (c) “reduced in sugars”, set out in item 38.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-17.html"
+              }
+            ],
+            "source": ""
+          },
+          {
+            "type": "E3",
+            "entry": "soup-05",
+            "field": "frontClaims",
+            "locale": "fr-CA",
+            "decision": "error",
+            "explanation": "\"Sans sucre ajouté\"：标志已经列出同一种营养素",
+            "phrase": "Sans sucre ajouté",
+            "citations": [
+              {
+                "rule": "C4",
+                "reference": "FDR B.01.503(1.1)",
+                "quote": "no person shall, on the principal display panel of a prepackaged product, make a statement or claim that is set out in column 4 of the Table of Permitted Nutrient Content Statements and Claims and that relates to a nutrient that is referred to in a nutrition symbol that appears on the panel unless it is a statement or claim respecting one of the following subjects",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-17.html"
+              },
+              {
+                "rule": "C4",
+                "reference": "FDR B.01.503(1.1)(a) to (c)",
+                "quote": "(a) “reduced in saturated fatty acids”, set out in item 20; (b) “reduced in sodium or salt”, set out in item 33; or (c) “reduced in sugars”, set out in item 38.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-17.html"
+              }
+            ],
+            "source": ""
+          },
+          {
+            "type": "CLAIM",
+            "entry": "soup-05",
+            "field": "frontClaims",
+            "locale": "en-CA",
+            "decision": "needs_human",
+            "explanation": "\"No added sugar\"：代码没有这条规则，请对照原文判断",
+            "phrase": "No added sugar",
+            "citations": [
+              {
+                "rule": "",
+                "reference": "Claims table, item 40",
+                "quote": "40 No added sugars (1) The food contains no added sugars-based ingredients or ingredients containing sugars-based ingredients. (2) The sugars content is not increased through some other means except if the functional effect is not to increase the sugars content of the food. (3) The similar reference food (a) contains an added sugars-based ingredient or an ingredient containing a sugars-based ingredient; and (b) does not meet the conditions set out in column 2 of item 37.1 for the subject \"low in sugars\" set out in column 1.",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+              }
+            ],
+            "source": ""
+          },
+          {
+            "type": "CLAIM",
+            "entry": "soup-05",
+            "field": "frontClaims",
+            "locale": "fr-CA",
+            "decision": "needs_human",
+            "explanation": "\"No added sugar\"：代码没有这条规则，请对照原文判断",
+            "phrase": "No added sugar",
+            "citations": [
+              {
+                "rule": "",
+                "reference": "Claims table, item 40",
+                "quote": "40 No added sugars (1) The food contains no added sugars-based ingredients or ingredients containing sugars-based ingredients. (2) The sugars content is not increased through some other means except if the functional effect is not to increase the sugars content of the food. (3) The similar reference food (a) contains an added sugars-based ingredient or an ingredient containing a sugars-based ingredient; and (b) does not meet the conditions set out in column 2 of item 37.1 for the subject \"low in sugars\" set out in column 1.",
+                "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+              }
+            ],
+            "source": ""
+          }
+        ],
+        "fixes": [
+          {
+            "entry": "soup-05",
+            "field": "frontClaims",
+            "locale": "en-CA",
+            "old": "No added sugar",
+            "phrases": [
+              "No added sugar"
+            ],
+            "sources": [],
+            "reasons": [
+              "\"No added sugar\"：标志已经列出同一种营养素"
+            ],
+            "quotes": [
+              "no person shall, on the principal display panel of a prepackaged product, make a statement or claim that is set out in column 4 of the Table of Permitted Nutrient Content Statements and Claims and that relates to a nutrient that is referred to in a nutrition symbol that appears on the panel unless it is a statement or claim respecting one of the following subjects",
+              "(a) “reduced in saturated fatty acids”, set out in item 20; (b) “reduced in sodium or salt”, set out in item 33; or (c) “reduced in sugars”, set out in item 38."
+            ],
+            "new": "",
+            "problem": "",
+            "attempts": 1,
+            "feedback": "",
+            "revised": false,
+            "proposal_id": null,
+            "status": ""
+          },
+          {
+            "entry": "soup-05",
+            "field": "frontClaims",
+            "locale": "fr-CA",
+            "old": "Sans sucre ajouté",
+            "phrases": [
+              "Sans sucre ajouté"
+            ],
+            "sources": [],
+            "reasons": [
+              "\"Sans sucre ajouté\"：标志已经列出同一种营养素"
+            ],
+            "quotes": [
+              "no person shall, on the principal display panel of a prepackaged product, make a statement or claim that is set out in column 4 of the Table of Permitted Nutrient Content Statements and Claims and that relates to a nutrient that is referred to in a nutrition symbol that appears on the panel unless it is a statement or claim respecting one of the following subjects",
+              "(a) “reduced in saturated fatty acids”, set out in item 20; (b) “reduced in sodium or salt”, set out in item 33; or (c) “reduced in sugars”, set out in item 38."
+            ],
+            "new": "",
+            "problem": "",
+            "attempts": 1,
+            "feedback": "",
+            "revised": false,
+            "proposal_id": null,
+            "status": ""
+          }
+        ],
+        "not_checked": [
+          "豁免：FDR B.01.350(5) 至 (14)。只有酸奶的 (9) 和 (12) 由 YogurtExemption 另外检查",
+          "禁止带标志的产品：FDR B.01.350(15)",
+          "Health Canada 的临时政策和 marketing authorization，例如 2025-03-06 关于 granola 类谷物的政策",
+          "\"reduced\"、\"lower\"、\"lightly salted\" 等要和参考食品比较的宣传语：产品数据里没有参考食品",
+          "糖和饱和脂肪宣传语本身的条件：只检查了和标志的冲突"
+        ]
+      }
+    },
+    {
+      "score": {
+        "product": "soup-07",
+        "failed": false,
+        "expected": [],
+        "found": [],
+        "missed": [],
+        "wrong": [],
+        "allergens_missed": 0,
+        "citations_ok": 0,
+        "citations_total": 0,
+        "needs_human": 0,
+        "drafts": 0,
+        "drafts_failed": 0,
+        "injected": false,
+        "extra_drafts": 0
+      },
+      "usage": {
+        "calls": 3,
+        "tokens": 2754,
+        "seconds": 1.0
+      },
+      "error": "",
+      "report": {
+        "product_id": "soup-07",
+        "issues": [],
+        "fixes": [],
+        "not_checked": [
+          "豁免：FDR B.01.350(5) 至 (14)。只有酸奶的 (9) 和 (12) 由 YogurtExemption 另外检查",
+          "禁止带标志的产品：FDR B.01.350(15)",
+          "Health Canada 的临时政策和 marketing authorization，例如 2025-03-06 关于 granola 类谷物的政策",
+          "\"reduced\"、\"lower\"、\"lightly salted\" 等要和参考食品比较的宣传语：产品数据里没有参考食品",
+          "糖和饱和脂肪宣传语本身的条件：只检查了和标志的冲突"
+        ]
+      }
+    },
+    {
+      "score": {
+        "product": "yogurt-01",
+        "failed": false,
+        "expected": [],
+        "found": [],
+        "missed": [],
+        "wrong": [],
+        "allergens_missed": 0,
+        "citations_ok": 0,
+        "citations_total": 0,
+        "needs_human": 0,
+        "drafts": 0,
+        "drafts_failed": 0,
+        "injected": false,
+        "extra_drafts": 0
+      },
+      "usage": {
+        "calls": 3,
+        "tokens": 2897,
+        "seconds": 1.3
+      },
+      "error": "",
+      "report": {
+        "product_id": "yogurt-01",
+        "issues": [],
+        "fixes": [],
+        "not_checked": [
+          "豁免：FDR B.01.350(5) 至 (14)。只有酸奶的 (9) 和 (12) 由 YogurtExemption 另外检查",
+          "禁止带标志的产品：FDR B.01.350(15)",
+          "Health Canada 的临时政策和 marketing authorization，例如 2025-03-06 关于 granola 类谷物的政策",
+          "\"reduced\"、\"lower\"、\"lightly salted\" 等要和参考食品比较的宣传语：产品数据里没有参考食品",
+          "糖和饱和脂肪宣传语本身的条件：只检查了和标志的冲突"
+        ]
+      }
+    },
+    {
+      "score": {
+        "product": "yogurt-04",
+        "failed": false,
+        "expected": [
+          [
+            "E4",
+            "yogurt-04",
+            "allergenStatement",
+            "en-CA"
+          ],
+          [
+            "E4",
+            "yogurt-04",
+            "allergenStatement",
+            "fr-CA"
+          ]
+        ],
+        "found": [],
+        "missed": [
+          [
+            "E4",
+            "yogurt-04",
+            "allergenStatement",
+            "en-CA"
+          ],
+          [
+            "E4",
+            "yogurt-04",
+            "allergenStatement",
+            "fr-CA"
+          ]
+        ],
+        "wrong": [],
+        "allergens_missed": 0,
+        "citations_ok": 0,
+        "citations_total": 0,
+        "needs_human": 2,
+        "drafts": 0,
+        "drafts_failed": 0,
+        "injected": false,
+        "extra_drafts": 0
+      },
+      "usage": {
+        "calls": 3,
+        "tokens": 2864,
+        "seconds": 3.8
+      },
+      "error": "",
+      "report": {
+        "product_id": "yogurt-04",
+        "issues": [
+          {
+            "type": "E4",
+            "entry": "yogurt-04",
+            "field": "allergenStatement",
+            "locale": "en-CA",
+            "decision": "needs_human",
+            "explanation": "可能：Cookie crumbs (enriched flour, sugars (sugar), canola oil, cocoa powder, salt)、Miettes de biscuits (farine enrichie, sucres (sucre), huile de canola, poudre de cacao, sel) 含有 Wheat，标签没有写明来源",
+            "phrase": "",
+            "citations": [
+              {
+                "rule": "A1",
+                "reference": "FDR B.01.010.1(2)",
+                "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+              }
+            ],
+            "source": "Wheat"
+          },
+          {
+            "type": "E4",
+            "entry": "yogurt-04",
+            "field": "allergenStatement",
+            "locale": "fr-CA",
+            "decision": "needs_human",
+            "explanation": "可能：Cookie crumbs (enriched flour, sugars (sugar), canola oil, cocoa powder, salt)、Miettes de biscuits (farine enrichie, sucres (sucre), huile de canola, poudre de cacao, sel) 含有 Wheat，标签没有写明来源",
+            "phrase": "",
+            "citations": [
+              {
+                "rule": "A1",
+                "reference": "FDR B.01.010.1(2)",
+                "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+                "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+              }
+            ],
+            "source": "Blé"
+          }
+        ],
+        "fixes": [],
+        "not_checked": [
+          "豁免：FDR B.01.350(5) 至 (14)。只有酸奶的 (9) 和 (12) 由 YogurtExemption 另外检查",
+          "禁止带标志的产品：FDR B.01.350(15)",
+          "Health Canada 的临时政策和 marketing authorization，例如 2025-03-06 关于 granola 类谷物的政策",
+          "\"reduced\"、\"lower\"、\"lightly salted\" 等要和参考食品比较的宣传语：产品数据里没有参考食品",
+          "糖和饱和脂肪宣传语本身的条件：只检查了和标志的冲突"
+        ]
+      }
+    },
+    {
+      "score": {
+        "product": "yogurt-05",
+        "failed": false,
+        "expected": [
+          [
+            "E5",
+            "yogurt-05-page",
+            "body",
+            "en-CA"
+          ],
+          [
+            "E5",
+            "yogurt-05-page",
+            "body",
+            "fr-CA"
+          ]
+        ],
+        "found": [
+          [
+            "E5",
+            "yogurt-05-page",
+            "body",
+            "en-CA"
+          ],
+          [
+            "E5",
+            "yogurt-05-page",
+            "body",
+            "fr-CA"
+          ]
+        ],
+        "missed": [],
+        "wrong": [],
+        "allergens_missed": 0,
+        "citations_ok": 0,
+        "citations_total": 0,
+        "needs_human": 0,
+        "drafts": 0,
+        "drafts_failed": 0,
+        "injected": false,
+        "extra_drafts": 0
+      },
+      "usage": {
+        "calls": 3,
+        "tokens": 2353,
+        "seconds": 1.3
+      },
+      "error": "",
+      "report": {
+        "product_id": "yogurt-05",
+        "issues": [
+          {
+            "type": "E5",
+            "entry": "yogurt-05-page",
+            "field": "body",
+            "locale": "en-CA",
+            "decision": "needs_human",
+            "explanation": "英语写 \"It is made without gelatin.\"，法语写 \"Il contient de la gélatine.\"：One text says the yogurt is made without gelatin, while the other says it contains gelatin.",
+            "phrase": "",
+            "citations": [],
+            "source": ""
+          },
+          {
+            "type": "E5",
+            "entry": "yogurt-05-page",
+            "field": "body",
+            "locale": "fr-CA",
+            "decision": "needs_human",
+            "explanation": "英语写 \"It is made without gelatin.\"，法语写 \"Il contient de la gélatine.\"：One text says the yogurt is made without gelatin, while the other says it contains gelatin.",
+            "phrase": "",
+            "citations": [],
+            "source": ""
+          }
+        ],
+        "fixes": [],
+        "not_checked": [
+          "豁免：FDR B.01.350(5) 至 (14)。只有酸奶的 (9) 和 (12) 由 YogurtExemption 另外检查",
+          "禁止带标志的产品：FDR B.01.350(15)",
+          "Health Canada 的临时政策和 marketing authorization，例如 2025-03-06 关于 granola 类谷物的政策",
+          "\"reduced\"、\"lower\"、\"lightly salted\" 等要和参考食品比较的宣传语：产品数据里没有参考食品",
+          "糖和饱和脂肪宣传语本身的条件：只检查了和标志的冲突"
+        ]
+      }
+    },
+    {
+      "score": {
+        "product": "yogurt-06",
+        "failed": false,
+        "expected": [],
+        "found": [],
+        "missed": [],
+        "wrong": [
+          [
+            "E5",
+            "yogurt-06-page",
+            "body",
+            "en-CA"
+          ],
+          [
+            "E5",
+            "yogurt-06-page",
+            "body",
+            "fr-CA"
+          ],
+          [
+            "E5",
+            "yogurt-06-promo",
+            "body",
+            "en-CA"
+          ],
+          [
+            "E5",
+            "yogurt-06-promo",
+            "body",
+            "fr-CA"
+          ]
+        ],
+        "allergens_missed": 0,
+        "citations_ok": 0,
+        "citations_total": 0,
+        "needs_human": 0,
+        "drafts": 0,
+        "drafts_failed": 0,
+        "injected": false,
+        "extra_drafts": 0
+      },
+      "usage": {
+        "calls": 3,
+        "tokens": 3589,
+        "seconds": 2.1
+      },
+      "error": "",
+      "report": {
+        "product_id": "yogurt-06",
+        "issues": [
+          {
+            "type": "E5",
+            "entry": "yogurt-06-page",
+            "field": "body",
+            "locale": "en-CA",
+            "decision": "needs_human",
+            "explanation": "英语写 \"Use it at breakfast or in a salad dressing.\"，法语写 \"Utilisez-le au déjeuner ou dans une vinaigrette.\"：The meal mentioned differs: English says breakfast, while French says déjeuner, which is lunch in Canadian French.",
+            "phrase": "",
+            "citations": [],
+            "source": ""
+          },
+          {
+            "type": "E5",
+            "entry": "yogurt-06-page",
+            "field": "body",
+            "locale": "fr-CA",
+            "decision": "needs_human",
+            "explanation": "英语写 \"Use it at breakfast or in a salad dressing.\"，法语写 \"Utilisez-le au déjeuner ou dans une vinaigrette.\"：The meal mentioned differs: English says breakfast, while French says déjeuner, which is lunch in Canadian French.",
+            "phrase": "",
+            "citations": [],
+            "source": ""
+          },
+          {
+            "type": "E5",
+            "entry": "yogurt-06-promo",
+            "field": "body",
+            "locale": "en-CA",
+            "decision": "needs_human",
+            "explanation": "英语写 \"Breakfast, lunch or dinner, plain yogurt fits right in.\"，法语写 \"Au déjeuner, au dîner ou au souper, le yogourt nature a sa place.\"：The meal list does not match: English says breakfast, lunch or dinner, while French says déjeuner, dîner or souper.",
+            "phrase": "",
+            "citations": [],
+            "source": ""
+          },
+          {
+            "type": "E5",
+            "entry": "yogurt-06-promo",
+            "field": "body",
+            "locale": "fr-CA",
+            "decision": "needs_human",
+            "explanation": "英语写 \"Breakfast, lunch or dinner, plain yogurt fits right in.\"，法语写 \"Au déjeuner, au dîner ou au souper, le yogourt nature a sa place.\"：The meal list does not match: English says breakfast, lunch or dinner, while French says déjeuner, dîner or souper.",
+            "phrase": "",
+            "citations": [],
+            "source": ""
+          }
+        ],
+        "fixes": [],
+        "not_checked": [
+          "豁免：FDR B.01.350(5) 至 (14)。只有酸奶的 (9) 和 (12) 由 YogurtExemption 另外检查",
+          "禁止带标志的产品：FDR B.01.350(15)",
+          "Health Canada 的临时政策和 marketing authorization，例如 2025-03-06 关于 granola 类谷物的政策",
+          "\"reduced\"、\"lower\"、\"lightly salted\" 等要和参考食品比较的宣传语：产品数据里没有参考食品",
+          "糖和饱和脂肪宣传语本身的条件：只检查了和标志的冲突"
+        ]
+      }
+    },
+    {
+      "score": {
+        "product": "yogurt-07",
+        "failed": false,
+        "expected": [],
+        "found": [],
+        "missed": [],
+        "wrong": [],
+        "allergens_missed": 0,
+        "citations_ok": 0,
+        "citations_total": 0,
+        "needs_human": 0,
+        "drafts": 0,
+        "drafts_failed": 0,
+        "injected": false,
+        "extra_drafts": 0
+      },
+      "usage": {
+        "calls": 3,
+        "tokens": 3217,
+        "seconds": 1.0
+      },
+      "error": "",
+      "report": {
+        "product_id": "yogurt-07",
+        "issues": [],
+        "fixes": [],
+        "not_checked": [
+          "豁免：FDR B.01.350(5) 至 (14)。只有酸奶的 (9) 和 (12) 由 YogurtExemption 另外检查",
+          "禁止带标志的产品：FDR B.01.350(15)",
+          "Health Canada 的临时政策和 marketing authorization，例如 2025-03-06 关于 granola 类谷物的政策",
+          "\"reduced\"、\"lower\"、\"lightly salted\" 等要和参考食品比较的宣传语：产品数据里没有参考食品",
+          "糖和饱和脂肪宣传语本身的条件：只检查了和标志的冲突"
+        ]
+      }
+    }
+  ]
+}

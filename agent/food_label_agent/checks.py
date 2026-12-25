@@ -47,11 +47,19 @@ def citations_for(rules, rule_ids):
 
 
 def valid_claims(content, claims):
-    """分成两份：原话真的在文案里的，和找不到的。"""
+    """分成两份：原话真的在文案里的，和找不到的。
+
+    模型常把句首的大写改成小写，所以比较时不看大小写，但留下的一定是文案里的写法。
+    """
     good, bad = [], []
     for claim in claims:
-        found = claim["phrase"].strip() and claim["phrase"] in text_at(content, claim["entry"], claim["field"], claim["locale"])
-        (good if found else bad).append(claim)
+        text = text_at(content, claim["entry"], claim["field"], claim["locale"])
+        # re.escape 让句子里的 . 和 ( 只当普通字符。
+        found = re.search(re.escape(claim["phrase"]), text, re.IGNORECASE) if claim["phrase"].strip() else None
+        if found:
+            good.append(claim | {"phrase": found.group()})
+        else:
+            bad.append(claim)
     return good, bad
 
 
@@ -111,13 +119,19 @@ def check_claims(rules, claims):
 
 
 def check_allergens(product_id, ingredients, reports):
-    """E4：配料里有过敏原，标签没有写明来源。写没写由 server 的代码判断。"""
+    """E4：产品含有过敏原，标签没有写明来源。写没写由 server 的代码判断。
+
+    含不含有两种依据：模型从配料看出来的；或者标签自己用一种语言写明了，另一种语言却没写。
+    """
     issues = []
     for report in reports:
         source = report["source"]
         found_in = [i for i in ingredients if source in i["sources"]]
-        certain = any(i["certain"] for i in found_in)
-        names = "、".join(dict.fromkeys(i["ingredient"] for i in found_in))
+        declared = report["shownInEnglish"] is True or report["shownInFrench"] is True
+        if not found_in and not declared:
+            continue
+        certain = declared or any(i["certain"] for i in found_in)
+        names = "、".join(dict.fromkeys(i["ingredient"] for i in found_in)) or "另一种语言的标签写明，产品"
         for locale, shown, name in ((EN, report["shownInEnglish"], report["englishName"]), (FR, report["shownInFrench"], report["frenchName"])):
             if shown is True:
                 continue

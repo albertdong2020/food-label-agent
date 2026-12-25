@@ -54,6 +54,12 @@ def test_claims_that_are_not_in_the_text_are_not_evidence():
     assert (len(good), len(bad)) == (1, 3)
 
 
+def test_capital_letters_do_not_hide_a_claim():
+    content, _, _ = data("soup-01")
+    [found], bad = checks.valid_claims(content, [claim("soup-01", "frontClaims", "en-CA", "low in SODIUM")])
+    assert found["phrase"] == "Low in sodium" and bad == []  # 用文案里的写法
+
+
 @pytest.mark.parametrize("certain, decision", [(True, "error"), (False, "needs_human")])  # 相当于 xUnit 的 [Theory] + [InlineData]
 def test_undeclared_allergen(certain, decision):
     _, _, reports = data("bar-01")
@@ -69,6 +75,12 @@ def test_allergen_missing_in_one_language_only():
     assert places(issues, "E4") == {("entree-06", "allergenStatement", "fr-CA")}
     [fix] = checks.group_fixes(data("entree-06")[0], issues)
     assert checks.simple_fix(fix).endswith("Moutarde") and not checks.draft_problem(fix, checks.simple_fix(fix))
+
+
+def test_source_declared_in_one_language_is_found_without_the_model():
+    # 配料只写 Spices，看不出芥末；但英语声明写了 Mustard，法语没有写。
+    _, _, reports = data("entree-06")
+    assert places(checks.check_allergens("entree-06", [], reports), "E4") == {("entree-06", "allergenStatement", "fr-CA")}
 
 
 def test_different_numbers_are_found_without_the_model():

@@ -38,7 +38,10 @@ public static class RunEndpoints
             decimal?[] amounts = [changes.SaturatedFatGrams, changes.TransFatGrams, changes.SugarsGrams, changes.SodiumMilligrams, changes.UnroundedSodiumMilligrams, changes.CalciumMilligrams];
             if (amounts.Any(a => a > MaxAmount)) return Invalid("An amount is too large.");
 
+            var visitor = VisitorEndpoints.Visitor(http);
             var catalog = await store.GetCatalogAsync(http.RequestAborted);
+            if (visitor.IsOwner && catalog.IsBackup)
+                return VisitorEndpoints.Problem("Contentful cannot be read right now, and the saved copy may be out of date. Please try again in a few minutes.", StatusCodes.Status503ServiceUnavailable);
             var product = catalog.Products.FirstOrDefault(p => p.Id == request.Product);
             if (product is null) return NotFound("This product does not exist.");
             // 读本机文件夹时（只给 eval 用）提不了建议。先说明，免得花了 token 才失败。
@@ -53,7 +56,6 @@ public static class RunEndpoints
             var problems = changes.FindProblems(product);
             if (problems.Count > 0) return Invalid(string.Join(" ", problems));
 
-            var visitor = VisitorEndpoints.Visitor(http);
             return ToResult(http, service.Start(visitor.Workspace, visitor.ExpiresAt, RunChange.Create(product, changes), http.Connection.RemoteIpAddress));
         });
 

@@ -13,8 +13,9 @@ public sealed record CatalogProduct(string Id, string Sku, string Name, ProductC
 
 /// <param name="Entries">条目的编号 → 给人看的名称。</param>
 /// <param name="IsBackup">Contentful 读不到，这是保存的一份。</param>
+/// <param name="HasSignIn">能不能登录，不能就不显示登录的链接。</param>
 public sealed record PageCatalog(
-    IReadOnlyList<CatalogProduct> Products, IReadOnlyList<Ingredient> Ingredients, IReadOnlyList<SampleNotice> Notices, IReadOnlyDictionary<string, string> Entries, bool IsBackup);
+    IReadOnlyList<CatalogProduct> Products, IReadOnlyList<Ingredient> Ingredients, IReadOnlyList<SampleNotice> Notices, IReadOnlyDictionary<string, string> Entries, bool IsBackup, bool HasSignIn);
 
 /// <summary>页面要用的公开资料，只读，不用访客凭证。</summary>
 public static class CatalogEndpoint
@@ -25,9 +26,10 @@ public static class CatalogEndpoint
         var notices = JsonSerializer.Deserialize<List<SampleNotice>>(
             File.ReadAllText(app.Services.GetRequiredService<RepositoryFiles>().SampleNotices), ProductFileLoader.Options)!;
 
+        var hasSignIn = app.Services.GetService<OwnerSessions>() is not null;
         app.MapGet("/api/catalog", (HttpContext http, IProductStore store, IngredientCatalog ingredients, ILogger<PageCatalog> logger) =>
             AnswerAsync(http, store, logger, catalog => Task.FromResult(Results.Ok(new PageCatalog(
-                catalog.Products.OrderBy(p => p.Name.English, StringComparer.Ordinal).Select(ToCatalog).ToList(), ingredients.All, notices, Names(catalog), catalog.IsBackup)))));
+                catalog.Products.OrderBy(p => p.Name.English, StringComparer.Ordinal).Select(ToCatalog).ToList(), ingredients.All, notices, Names(catalog), catalog.IsBackup, hasSignIn)))));
     }
 
     /// <summary>读产品内容，再回答。读不到就说明，不显示内部的错误。</summary>

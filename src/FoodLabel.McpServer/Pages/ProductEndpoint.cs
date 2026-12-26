@@ -16,14 +16,14 @@ public sealed record ProductView(ProductContent Published, ProductContent? Yours
 public static class ProductEndpoint
 {
     public static void MapProducts(this WebApplication app) =>
-        app.MapGet("/api/products/{id}", (string id, HttpContext http, IProductStore store, VisitorRegistry visitors, ILogger<ProductView> logger) =>
+        app.MapGet("/api/products/{id}", (string id, HttpContext http, IProductStore store, ILogger<ProductView> logger) =>
             CatalogEndpoint.AnswerAsync(http, store, logger, async catalog =>
             {
                 if (catalog.Products.FirstOrDefault(p => p.Id == id) is not { } product)
                     return VisitorEndpoints.Problem("This product does not exist.", StatusCodes.Status404NotFound);
 
                 var published = new ProductContent(product, catalog.Pages.Where(p => p.Products.Contains(id)).ToList(), catalog.Promos.Where(p => p.Product == id).ToList());
-                var yours = visitors.Authenticate(http.Request.Cookies[VisitorEndpoints.CookieName]) is { } visitor
+                var yours = VisitorEndpoints.Authenticate(http) is { } visitor
                     ? await WithApprovedAsync(published, visitor.Workspace.Proposals) : null;
                 return Results.Ok(new ProductView(published, yours, catalog.IsBackup));
             }));

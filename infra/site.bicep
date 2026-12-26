@@ -10,8 +10,14 @@ param allowedIp string
 param contentfulSpaceId string
 
 @secure()
-@description('只能读已发布的内容。能写入的 token 不放在这里，见设计稿第 10 节 7h。')
+@description('只能读已发布的内容。')
 param contentfulDeliveryToken string
+
+@description('登录用的应用和 Albert 的账号的编号。空的：线上没有登录，也不能写 Contentful。')
+param ownerClientId string
+param ownerObjectId string
+@secure()
+param contentfulManagementToken string
 
 param openAiName string
 
@@ -40,7 +46,7 @@ resource site 'Microsoft.Web/sites@2024-04-01' = {
         { name: 'albert', action: 'Allow', priority: 100, ipAddress: '${allowedIp}/32' }
       ]
       scmIpSecurityRestrictionsUseMain: false // 发布用的入口不按 IP 限制，要登录 Azure 才能用
-      appSettings: [
+      appSettings: concat([
         { name: 'Site__Public', value: 'true' }
         { name: 'AllowedHosts', value: '${siteName}.azurewebsites.net;127.0.0.1;localhost' } // 后两个给 Python 连 /mcp 用
         { name: 'Limits__Folder', value: '/home/data/usage' } // 重启后还在，当天的用量不会从 0 算起
@@ -48,7 +54,13 @@ resource site 'Microsoft.Web/sites@2024-04-01' = {
         { name: 'Contentful__DeliveryToken', value: contentfulDeliveryToken }
         { name: 'AzureOpenAI__Endpoint', value: 'https://${openAiName}.openai.azure.com/' }
         { name: 'AGENT_OPENAI_ENDPOINT', value: 'https://${openAiName}.openai.azure.com/' }
-      ]
+      ], empty(ownerClientId) ? [] : [
+        { name: 'Owner__TenantId', value: tenant().tenantId }
+        { name: 'Owner__ClientId', value: ownerClientId }
+        { name: 'Owner__ObjectId', value: ownerObjectId }
+        { name: 'Contentful__ManagementToken', value: contentfulManagementToken }
+        { name: 'Proposals__Folder', value: '/home/data/proposals' } // 重启后还能撤销
+      ])
     }
   }
 

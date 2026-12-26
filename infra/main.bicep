@@ -11,6 +11,12 @@ param contentfulSpaceId string
 @secure()
 param contentfulDeliveryToken string
 
+@description('登录用的应用和 Albert 的账号的编号。空的：线上没有登录，也不能写 Contentful。')
+param ownerClientId string
+param ownerObjectId string
+@secure()
+param contentfulManagementToken string
+
 param openAiName string
 param openAiResourceGroupName string
 
@@ -32,6 +38,9 @@ module site 'site.bicep' = {
     allowedIp: allowedIp
     contentfulSpaceId: contentfulSpaceId
     contentfulDeliveryToken: contentfulDeliveryToken
+    ownerClientId: ownerClientId
+    ownerObjectId: ownerObjectId
+    contentfulManagementToken: contentfulManagementToken
     openAiName: openAiName
   }
 }

@@ -20,9 +20,11 @@ interface Props {
   actions?: Actions;
   busy?: boolean;
   problem?: string | null;
+  /** Set for the owner: approved drafts go to the real Contentful, at this address. */
+  contentUrl?: string | null;
 }
 
-export function Review({ run, proposals, entries, actions, busy = false, problem }: Props) {
+export function Review({ run, proposals, entries, actions, busy = false, problem, contentUrl = null }: Props) {
   if (!run.report) return null;
   const places = toPlaces(run, proposals);
   const latest = places.flatMap((p) => p.drafts.at(-1) ?? []);
@@ -39,11 +41,11 @@ export function Review({ run, proposals, entries, actions, busy = false, problem
         : (
           <p>
             This change makes {places.length === 1 ? '1 place' : `${places.length} places`} wrong or uncertain. The agent wrote a draft for {latest.length} of them.
-            {actions ? ' Approving saves a draft in your own private copy. Nothing real is changed.' : ''}
+            {actions && (contentUrl ? ' Approving saves a draft in the real Contentful, without publishing it.' : ' Approving saves a draft in your own private copy. Nothing real is changed.')}
           </p>
         )}
 
-      {places.map((place) => <PlaceCard key={place.key} place={place} run={run} entries={entries} actions={working ? undefined : actions} />)}
+      {places.map((place) => <PlaceCard key={place.key} place={place} run={run} entries={entries} actions={working ? undefined : actions} contentUrl={contentUrl} />)}
 
       {actions && run.status === 'Waiting' && (
         <div className="next">
@@ -95,6 +97,48 @@ function Result({ drafts, entries }: { drafts: Proposal[]; entries: Catalog['ent
   );
 }
 
+/** For the owner: drafts from earlier runs that are still in Contentful, also after a restart of the site. */
+export function EarlierDrafts({ drafts, entries, contentUrl, undo }: { drafts: Proposal[]; entries: Catalog['entries']; contentUrl: string; undo: Actions['undo'] }) {
+  const [problem, setProblem] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const left = drafts.filter((d) => ['Approved', 'Applying', 'Undoing'].includes(d.status));
+  if (left.length === 0) return null;
+  const press = async (id: string) => {
+    setBusy(true);
+    setProblem(null);
+    try {
+      await undo(id);
+    } catch (error) {
+      setProblem(error instanceof ApiError ? error.message : 'Something went wrong. Please try again.');
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <section className="step stack" aria-labelledby="earlier">
+      <h2 id="earlier">Drafts from earlier runs</h2>
+      <p>You approved these before. Undo one to put the old text back, unless it was published since.</p>
+      {problem && <p role="alert" className="message">{problem}</p>}
+      <ul className="plain">
+        {left.map((d) => {
+          const { title, detail } = placeName({ entry: d.entryId, field: d.field, locale: d.locale }, entries);
+          return (
+            <li key={d.id}>
+              <strong>{title}</strong>, {detail}
+              <div className="actions">
+                {d.status === 'Approved'
+                  ? <button type="button" className="button outline" disabled={busy} aria-label={`Undo: ${title}, ${detail}`} onClick={() => void press(d.id)}>Undo</button>
+                  : <span className="why">The connection failed while saving. Please check this text in Contentful.</span>}
+                <a href={contentUrl + d.entryId} target="_blank" rel="noopener noreferrer">Open it in Contentful</a>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 function Finding({ issue, sources }: { issue: Issue; sources?: Record<string, string> }) {
   const quotes = issue.citations.map((c) => <Quote key={c.reference + c.quote} citation={c} version={sources?.[c.reference]} />);
   return (
@@ -130,7 +174,7 @@ const statusText: Record<Proposal['status'], string> = {
   Pending: 'Your decision', Applying: 'Saving', Approved: 'Approved', Rejected: 'Rejected', Outdated: 'Cancelled', Undoing: 'Undoing', Undone: 'Undone',
 };
 
-function PlaceCard({ place, run, entries, actions }: { place: Place; run: Run; entries: Catalog['entries']; actions?: Actions }) {
+function PlaceCard({ place, run, entries, actions, contentUrl }: { place: Place; run: Run; entries: Catalog['entries']; actions?: Actions; contentUrl: string | null }) {
   const { title, detail } = placeName(place, entries);
   const draft = place.drafts.at(-1);
   const failed = place.fix && place.fix.new === null && place.fix.problem;
@@ -151,10 +195,10 @@ function PlaceCard({ place, run, entries, actions }: { place: Place; run: Run; e
         </details>
       ))}
       {draft && <Comparison draft={draft} />}
-      {draft && <Decision key={draft.id} draft={draft} product={run.change.product} canRewrite={place.drafts.length === 1} actions={actions} />}
+      {draft && <Decision key={draft.id} draft={draft} product={run.change.product} canRewrite={place.drafts.length === 1} actions={actions} contentUrl={contentUrl} />}
       {willRewrite(place) && run.status === 'Running' && <p className="working">The agent is working on a new draft.</p>}
       {failed && <p className="why">The agent could not write a draft that passes the checks, so a person has to. {failed}</p>}
-      {rule && <p className="note">The agent suggests this company rule: “{rule}” It would only count for other texts after a person confirms it. That is not part of this demo.</p>}
+      {rule && <p className="note">The agent suggests this company rule: “{rule}” It has no effect here. A rule would affect every later draft, so a person at the company has to confirm it. That belongs in a company’s internal tools, not in this demo. I tested it with scripts instead.</p>}
     </article>
   );
 }
@@ -174,7 +218,7 @@ function Text({ pieces, as: Mark, lang }: { pieces: Piece[]; as: 'del' | 'ins'; 
   return <p className="text" lang={lang}>{pieces.map((p, n) => (p.changed ? <Mark key={n}>{p.text}</Mark> : p.text))}</p>;
 }
 
-function Decision({ draft, product, canRewrite, actions }: { draft: Proposal; product: string; canRewrite: boolean; actions?: Actions }) {
+function Decision({ draft, product, canRewrite, actions, contentUrl }: { draft: Proposal; product: string; canRewrite: boolean; actions?: Actions; contentUrl: string | null }) {
   const [rejecting, setRejecting] = useState(false);
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
@@ -215,6 +259,7 @@ function Decision({ draft, product, canRewrite, actions }: { draft: Proposal; pr
         <div className="actions">
           <button type="button" className="button outline" disabled={busy} onClick={() => act(() => actions.undo(draft.id))}>Undo</button>
           <a href={`/products/${product}/`}>See it on the product page</a>
+          {contentUrl && <a href={contentUrl + draft.entryId} target="_blank" rel="noopener noreferrer">Open it in Contentful</a>}
           <span className="note">You cannot approve this draft again after undoing it.</span>
         </div>
       )}

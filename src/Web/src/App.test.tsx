@@ -183,6 +183,41 @@ it('explains a run that failed and can start it again', async () => {
   expect(called('POST /api/runs')[0]!.body).toMatchObject({ add: ['whey'] });
 });
 
+const ownerSession = { csrfToken: 'token', isOwner: true, contentUrl: 'https://app.contentful.com/spaces/s/environments/master/entries/' };
+
+it('tells the owner that approving is real, and can undo drafts of earlier runs', async () => {
+  const old = proposal('old', { status: 'Approved', field: 'title' });
+  resumed(waitingRun, [proposal('a'), old], {
+    'GET /api/visitor': () => [200, ownerSession],
+    'POST /api/proposals/a/approve': () => [200, proposal('a', { status: 'Approved' })],
+    'POST /api/proposals/old/undo': () => [200, { ...old, status: 'Undone' }],
+  });
+  render(<App />);
+  expect(await screen.findByText('You are signed in as the owner.')).toBeTruthy();
+  expect(screen.getByText(/saves a draft in the real Contentful, without publishing/)).toBeTruthy();
+  expect(screen.queryByText(/Nothing real is changed|Nothing you do here changes real content/)).toBeNull();
+
+  await userEvent.click(button('Approve'));
+  const card = screen.getByRole('article', { name: 'Product page: Garden vegetable soup, Text, English' });
+  expect((await within(card).findByRole<HTMLAnchorElement>('link', { name: 'Open it in Contentful' })).href).toBe(ownerSession.contentUrl + 'page');
+
+  await userEvent.click(button(/^Undo: Product page/));
+  await waitFor(() => expect(screen.queryByRole('heading', { name: 'Drafts from earlier runs' })).toBeNull());
+});
+
+it('stops when someone signed in in another tab, and never shows a visitor the owner texts', async () => {
+  serve({ 'GET /api/catalog': () => [200, { ...catalog, hasSignIn: true }], 'POST /api/visitor': () => [200, ownerSession] });
+  await (async () => {
+    render(<App />);
+    await userEvent.click(await screen.findByRole('button', { name: 'Sodium goes up' }));
+    await userEvent.click(button('Read the notice'));
+  })();
+  expect((await screen.findByRole('alert')).textContent).toContain('Please reload the page');
+  expect(called('POST /api/notices')).toHaveLength(0);
+  expect(screen.queryByText('You are signed in as the owner.')).toBeNull();
+  expect(screen.getByRole<HTMLAnchorElement>('link', { name: 'Owner sign-in' }).getAttribute('href')).toBe('/owner/sign-in');
+});
+
 it('says when the products are a saved copy', async () => {
   serve({ 'GET /api/catalog': () => [200, { ...catalog, isBackup: true }] });
   render(<App />);

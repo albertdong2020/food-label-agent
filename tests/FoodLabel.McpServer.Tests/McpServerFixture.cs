@@ -2,7 +2,9 @@ using System.Collections.Concurrent;
 using FoodLabel.Content;
 using FoodLabel.McpServer.Proposals;
 using FoodLabel.McpServer.Runs;
+using FoodLabel.McpServer.Visitors;
 using FoodLabel.Retrieval;
+using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
@@ -33,6 +35,8 @@ public sealed class McpServerFixture : WebApplicationFactory<Program>
     public (int Port, int McpPort)? PublicPorts { get; init; }
     /// <summary>App Service 会打开 .NET 自带的开关，由它先处理 X-Forwarded-For。</summary>
     public bool PlatformReadsAddress { get; init; }
+    /// <summary>线上可以登录，也有能写 Contentful 的 token。要和 PublicPorts 一起用。</summary>
+    public FakeMicrosoft? Microsoft { get; init; }
     public TestTime Time { get; } = new();
     public string ProposalFolder { get; init; } = Directory.CreateTempSubdirectory("proposals-").FullName;
 
@@ -40,7 +44,7 @@ public sealed class McpServerFixture : WebApplicationFactory<Program>
     {
         builder.UseSetting("Contentful:SpaceId", "space1");
         builder.UseSetting("Contentful:DeliveryToken", "secret-delivery-token");
-        builder.UseSetting("Contentful:ManagementToken", PublicPorts is null ? FakeManagementApi.Token : "");
+        builder.UseSetting("Contentful:ManagementToken", PublicPorts is null || Microsoft is not null ? FakeManagementApi.Token : "");
         builder.UseSetting("Approval:Key", PublicPorts is null ? ApprovalKey : "");
         if (PublicPorts is var (port, mcpPort))
         {
@@ -49,6 +53,12 @@ public sealed class McpServerFixture : WebApplicationFactory<Program>
             builder.UseSetting("Limits:Folder", Path.Combine(ProposalFolder, "usage"));
             builder.UseSetting("Site:Port", port.ToString());
             builder.UseSetting("Site:McpPort", mcpPort.ToString());
+            if (Microsoft is not null)
+            {
+                builder.UseSetting("Owner:TenantId", FakeMicrosoft.Tenant);
+                builder.UseSetting("Owner:ClientId", FakeMicrosoft.Client);
+                builder.UseSetting("Owner:ObjectId", FakeMicrosoft.Albert);
+            }
         }
         builder.UseSetting("Proposals:Folder", ProposalFolder);
         if (AgentUrl is not null) builder.UseSetting("Agent:Url", AgentUrl);
@@ -57,6 +67,7 @@ public sealed class McpServerFixture : WebApplicationFactory<Program>
         builder.ConfigureTestServices(services =>
         {
             services.AddSingleton<TimeProvider>(Time);
+            if (Microsoft is not null) services.PostConfigure<OpenIdConnectOptions>(OwnerSignIn.Scheme, Microsoft.Configure);
             if (AgentUrl is null) services.AddSingleton<IAgent>(Agent);
             services.AddHttpClient("contentful").ConfigurePrimaryHttpMessageHandler(() => Contentful);
             services.AddHttpClient("contentful-management").ConfigurePrimaryHttpMessageHandler(() => Management);
@@ -72,6 +83,14 @@ public sealed class McpServerFixture : WebApplicationFactory<Program>
     {
         var request = new HttpRequestMessage(HttpMethod.Post, $"/approvals/{id}/{action}");
         if (key is not null) request.Headers.Add(ApprovalEndpoints.KeyHeader, key);
+        return CreateClient().SendAsync(request);
+    }
+
+    /// <summary>旧的接口，线上不能有。</summary>
+    public Task<HttpResponseMessage> DecideOldAsync(string path)
+    {
+        var request = new HttpRequestMessage(HttpMethod.Post, path);
+        request.Headers.Add(ApprovalEndpoints.KeyHeader, ApprovalKey);
         return CreateClient().SendAsync(request);
     }
 

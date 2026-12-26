@@ -8,7 +8,9 @@ export type Category = 'Soup' | 'Cereal' | 'SnackBar' | 'Yogurt' | 'FrozenEntree
 export interface Product { id: string; sku: string; name: string; category: Category; serving: string; current: Amounts; ingredients: string[] | null }
 export interface Ingredient { id: string; english: string; french: string }
 export interface SampleNotice { id: string; title: string; text: string }
-export interface Catalog { products: Product[]; ingredients: Ingredient[]; notices: SampleNotice[]; entries: Record<string, string>; isBackup?: boolean }
+export interface Catalog { products: Product[]; ingredients: Ingredient[]; notices: SampleNotice[]; entries: Record<string, string>; isBackup?: boolean; hasSignIn?: boolean }
+/** `contentUrl` is only there for the owner, who writes to the real Contentful. Add an entry id to it. */
+export interface Session { csrfToken: string; isOwner: boolean; contentUrl: string | null }
 
 export type Locale = 'en-CA' | 'fr-CA';
 export type Localized<T> = Record<Locale, T>;
@@ -87,6 +89,7 @@ export class ApiError extends Error {
 }
 
 let csrfToken = '';
+let isOwner = false; // as the page shows it
 
 async function send(method: 'GET' | 'POST', path: string, body?: unknown): Promise<{ status: number; data: unknown }> {
   let response: Response;
@@ -113,16 +116,22 @@ export const getProduct = (id: string) => get<ProductView>(`/api/products/${enco
 
 /** Starts a session, or goes on with the one this browser already has. */
 async function startSession() {
-  csrfToken = (await post<{ csrfToken: string }>('/api/visitor')).csrfToken;
+  const session = await post<Session>('/api/visitor');
+  // Signed in or out in another tab: this page would say the wrong thing about where approved texts go.
+  if (!!session.isOwner !== isOwner) throw new ApiError('You signed in or out in the meantime. Please reload the page.', 409);
+  csrfToken = session.csrfToken;
 }
 
-/** False if this browser has no session, so there is nothing to go back to. */
-export async function resumeSession() {
+/** Null if this browser has no session, so there is nothing to go back to. */
+export async function resumeSession(): Promise<Session | null> {
+  isOwner = false;
   try {
-    csrfToken = (await get<{ csrfToken: string }>('/api/visitor')).csrfToken;
-    return true;
+    const session = await get<Session>('/api/visitor');
+    csrfToken = session.csrfToken;
+    isOwner = !!session.isOwner;
+    return session;
   } catch (error) {
-    if (error instanceof ApiError && error.sessionEnded) return false;
+    if (error instanceof ApiError && error.sessionEnded) return null;
     throw error;
   }
 }
@@ -138,6 +147,10 @@ export async function startRun(request: RunRequest) {
   const { status, data } = await send('POST', '/api/runs', request);
   return { run: data as Run, isNew: status === 202 };
 }
+
+/** The server forgets the owner when the session ends. What follows is a visitor. */
+export const forgetOwner = () => { isOwner = false; };
+export const signOut = () => post<null>('/api/owner/sign-out');
 
 export const getRuns = () => get<Run[]>('/api/runs');
 export const getRun = (id: string) => get<Run>(`/api/runs/${id}`);

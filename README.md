@@ -45,13 +45,14 @@ flowchart LR
 ## How it stays safe
 
 - **The agent cannot approve.** Approval needs a credential that sits in the visitor's browser and is never given to the agent. The agent can only suggest.
-- **Visitors never touch the real content.** Approved changes go to a private copy in memory, which is deleted after two hours. The public site has no token that can write to Contentful.
+- **Visitors never touch the real content.** Approved changes go to a private copy in memory, which is deleted after two hours. The code that serves visitors has no client that can write to Contentful.
+- **Only I can change the real content.** After I sign in with my Microsoft account, approving saves a draft in Contentful. Nothing is published, and I can undo it. The server checks the account itself on sign-in, and the session on every request.
 - **Nothing runs until a person confirms the change.** Code builds the change from the form, so the words of a notice never reach the main agent.
 - **Drafts are limited.** Code rejects a draft that adds a link or too many new words.
 - **Costs are limited** for each run, each visitor and each day, and a monthly budget stops the site.
 - **No keys for Azure OpenAI.** Both programs sign in with a managed identity.
 
-What this does not cover: if the Python container itself were taken over, it could change the files of the .NET program. The two share one Web App. The agent has no tool that reads or writes files.
+What this does not cover: if the Python container itself were taken over, it could change the files of the .NET program and get the token that writes to Contentful. The two share one Web App. The agent has no tool that reads or writes files.
 
 ## Results
 
@@ -77,6 +78,7 @@ The cases are in [data](data), the results in [eval](eval), and the reasons behi
 ## Known limits
 
 - It covers a few rules only: the front-of-package symbol, some nutrient claims, and allergen declarations. It does not check a whole label.
+- The agent can suggest a lasting company rule from the reason for a rejection, but the page has no way to confirm one. A rule would affect every later draft, so a person has to decide, and that belongs in a company's internal tools. I tested this part with scripts.
 - No native French speaker has checked the French texts. One draft had a grammar mistake that the code could not see.
 - When only calcium goes down, the agent does not check claims such as "source of calcium".
 - The content filter of Azure OpenAI sometimes blocks an ordinary sentence, which stops the run.

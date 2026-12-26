@@ -7,10 +7,11 @@ namespace FoodLabel.McpServer.Visitors;
 /// <param name="Id">编号，在 cookie 里。只知道编号不能批准任何东西。agent 用的是运行的编号，见 RunService。</param>
 /// <param name="CredentialHash">批准凭证的 hash。凭证本身只在访客浏览器的 cookie 里，server 不留原文，也从不交给 agent。</param>
 /// <param name="CsrfToken">防伪 token。别的网站能让浏览器发请求，但读不到它。</param>
-public sealed record Visitor(Guid Id, byte[] CredentialHash, string CsrfToken, DateTimeOffset ExpiresAt, Workspace Workspace);
+/// <param name="IsOwner">true：Albert 登录了，Workspace 会写真正的 Contentful。</param>
+public sealed record Visitor(Guid Id, byte[] CredentialHash, string CsrfToken, DateTimeOffset ExpiresAt, Workspace Workspace, bool IsOwner = false);
 
 /// <summary>现在有哪些访客。只放在内存里，2 小时后删除；server 重启就没有了。</summary>
-public sealed class VisitorRegistry(Func<Workspace> newWorkspace, TimeProvider time)
+public sealed class VisitorRegistry(Func<Workspace> newWorkspace, TimeProvider time, bool isOwner = false)
 {
     public static readonly TimeSpan Lifetime = TimeSpan.FromHours(2);
     public const int MaxVisitors = 500;
@@ -29,7 +30,7 @@ public sealed class VisitorRegistry(Func<Workspace> newWorkspace, TimeProvider t
             if (_all.Count >= MaxVisitors) return null;
 
             var secret = RandomText();
-            var visitor = new Visitor(Guid.NewGuid(), Hash(secret), RandomText(), time.GetUtcNow() + Lifetime, newWorkspace());
+            var visitor = new Visitor(Guid.NewGuid(), Hash(secret), RandomText(), time.GetUtcNow() + Lifetime, newWorkspace(), isOwner);
             _all[visitor.Id] = visitor;
             return (visitor, $"{visitor.Id:N}.{secret}");
         }
@@ -44,6 +45,8 @@ public sealed class VisitorRegistry(Func<Workspace> newWorkspace, TimeProvider t
         if (cookie?.Split('.') is not [var id, var secret] || !Guid.TryParseExact(id, "N", out var guid) || Find(guid) is not { } visitor) return null;
         return CryptographicOperations.FixedTimeEquals(Hash(secret), visitor.CredentialHash) ? visitor : null;
     }
+
+    public void Remove(Guid id) => _all.TryRemove(id, out _);
 
     public void RemoveExpired()
     {

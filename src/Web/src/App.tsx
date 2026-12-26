@@ -7,7 +7,7 @@ import { Footer, Header } from './Frame';
 import { NoticeStep } from './NoticeStep';
 import { loadRecordedRun, type RecordedRun } from './recording';
 import { Recorded } from './Recorded';
-import { Review, type Actions } from './Review';
+import { EarlierDrafts, Review, type Actions } from './Review';
 import { Steps } from './Steps';
 
 const POLL_MS = 1000;
@@ -22,6 +22,14 @@ const savedRequest = {
   load: (id: string): RunRequest | null => { try { return JSON.parse(sessionStorage.getItem(savedRequest.key(id)) ?? 'null') as RunRequest | null; } catch { return null; } },
 };
 
+/** What the sign-in brought back in the address, which is then removed. */
+function takeSignInResult() {
+  const result = new URLSearchParams(location.search).get('sign-in');
+  if (result) history.replaceState(null, '', location.pathname);
+  return result === 'not-owner' ? 'You signed in, but only the owner can write to the real content. You can use the demo as a visitor.'
+    : result ? 'The sign-in did not work. Please try again.' : null;
+}
+
 export function App() {
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [loadProblem, setLoadProblem] = useState<string | null>(null);
@@ -35,13 +43,17 @@ export function App() {
   const [problem, setProblem] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const [ended, setEnded] = useState<string | null>(null); // why the session is over
+  const [contentUrl, setContentUrl] = useState<string | null>(null); // only for the owner, who writes to the real Contentful
+  const [signIn] = useState(takeSignInResult);
   const [goTo, setGoTo] = useState<string | null>(null); // the heading that gets the focus when it is there
 
   const load = useCallback(async () => {
     setLoadProblem(null);
     try {
       setCatalog(await api.getCatalog());
-      if (!(await api.resumeSession())) return;
+      const session = await api.resumeSession();
+      if (!session) return;
+      setContentUrl(session.isOwner ? session.contentUrl : null);
       const [runs, all] = await Promise.all([api.getRuns(), api.getProposals()]);
       runs.sort(newestFirst);
       const current = runs.find(isOpen) ?? runs[0] ?? null;
@@ -185,6 +197,8 @@ export function App() {
 
   const restart = () => {
     setEnded(null);
+    setContentUrl(null);
+    api.forgetOwner();
     setRun(null);
     setOthers([]);
     setProposals([]);
@@ -224,12 +238,19 @@ export function App() {
             <button type="button" className="button accent" onClick={tryIt}>Try it with a notice</button>
             {loadRecordedRun && <button type="button" className="button on-dark" onClick={() => void showRecording()}>See a recorded run</button>}
           </div>
-          <p className="small-print">The products are fictional. Nothing you do here changes real content.</p>
+          <p className="small-print">The products are fictional. {contentUrl ? 'You are the owner, so what you approve is written to Contentful.' : 'Nothing you do here changes real content.'}</p>
         </div>
       </div>
 
       <main id="main" className="wrap">
         {catalog?.isBackup && !recording && <p role="status" className="banner">The content system cannot be reached right now, so you see a saved copy of the products.</p>}
+        {contentUrl && !ended && !recording && (
+          <div className="banner actions">
+            <p><strong>You are signed in as the owner.</strong> Approving saves a draft in the real Contentful. Nothing is published.</p>
+            <button type="button" className="button outline" disabled={busy} onClick={() => void attempt(async () => { await api.signOut(); location.reload(); })}>Sign out</button>
+          </div>
+        )}
+        {signIn && !contentUrl && <p role="alert" className="banner">{signIn}</p>}
         {loadProblem && (
           <div className="step stack">
             <p role="alert" className="message">{loadProblem}</p>
@@ -239,7 +260,7 @@ export function App() {
 
         {recording ? <Recorded recording={recording} /> : ended ? (
           <div className="step stack">
-            <p role="alert" className="message">{ended} A session lasts two hours and also ends when the site restarts. Drafts you approved were only in that session.</p>
+            <p role="alert" className="message">{ended} A session lasts two hours and also ends when the site restarts. {contentUrl ? 'Drafts you approved are still in Contentful. Sign in again to undo them.' : 'Drafts you approved were only in that session.'}</p>
             <button type="button" className="button primary" onClick={restart}>Start again</button>
           </div>
         ) : catalog && (run ? (
@@ -261,7 +282,7 @@ export function App() {
             )}
             {/* While waiting, Review shows the problem next to its button. */}
             {problem && run.status !== 'Waiting' && <p role="alert" className="message">{problem}</p>}
-            <Review run={run} proposals={proposals} entries={catalog.entries} actions={actions} busy={busy} problem={problem} />
+            <Review run={run} proposals={proposals} entries={catalog.entries} actions={actions} busy={busy} problem={problem} contentUrl={contentUrl} />
           </>
         ) : (
           <>
@@ -284,8 +305,9 @@ export function App() {
             {change && <ChangeForm change={change} catalog={catalog} busy={busy} problem={problem} onChange={setChange} onRun={() => void start(toRequest(change))} />}
           </>
         ))}
+        {contentUrl && catalog && !ended && !recording && <EarlierDrafts drafts={proposals.filter((p) => !run?.proposals.includes(p.id))} entries={catalog.entries} contentUrl={contentUrl} undo={actions.undo} />}
       </main>
-      <Footer />
+      <Footer signIn={!!catalog?.hasSignIn && !contentUrl} />
     </>
   );
 }

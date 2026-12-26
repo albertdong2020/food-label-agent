@@ -41,15 +41,18 @@ if (-not $Public) {
     if ($ip -notmatch '^\d+\.\d+\.\d+\.\d+$') { throw "没有查到公网 IPv4：$ip" }
 }
 
-# Contentful 的设置和本机开发用的相同。只取编号和只读的 token；能写入的 token 不上传。
+# Contentful 的编号和只读的 token，和本机开发用的相同。Online 开头的由 owner.ps1 存下，没有就不能登录，也不能写入。
 $secrets = @{}
 foreach ($line in dotnet user-secrets list --project (Join-Path $root 'src/FoodLabel.McpServer')) {
-    if ($line -match '^(Contentful:(?:SpaceId|DeliveryToken)) = (.+)$') { $secrets[$Matches[1]] = $Matches[2] }
+    if ($line -match '^(Contentful:(?:SpaceId|DeliveryToken)|Online:(?:ClientId|ObjectId|ManagementToken)) = (.+)$') { $secrets[$Matches[1]] = $Matches[2] }
 }
-if ($secrets.Count -ne 2) { throw '本机的 user-secrets 里没有 Contentful:SpaceId 和 Contentful:DeliveryToken' }
+if (-not $secrets['Contentful:SpaceId'] -or -not $secrets['Contentful:DeliveryToken']) { throw '本机的 user-secrets 里没有 Contentful:SpaceId 和 Contentful:DeliveryToken' }
 
 Write-Host "订阅：$subscription"
 Write-Host "网站：https://$SiteName.azurewebsites.net，$(if ($Public) { '所有人都能打开' } else { "只有 $ip 能打开" })"
+$online = @($secrets.Keys | Where-Object { $_ -like 'Online:*' }).Count
+if ($online -notin 0, 3) { throw '登录的设置不完整，请重新运行 .\infra\owner.ps1' }
+Write-Host "登录和写入 Contentful：$(if ($online) { '有，只限你的账号' } else { '没有（要的话先运行 owner.ps1）' })"
 Write-Host "预算邮件寄到：$email"
 
 # 放在临时文件里，不放在命令行上：命令行别的程序看得到。
@@ -57,6 +60,8 @@ $file = Join-Path ([IO.Path]::GetTempPath()) "food-label-$([Guid]::NewGuid().ToS
 $values = @{
     location = $location; resourceGroupName = $ResourceGroup; planName = $PlanName; siteName = $SiteName; image = "ghcr.io/${ImageName}:$tag"; allowedIp = $ip
     contentfulSpaceId = $secrets['Contentful:SpaceId']; contentfulDeliveryToken = $(if ($Preview) { 'hidden-in-preview' } else { $secrets['Contentful:DeliveryToken'] })
+    ownerClientId = "$($secrets['Online:ClientId'])"; ownerObjectId = "$($secrets['Online:ObjectId'])"
+    contentfulManagementToken = $(if ($Preview -and $online) { 'hidden-in-preview' } else { "$($secrets['Online:ManagementToken'])" })
     openAiName = $OpenAiName; openAiResourceGroupName = $openAiGroup; email = $email
 }
 $parameters = @{}

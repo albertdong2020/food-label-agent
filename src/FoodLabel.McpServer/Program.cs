@@ -21,6 +21,9 @@ using ModelContextProtocol;
 var builder = WebApplication.CreateBuilder(args);
 
 var site = builder.Configuration.GetSection("Site").Get<SiteOptions>() ?? new();
+var owner = builder.Configuration.GetSection("Owner").Get<OwnerOptions>() ?? new();
+var hasOwner = site.Public && owner.ClientId != "";
+if (hasOwner && (owner.TenantId == "" || owner.ObjectId == "")) throw new InvalidOperationException("缺少 Owner:TenantId 或 Owner:ObjectId");
 if (site.Public)
     builder.WebHost.ConfigureKestrel(o =>
     {
@@ -30,7 +33,7 @@ if (site.Public)
 
 // 缺少设置时启动就报错，不等到第一次调用。
 builder.Services.AddOptions<ContentfulOptions>().BindConfiguration("Contentful").ValidateDataAnnotations()
-    .Validate(o => site.Public || o.ManagementToken != "", "缺少 Contentful:ManagementToken").ValidateOnStart();
+    .Validate(o => site.Public && !hasOwner || o.ManagementToken != "", "缺少 Contentful:ManagementToken").ValidateOnStart();
 if (!site.Public) builder.Services.AddOptions<ApprovalOptions>().BindConfiguration("Approval").ValidateDataAnnotations().ValidateOnStart();
 builder.Services.AddOptions<LimitOptions>().BindConfiguration("Limits").ValidateDataAnnotations()
     .Validate(o => !site.Public || o.Folder != "", "缺少 Limits:Folder").ValidateOnStart();
@@ -71,16 +74,29 @@ builder.Services.AddSingleton<IAgent, HttpAgent>();
 builder.Services.AddSingleton<RunService>();
 builder.Services.AddSingleton(s => new IngredientCatalog(s.GetRequiredService<RepositoryFiles>().Ingredients));
 
-// Albert 的那一份。整个程序只有这里建立能写入的 client，线上不建立。
-if (!site.Public)
+// Albert 的那一份。线上要登录才能用，而且不登记成 MainWorkspace：否则没带运行编号的工具调用也会用到它。
+if (!site.Public) builder.Services.AddSingleton(s => new MainWorkspace(NewMainWorkspace(s)));
+if (hasOwner)
+{
+    builder.Services.AddOwnerSignIn(owner);
     builder.Services.AddSingleton(s =>
     {
         var options = s.GetRequiredService<IOptions<ContentfulOptions>>().Value;
-        var client = new ContentfulClient(s.GetRequiredService<IHttpClientFactory>().CreateClient("contentful-management"),
-            options.SpaceId, options.Environment, options.ManagementToken);
-        return new MainWorkspace(NewWorkspace(s, new ContentfulEntryStore(client),
-            new FileRecords<Proposal>(ProposalFolder(s)), new FileRecords<CompanyRule>(Path.Combine(ProposalFolder(s), "company-rules"))));
+        var workspace = NewMainWorkspace(s);
+        return new OwnerSessions(new VisitorRegistry(() => workspace, s.GetRequiredService<TimeProvider>(), isOwner: true), workspace,
+            $"https://app.contentful.com/spaces/{options.SpaceId}/environments/{options.Environment}/entries/");
     });
+}
+
+// 整个程序只有这里建立能写入的 client。
+static Workspace NewMainWorkspace(IServiceProvider s)
+{
+    var options = s.GetRequiredService<IOptions<ContentfulOptions>>().Value;
+    var client = new ContentfulClient(s.GetRequiredService<IHttpClientFactory>().CreateClient("contentful-management"),
+        options.SpaceId, options.Environment, options.ManagementToken);
+    return NewWorkspace(s, new ContentfulEntryStore(client),
+        new FileRecords<Proposal>(ProposalFolder(s)), new FileRecords<CompanyRule>(Path.Combine(ProposalFolder(s), "company-rules")));
+}
 
 static Workspace NewWorkspace(IServiceProvider s, IEntryStore entries, MemoryRecords<Proposal> proposals, MemoryRecords<CompanyRule> rules)
 {
@@ -135,7 +151,7 @@ if (site.Public)
     // App Service 会打开 .NET 自带的开关，做的是同一件事。那时不能再做一次，否则取到的是倒数第二个，也就是对方编的。
     if (!app.Configuration.GetValue<bool>("FORWARDEDHEADERS_ENABLED"))
     {
-        var forwarded = new ForwardedHeadersOptions { ForwardedHeaders = ForwardedHeaders.XForwardedFor, ForwardLimit = 1 };
+        var forwarded = new ForwardedHeadersOptions { ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto, ForwardLimit = 1 };
         forwarded.KnownIPNetworks.Clear();
         forwarded.KnownProxies.Clear();
         app.UseForwardedHeaders(forwarded);
@@ -150,6 +166,12 @@ if (site.Public)
     });
 }
 app.UsePages();
+if (hasOwner)
+{
+    app.UseAuthentication(); // 要在上面处理完请求头以后，否则登录后返回的网址会是 http
+    app.MapOwnerSignIn();
+    await app.Services.GetRequiredService<OwnerSessions>().CancelOldAsync();
+}
 app.MapMcp("/mcp");
 // 下面都是给人用的，不是 MCP 工具，agent 在工具列表里看不到。
 app.MapVisitors();

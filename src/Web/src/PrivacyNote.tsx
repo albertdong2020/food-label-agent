@@ -24,6 +24,7 @@ export function PrivacyNote() {
         <p>
           When you have a notice read or start a run, the site sets one cookie. It only connects your browser with your own runs and ends
           after two hours. Your browser also keeps the change you confirmed until you close the tab, so that you can run it again.
+          The owner sign-in is only for me and sets cookies of its own.
         </p>
         <h2>Your IP address</h2>
         <p>The server uses your IP address to limit how often one visitor can start the agent. It keeps the address in memory for about ten minutes and does not write it to its own logs.</p>

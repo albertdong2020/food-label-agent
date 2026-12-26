@@ -8,7 +8,8 @@ using FoodLabel.McpServer.Runs;
 namespace FoodLabel.McpServer.Visitors;
 
 /// <param name="CsrfToken">页面每次改数据时，要放在 X-Csrf-Token 请求头里。</param>
-public sealed record VisitorSession(string CsrfToken, DateTimeOffset ExpiresAt);
+/// <param name="ContentUrl">Albert 登录时才有：Contentful 里条目的网址，后面加上条目的编号。</param>
+public sealed record VisitorSession(string CsrfToken, DateTimeOffset ExpiresAt, bool IsOwner, string? ContentUrl);
 
 /// <summary>给演示页面用的接口。访客只能看到和处理自己的建议。</summary>
 public static class VisitorEndpoints
@@ -24,7 +25,9 @@ public static class VisitorEndpoints
 
         api.MapPost("/visitor", (HttpContext http, VisitorRegistry visitors, UsageLimiter limiter) =>
         {
-            if (visitors.Authenticate(http.Request.Cookies[CookieName]) is { } existing) return Results.Ok(ToSession(existing));
+            if (Authenticate(http) is { } existing) return Results.Ok(ToSession(http, existing));
+            RemoveOwnerCookie(http); // 登录已经过期，接着当访客
+            if (Authenticate(http, ignoreOwner: true) is { } earlier) return Results.Ok(ToSession(http, earlier));
             if (limiter.TryAddVisitor(http.Connection.RemoteIpAddress) is { } wait)
             {
                 SetRetryAfter(http, wait);
@@ -33,15 +36,18 @@ public static class VisitorEndpoints
             if (visitors.Create() is not var (visitor, cookie))
                 return Problem("Too many visitors are using the demo right now. Please try again later.", StatusCodes.Status503ServiceUnavailable);
 
-            http.Response.Cookies.Append(CookieName, cookie, new CookieOptions
-            {
-                HttpOnly = true, Secure = true, SameSite = SameSiteMode.Strict, Path = "/", MaxAge = VisitorRegistry.Lifetime, IsEssential = true
-            });
-            return Results.Ok(ToSession(visitor));
+            http.Response.Cookies.Append(CookieName, cookie, CookieOptions(VisitorRegistry.Lifetime));
+            return Results.Ok(ToSession(http, visitor));
         });
 
         var own = api.MapGroup("").AddEndpointFilter(RequireCredential);
-        own.MapGet("/visitor", (HttpContext http) => ToSession(Visitor(http)));
+        own.MapGet("/visitor", (HttpContext http) => ToSession(http, Visitor(http)));
+        own.MapPost("/owner/sign-out", (HttpContext http) =>
+        {
+            if (Visitor(http) is { IsOwner: true } owner) http.RequestServices.GetRequiredService<OwnerSessions>().Sessions.Remove(owner.Id);
+            RemoveOwnerCookie(http);
+            return Results.Ok();
+        });
 
         own.MapRuns();
         own.MapNotices();
@@ -72,8 +78,11 @@ public static class VisitorEndpoints
     private static async ValueTask<object?> RequireCredential(EndpointFilterInvocationContext context, EndpointFilterDelegate next)
     {
         var http = context.HttpContext;
-        if (http.RequestServices.GetRequiredService<VisitorRegistry>().Authenticate(http.Request.Cookies[CookieName]) is not { } visitor)
+        if (Authenticate(http) is not { } visitor)
+        {
+            RemoveOwnerCookie(http);
             return Problem("Your session has ended. Please start again.", StatusCodes.Status401Unauthorized);
+        }
         if (!HttpMethods.IsGet(http.Request.Method) && !IsSame(http.Request.Headers[CsrfHeader].ToString(), visitor.CsrfToken))
             return Problem("This request could not be verified. Please reload the page.", StatusCodes.Status403Forbidden);
 
@@ -81,9 +90,27 @@ public static class VisitorEndpoints
         return await next(context);
     }
 
+    /// <summary>
+    /// 这个请求是谁发的。带着登录的 cookie，就只能是 Albert：过期或者不对，返回 null，绝不悄悄换成访客，
+    /// 否则他以为写进了真正的 Contentful，其实没有。
+    /// </summary>
+    internal static Visitor? Authenticate(HttpContext http, bool ignoreOwner = false) =>
+        !ignoreOwner && http.Request.Cookies.TryGetValue(OwnerSignIn.CookieName, out var cookie)
+            ? http.RequestServices.GetService<OwnerSessions>()?.Sessions.Authenticate(cookie)
+            : http.RequestServices.GetRequiredService<VisitorRegistry>().Authenticate(http.Request.Cookies[CookieName]);
+
+    internal static CookieOptions CookieOptions(TimeSpan? maxAge) =>
+        new() { HttpOnly = true, Secure = true, SameSite = SameSiteMode.Strict, Path = "/", MaxAge = maxAge, IsEssential = true };
+
+    private static void RemoveOwnerCookie(HttpContext http)
+    {
+        if (http.Request.Cookies.ContainsKey(OwnerSignIn.CookieName)) http.Response.Cookies.Delete(OwnerSignIn.CookieName, CookieOptions(null));
+    }
+
     internal static Visitor Visitor(HttpContext http) => (Visitor)http.Items[typeof(Visitor)]!;
 
-    private static VisitorSession ToSession(Visitor visitor) => new(visitor.CsrfToken, visitor.ExpiresAt);
+    private static VisitorSession ToSession(HttpContext http, Visitor visitor) => new(visitor.CsrfToken, visitor.ExpiresAt, visitor.IsOwner,
+        visitor.IsOwner ? http.RequestServices.GetRequiredService<OwnerSessions>().ContentUrl : null);
 
     private static bool IsSame(string given, string expected) =>
         CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(given), Encoding.UTF8.GetBytes(expected));

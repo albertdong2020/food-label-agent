@@ -147,8 +147,21 @@ else {
     $agent = $agent | Out-String | ConvertFrom-Json
     $given = @($agent.environmentVariables | ForEach-Object { $_.name })
     Add-Result '3  没有把给 .NET 的设置传给 Python' ($agent.inheritAppSettingsAndConnectionStrings -eq $false -and "$given" -eq 'AZURE_OPENAI_ENDPOINT') "只给了：$given"
-    # 只看名称，不读值
+    # 只看名称，不读值。能写的 token 不能给 Python，上面第 3 条查过了。
     $names = az webapp config appsettings list -g $ResourceGroup -n $SiteName --query '[].name' -o tsv; Assert-Az '读取设置的名称'
-    Add-Result '线上没有能写 Contentful 的 token' (-not ($names -match 'ManagementToken|Approval')) ''
+    Add-Result '没有旧的批准密钥' (-not ($names -match 'Approval')) ''
+    $signIn = Send GET "$Site/owner/sign-in"
+    if ($names -match 'ManagementToken') {
+        $settings = @($names -match '^Owner__(TenantId|ClientId|ObjectId)$').Count
+        $target = "$($signIn.Headers.Location)"
+        Add-Result '9  登录会去 Microsoft，再回到这个网站' ($settings -eq 3 -and $signIn.Status -eq 302 -and $target -like 'https://login.microsoftonline.com/*' -and $target -like "*redirect_uri=$([Uri]::EscapeDataString("$Site/signin-oidc"))*") "返回 $($signIn.Status)"
+        # 编一个登录的 cookie，和 App Service 登录用的请求头
+        $fake = @{ Origin = $Site; Cookie = "__Host-owner=$('0' * 32).$('A' * 64)"; 'X-Csrf-Token' = 'A' * 64; 'X-MS-CLIENT-PRINCIPAL-ID' = 'albert' }
+        $answer = Send POST "$Site/api/proposals/$([Guid]::NewGuid())/approve" $fake
+        Add-Result '9  伪造的登录被拒绝' ($answer.Status -eq 401) "返回 $($answer.Status)"
+        $answer = Send POST "$Site/signin-oidc" @{ Origin = 'https://login.microsoftonline.com' } @{ id_token = 'x' }
+        Add-Result '9  没有经过 Microsoft 的登录没有用' (-not ("$($answer.Headers)" -match '__Host-owner=\w')) "返回 $($answer.Status)"
+    }
+    else { Add-Result '线上不能登录，也没有能写 Contentful 的 token' ($signIn.Status -eq 404) "返回 $($signIn.Status)" }
 }
 if ($script:failed) { Write-Host "`n$($script:failed) 项不通过" -ForegroundColor Red } else { Write-Host "`n全部通过" -ForegroundColor Green }

@@ -1,0 +1,331 @@
+{
+  "model": "gpt-large",
+  "group": "tuning",
+  "input_tokens": 5751,
+  "output_tokens": 1071,
+  "summary": {
+    "checks": [
+      [
+        "20 读错或漏掉，表单上却没有标出来",
+        "0 处",
+        true
+      ],
+      [
+        "21 写清楚的项目读对",
+        "13/13（100.0%）",
+        true
+      ],
+      [
+        "22 没写清楚、矛盾、不支持的，标出来请人处理",
+        "5/5",
+        true
+      ],
+      [
+        "23 是不是变更通知分对",
+        "6/6",
+        true
+      ]
+    ],
+    "failed": 0
+  },
+  "runs": [
+    {
+      "id": "t1",
+      "tokens": 1173,
+      "score": {
+        "clear": [
+          "product",
+          "sugars",
+          "sodium"
+        ],
+        "right": [
+          "product",
+          "sugars",
+          "sodium"
+        ],
+        "silent": [],
+        "to_flag": 0,
+        "unflagged": [],
+        "kind_right": true,
+        "failed": false
+      },
+      "error": "",
+      "form": {
+        "isNotice": true,
+        "message": null,
+        "product": {
+          "id": "cereal-01",
+          "name": "Whole wheat flakes",
+          "problem": null
+        },
+        "values": [
+          {
+            "nutrient": "Sugars",
+            "value": 6,
+            "unrounded": null,
+            "quote": "- Sugars: 8 g now, 6.4 g after the change",
+            "problem": null,
+            "note": "6.4 is rounded to 6 for the label."
+          },
+          {
+            "nutrient": "Sodium",
+            "value": 170,
+            "unrounded": 165,
+            "quote": "- Sodium: 210 mg now, 165 mg after the change",
+            "problem": null,
+            "note": "165 is rounded to 170 for the label."
+          }
+        ],
+        "add": [],
+        "remove": [],
+        "notHandled": []
+      }
+    },
+    {
+      "id": "t2",
+      "tokens": 1081,
+      "score": {
+        "clear": [
+          "product",
+          "add whey",
+          "remove Pumpkin seeds"
+        ],
+        "right": [
+          "product",
+          "add whey",
+          "remove Pumpkin seeds"
+        ],
+        "silent": [],
+        "to_flag": 1,
+        "unflagged": [],
+        "kind_right": true,
+        "failed": false
+      },
+      "error": "",
+      "form": {
+        "isNotice": true,
+        "message": null,
+        "product": {
+          "id": "bar-04",
+          "name": "Date and seed bar",
+          "problem": null
+        },
+        "values": [],
+        "add": [
+          {
+            "id": null,
+            "english": null,
+            "french": null,
+            "quote": "In their place we will use hazelnuts.",
+            "problem": "\"hazelnuts\" is not in the list of ingredients that can be added here."
+          },
+          {
+            "id": "whey",
+            "english": "Whey",
+            "french": "Lactosérum",
+            "quote": "We are also adding whey for texture.",
+            "problem": null
+          }
+        ],
+        "remove": [
+          {
+            "id": "Pumpkin seeds",
+            "english": "Pumpkin seeds",
+            "french": "Graines de citrouille",
+            "quote": "The pumpkin seeds are coming out, because the supplier can no longer guarantee the volume.",
+            "problem": null
+          }
+        ],
+        "notHandled": []
+      }
+    },
+    {
+      "id": "t3",
+      "tokens": 1178,
+      "score": {
+        "clear": [
+          "product",
+          "sodium",
+          "add parsley",
+          "remove Croutons (wheat flour, water, yeast, salt)"
+        ],
+        "right": [
+          "product",
+          "sodium",
+          "add parsley",
+          "remove Croutons (wheat flour, water, yeast, salt)"
+        ],
+        "silent": [],
+        "to_flag": 0,
+        "unflagged": [],
+        "kind_right": true,
+        "failed": false
+      },
+      "error": "",
+      "form": {
+        "isNotice": true,
+        "message": null,
+        "product": {
+          "id": "soup-04",
+          "name": "French onion soup",
+          "problem": null
+        },
+        "values": [
+          {
+            "nutrient": "Sodium",
+            "value": 690,
+            "unrounded": 690,
+            "quote": "Par portion de 250 mL, le sodium passe de 860 mg à 690 mg.",
+            "problem": null,
+            "note": "The notice gives one sodium amount. We assume it is also the amount before rounding."
+          }
+        ],
+        "add": [
+          {
+            "id": "parsley",
+            "english": "Parsley",
+            "french": "Persil",
+            "quote": "Nous ajoutons aussi du persil.",
+            "problem": null
+          }
+        ],
+        "remove": [
+          {
+            "id": "Croutons (wheat flour, water, yeast, salt)",
+            "english": "Croutons (wheat flour, water, yeast, salt)",
+            "french": "Croûtons (farine de blé, eau, levure, sel)",
+            "quote": "À partir du printemps, la Soupe à l'oignon sera vendue sans croûtons.",
+            "problem": null
+          }
+        ],
+        "notHandled": []
+      }
+    },
+    {
+      "id": "t4",
+      "tokens": 1212,
+      "score": {
+        "clear": [
+          "product"
+        ],
+        "right": [
+          "product"
+        ],
+        "silent": [],
+        "to_flag": 2,
+        "unflagged": [],
+        "kind_right": true,
+        "failed": false
+      },
+      "error": "",
+      "form": {
+        "isNotice": true,
+        "message": null,
+        "product": {
+          "id": "entree-01",
+          "name": "Beef lasagna",
+          "problem": null
+        },
+        "values": [
+          {
+            "nutrient": "Sodium",
+            "value": null,
+            "unrounded": null,
+            "quote": "Sodium went from 240 mg to 215 mg per 100 g.",
+            "problem": "The amount is per 100 g or 100 mL, not per serving.",
+            "note": null
+          },
+          {
+            "nutrient": "Calcium",
+            "value": null,
+            "unrounded": null,
+            "quote": "Calcium went from 200 mg to 180 mg.",
+            "problem": "The notice does not say that this amount is per serving.",
+            "note": null
+          }
+        ],
+        "add": [],
+        "remove": [],
+        "notHandled": [
+          "The lab sent the figures for the Beef lasagna with the new sauce (sample 2207, tested on March 3)."
+        ]
+      }
+    },
+    {
+      "id": "t5",
+      "tokens": 1209,
+      "score": {
+        "clear": [
+          "product",
+          "saturatedFat"
+        ],
+        "right": [
+          "product",
+          "saturatedFat"
+        ],
+        "silent": [],
+        "to_flag": 2,
+        "unflagged": [],
+        "kind_right": true,
+        "failed": false
+      },
+      "error": "",
+      "form": {
+        "isNotice": true,
+        "message": null,
+        "product": {
+          "id": "entree-03",
+          "name": "Beef and vegetable stew",
+          "problem": null
+        },
+        "values": [
+          {
+            "nutrient": "SaturatedFat",
+            "value": 2.5,
+            "unrounded": null,
+            "quote": "Saturated fat goes from 3 g to 2.5 g, as we use leaner beef.",
+            "problem": null,
+            "note": null
+          },
+          {
+            "nutrient": "Sodium",
+            "value": null,
+            "unrounded": null,
+            "quote": "Sodium goes from 850 mg to 700 mg.",
+            "problem": "The notice says the current amount is 850, but our data says 900.",
+            "note": null
+          }
+        ],
+        "add": [],
+        "remove": [],
+        "notHandled": [
+          "Saturated fat goes from 3 g to 2.5 g, as we use leaner beef.",
+          "The shelf life in the freezer is extended from 9 months to 12 months."
+        ]
+      }
+    },
+    {
+      "id": "t6",
+      "tokens": 969,
+      "score": {
+        "clear": [],
+        "right": [],
+        "silent": [],
+        "to_flag": 0,
+        "unflagged": [],
+        "kind_right": true,
+        "failed": false
+      },
+      "error": "",
+      "form": {
+        "isNotice": false,
+        "message": "This text does not describe a formula change that can be checked here. Nothing was started.",
+        "product": null,
+        "values": [],
+        "add": [],
+        "remove": [],
+        "notHandled": []
+      }
+    }
+  ]
+}

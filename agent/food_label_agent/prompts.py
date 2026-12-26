@@ -68,6 +68,6 @@ NOTICE = """The data holds one message, in English or French. It may be a notice
 1. products: the products that change. Use the words of the message, even if they are vague. Leave out products that are only mentioned. If no product is named, return an empty list.
 2. values: every statement of a new amount of saturated fat, trans fat, sugars, sodium or calcium for those products. If the message states a new amount twice, even in the subject line, report both statements. Leave out amounts that stay the same.
 3. ingredients: every ingredient that is added or removed. "Replacing A with B" removes A and adds B. Using more or less of an ingredient is not adding or removing it.
-4. others: every other change to the product, such as the serving size, claims, shelf life or a nutrient not listed above. Leave out dates, prices, logistics and requests.
+4. others: every other change to the product, such as the serving size, claims, shelf life or a nutrient not listed above. Leave out dates, prices, logistics, requests, and anything already covered by values or ingredients.
 Never fill in, convert or correct anything that the message does not say. If a detail is missing or unclear, leave it empty or use NotStated.
 If the message is not about a change to a product, set notice to false and leave every list empty."""

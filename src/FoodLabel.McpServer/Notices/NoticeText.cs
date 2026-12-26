@@ -88,11 +88,15 @@ public sealed partial class NoticeText(string text)
             _ => "other"
         };
 
+    /// <summary>去掉 "per serving"、"per 250 mL serving" 这类只说明按什么算的话。</summary>
+    public static string WithoutBasis(string text) => PerServing().Replace(WithoutServings(text), " ");
+
     private static string WithoutServings(string text) => ServingAmount().Replace(Per100().Replace(text, " "), " ");
 
     [GeneratedRegex(@"\s+")] private static partial Regex Spaces();
     [GeneratedRegex(@"(?<=[.!?])\s+")] private static partial Regex SentenceEnd();
     [GeneratedRegex(@"(?i)\b(per|par|pour|for each|in|dans)\s+100\s*(g|ml|grams?|grammes?)\b|/\s*100\s*(g|ml)\b")] private static partial Regex Per100();
+    [GeneratedRegex(@"(?i)\b(per|par)\s+(serving|portion)\b")] private static partial Regex PerServing();
     [GeneratedRegex(@"(?i)\b(servings?|portions?)\b")] private static partial Regex Serving();
     [GeneratedRegex(@"(?i)^(\d+(?:[.,]\d{1,2})?)\s*(?:mg|g)?$")] private static partial Regex PlainNumber();
     [GeneratedRegex(@"(?<![\d.,])(?<!\d )\d+(?:[.,]\d+)?(?! ?\d)")] private static partial Regex Numbers();

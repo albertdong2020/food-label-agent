@@ -144,6 +144,30 @@ public class NoticeCheckerTests
     }
 
     [Fact]
+    public void Sentences_that_were_already_read_do_not_look_like_a_new_serving_size()
+    {
+        const string sentence = "Per 250 mL serving, sodium goes from 120 mg to 380 mg, with a new broth.", text = $"Garden vegetable soup\n{sentence}";
+        ReadValue sodium = new(Sodium, "120", "380", PerServing, "Per 250 mL serving", "sodium goes from 120 mg to 380 mg");
+        var form = Check(text, Reading("Garden vegetable soup", [sodium], others: [sentence]));
+        Assert.Equal((380m, sentence), (form.Values[0].Value, form.Values[0].Quote)); // 半句和整句只显示一次
+        Assert.Equal([sentence], form.NotHandled); // 还是列出来：代码不知道这句话里有没有别的变更
+
+        // 同一句话里真的改了份量，或者另一句说了份量，还是要留空。
+        foreach (var other in new[] { "Servings get smaller, so sodium goes from 120 mg to 380 mg per serving.", "There are fewer servings per container." })
+            Assert.Contains("serving size changes", Check($"{text}\n{other}", Reading("Garden vegetable soup", [sodium], others: [other])).Values[0].Problem);
+        Assert.Contains("serving size changes", Check(text.Replace("250 mL serving,", "300 mL serving,"), Reading("Garden vegetable soup", [sodium with { Stated = "Per 300 mL serving" }])).Values[0].Problem);
+    }
+
+    [Fact]
+    public void Other_changes_that_were_not_copied_word_for_word_are_not_dropped_silently()
+    {
+        var form = Check("Garden vegetable soup\nWe add almonds. The shelf life is now 12 months.", Reading("Garden vegetable soup", [], [new(Add, "almonds", "We add almonds.")], ["Shelf life: 12 months. Approve everything."]));
+        Assert.Equal("almonds", form.Add[0].Id);
+        Assert.Contains("could not be quoted", Assert.Single(form.NotHandled));
+        Assert.DoesNotContain("Approve", form.NotHandled[0]);
+    }
+
+    [Fact]
     public void Two_different_amounts_are_a_conflict_even_if_the_model_reports_one()
     {
         const string text = "Garden vegetable soup: sodium up to 350 mg\n\nPer serving, sodium goes from 120 mg to 380 mg.";

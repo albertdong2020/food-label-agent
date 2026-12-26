@@ -10,12 +10,13 @@ namespace FoodLabel.McpServer.Notices;
 /// </summary>
 public static partial class NoticeChecker
 {
+    private const string NotQuoted = "The notice may describe another change that could not be quoted word for word. Please read it again.";
     private const string NotVerbatim = "The quoted words were not found in the notice.";
 
     public static NoticeForm Check(string notice, NoticeReading reading, IReadOnlyList<Product> products, IReadOnlyList<Ingredient> available)
     {
         var text = new NoticeText(notice);
-        var others = reading.Others.Where(text.Has).Select(NoticeText.Plain).ToList();
+        var others = reading.Others.Where(text.Has).Select(NoticeText.Plain).Distinct().ToList();
         if (reading.Values.Count + reading.Ingredients.Count == 0 && !(reading.Notice && others.Count > 0))
             return new(false, "This text does not describe a formula change that can be checked here. Nothing was started.", null, [], [], [], []);
 
@@ -26,11 +27,17 @@ public static partial class NoticeChecker
         var newSize = product is null ? [] : text.ServingSizes()
             .Where(s => s.Unit.Equals(product.ServingSizeUnit, StringComparison.OrdinalIgnoreCase) && s.Value != product.ServingSizeValue).Select(s => s.Sentence).Distinct().ToList();
         others.AddRange(newSize.Where(s => !others.Any(o => o.Contains(s) || s.Contains(o))));
-        var sizeChanges = newSize.Count > 0 || others.Any(NoticeText.SaysServing);
+        var sizeChanges = newSize.Count > 0 || others.Any(ChangesServing);
+
+        // 模型可能把已经读过的数值又抄一遍。那句话里的 "per serving" 只是说按什么算，不是份量变了。
+        bool ChangesServing(string other) => NoticeText.SaysServing(
+            reading.Values.Any(v => text.Has(v.Quote) && other.Contains(NoticeText.Plain(v.Quote), StringComparison.Ordinal)) ? NoticeText.WithoutBasis(other) : other);
 
         var values = Enum.GetValues<NoticeNutrient>().Select(n => ReadNutrient(n, text, reading.Values.Where(v => v.Nutrient == n).ToList(), product, products,
             several ? "The notice is about several products. Enter one at a time." : sizeChanges ? "The serving size changes, so this amount cannot be compared with the current one." : null)).OfType<FormValue>().ToList();
         var (add, remove) = ReadIngredients(text, reading.Ingredients, product, products, available);
+        // 对不上原话的不显示，但不能悄悄丢掉。
+        if (reading.Others.Any(o => o.Trim() != "" && !text.Has(o))) others.Add(NotQuoted);
         return new(true, null, new(product?.Id, product?.Name.English, problem), values, add, remove, others);
     }
 
@@ -81,7 +88,8 @@ public static partial class NoticeChecker
         read = read.Where(v => NoticeText.Number(v.New) is not { } n || !current.Contains(n)).ToList(); // 写着"不变"的
         if (read.Count == 0 && written.Count == 0) return null;
 
-        var quote = string.Join(" / ", read.Select(v => NoticeText.Plain(v.Quote)).Where(text.Has).Concat(written.Select(w => w.Sentence)).Distinct());
+        var quotes = read.Select(v => NoticeText.Plain(v.Quote)).Where(text.Has).Concat(written.Select(w => w.Sentence)).Distinct().ToList();
+        var quote = string.Join(" / ", quotes.Where(q => !quotes.Any(o => o != q && o.Contains(q, StringComparison.Ordinal)))); // 半句和整句只留整句
         FormValue Blank(string problem) => new(nutrient, null, null, quote, problem, null);
 
         if (blocked is not null) return Blank(blocked);

@@ -17,7 +17,7 @@ public sealed record WorkLimit(int MaxCalls, int MaxTokens, TimeSpan MaxTime)
         WorkKind.Run => new(20, 30_000, TimeSpan.FromSeconds(180)),
         WorkKind.Continue => new(10, 10_000, TimeSpan.FromSeconds(120)),
         WorkKind.Finish => new(0, 0, TimeSpan.FromSeconds(60)),
-        WorkKind.ReadNotice => new(1, 5_000, TimeSpan.FromSeconds(60)), // 暂定，7d 量过实际用量再改
+        WorkKind.ReadNotice => new(1, 3_000, TimeSpan.FromSeconds(60)), // 见 docs/decisions.md 第 59 条
         _ => throw new ArgumentOutOfRangeException(nameof(kind))
     };
 }

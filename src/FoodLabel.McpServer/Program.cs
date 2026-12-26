@@ -7,6 +7,7 @@ using FoodLabel.Content;
 using FoodLabel.McpServer;
 using FoodLabel.McpServer.CompanyRules;
 using FoodLabel.McpServer.Limits;
+using FoodLabel.McpServer.Notices;
 using FoodLabel.McpServer.Proposals;
 using FoodLabel.McpServer.Runs;
 using FoodLabel.McpServer.Tools;
@@ -64,6 +65,7 @@ builder.Services.AddSingleton<UsageLimiter>();
 builder.Services.AddHttpClient(HttpAgent.ClientName, c => c.Timeout = Timeout.InfiniteTimeSpan); // 时间由 RunService 管
 builder.Services.AddSingleton<IAgent, HttpAgent>();
 builder.Services.AddSingleton<RunService>();
+builder.Services.AddSingleton(s => new IngredientCatalog(s.GetRequiredService<RepositoryFiles>().Ingredients));
 
 // Albert 的那一份。整个程序只有这里建立能写入的 client，线上不建立。
 if (!site.Public)
@@ -112,6 +114,7 @@ builder.Services.AddMcpServer(o => o.ServerInfo = new() { Name = "food-label", V
     .WithHttpTransport(o => o.Stateless = true)
     .WithTools<ReadOnlyTools>(toolJson)
     .WithTools<ChangeTools>(toolJson)
+    .WithTools<NoticeTools>(toolJson)
     .WithTools<ProposalTools>(toolJson)
     .WithTools<CompanyRuleTools>(toolJson);
 

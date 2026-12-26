@@ -42,8 +42,17 @@ public sealed record RunChange(string Id, string Product, string Reason, Formula
             Keep(given.TransFatGrams, product.TransFatGrams, "trans-fat", "Trans fat", "g"),
             Keep(given.SugarsGrams, product.SugarsGrams, "sugars", "Sugars", "g"),
             sodium, unrounded,
-            Keep(given.CalciumMilligrams, product.CalciumMilligrams, "calcium", "Calcium", "mg"));
+            Keep(given.CalciumMilligrams, product.CalciumMilligrams, "calcium", "Calcium", "mg"),
+            given.Ingredients is { } list && list != product.Ingredients ? list : null);
+        if (changes.Ingredients is not null) changed.Add(("ingredients", DescribeIngredients(product.Ingredients, changes.Ingredients)));
         return new(string.Join('-', changed.Select(c => c.Id).Prepend(product.Id)), product.Id, string.Join("; ", changed.Select(c => c.Text)), changes);
+    }
+
+    private static string DescribeIngredients(Localized<string> before, Localized<string> after)
+    {
+        var (old, now) = (IngredientList.Split(before) ?? [], IngredientList.Split(after) ?? []);
+        string Names(string verb, IEnumerable<IngredientItem> items) => string.Join(", ", items.Select(i => i.English)) is { Length: > 0 } names ? $"{verb}: {names}" : "";
+        return string.Join("; ", new[] { Names("Added", now.Except(old)), Names("Removed", old.Except(now)) }.Where(t => t != ""));
     }
 }
 

@@ -2,6 +2,7 @@
 
     python -m food_label_agent.service
 
+POST /notices 读一封变更通知，返回表单。
 POST /runs 开始或继续一次运行。回答是一行一个 JSON：先是很多行 step，最后一行 end。
 .NET 断开连接，这里就停下，不再调用模型。限额和批准都由 .NET 管；这里只执行它给的上限。
 """
@@ -27,6 +28,7 @@ from starlette.routing import Route
 
 from .change import build_change_graph, make_report
 from .model import AzureModel, Budget, BudgetExceeded, create_client
+from .notice import read_notice
 from .tools import McpTools
 
 log = logging.getLogger("food_label_agent.service")
@@ -82,6 +84,11 @@ class Task(Input):
     limit: Limit
 
 
+class Notice(Input):
+    text: str = Field(min_length=1, max_length=1500)
+    limit: Limit
+
+
 class RecordingTools:
     """照常调用工具，另外报告一步。"""
 
@@ -125,6 +132,16 @@ class Runner:
         # 有一次调用没拿到用量（出错、中途取消），就不知道真正用了多少。这时 .NET 不退预扣的 token。
         return {"type": "end", "result": result, "tokens": budget.tokens if budget.complete else None, "report": report}
 
+    async def read_notice(self, notice):
+        """form 是 None 就是没有读成，访客可以自己填。"""
+        budget, form = Budget(notice.limit.max_calls, notice.limit.max_tokens), None
+        try:
+            async with asyncio.timeout(notice.limit.max_seconds):
+                form = await read_notice(self._tools_for(None), AzureModel(self._client, self._deployment, budget), notice.text)
+        except Exception as error:  # 只记种类：错误的内容里可能有访客写的文字
+            log.error("读通知出错：%s", type(error).__name__)
+        return {"form": form, "tokens": budget.tokens if budget.complete else None}
+
     async def _run_graph(self, task, run_id, budget, on_step):
         def on_answer(name, data, answer, tokens):
             on_step({"by": "model", "text": MODEL_STEPS.get(name, name), "tokens": tokens, "input": data, "output": answer.model_dump()})
@@ -167,12 +184,17 @@ async def stream(runner, task):
 
 
 async def start(request):
-    try:
-        task = Task.model_validate_json(await request.body())
-    except ValidationError as error:
-        # 不把收到的内容写回去。
-        return JSONResponse({"problem": [{"at": e["loc"], "type": e["type"]} for e in error.errors()]}, status_code=400)
+    task = Task.model_validate_json(await request.body())
     return StreamingResponse(stream(request.app.state.runner, task), media_type="application/x-ndjson")
+
+
+async def read(request):
+    return JSONResponse(await request.app.state.runner.read_notice(Notice.model_validate_json(await request.body())))
+
+
+async def wrong_request(request, error):
+    # 不把收到的内容写回去。
+    return JSONResponse({"problem": [{"at": e["loc"], "type": e["type"]} for e in error.errors()]}, status_code=400)
 
 
 async def health(request):
@@ -189,7 +211,8 @@ def create_app(open_client, tools_for, deployment="gpt-large", data=DATA):
             app.state.runner = Runner(client, deployment, tools_for, checkpointer)
             yield
 
-    return Starlette(routes=[Route("/runs", start, methods=["POST"]), Route("/health", health)], lifespan=lifespan)
+    return Starlette(routes=[Route("/runs", start, methods=["POST"]), Route("/notices", read, methods=["POST"]), Route("/health", health)],
+                     exception_handlers={ValidationError: wrong_request}, lifespan=lifespan)
 
 
 def serve(app, port):

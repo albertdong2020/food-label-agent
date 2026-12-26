@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 from types import SimpleNamespace
 
-from food_label_agent.answers import Allergens, Claims, Differences, Draft, EvidenceStep, Mentions, RuleSuggestion, Statements
+from food_label_agent.answers import Allergens, Claims, Differences, Draft, EvidenceStep, Mentions, NoticeIngredient, NoticeReading, NoticeValue, RuleSuggestion, Statements
 from food_label_agent.tools import ToolError
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -49,6 +49,8 @@ class FakeTools:
                 rule = {"id": f"r{len(self.rules) + 1}", "status": "Pending", "language": arguments["language"], "text": arguments["text"]}
                 self.rules.append(rule)
                 return rule
+            case "check_notice":
+                return {"isNotice": arguments["reading"]["notice"], "text": arguments["notice"]}
             case "get_source_versions":
                 return [{"reference": r, "summary": f"Version of {r}"} for r in arguments["references"]]
             case _ if name in self.data:
@@ -111,7 +113,16 @@ def soup_08_model():
             text = text.replace(phrase, "")
         return Draft(text=text + (" Bon appétit." if data["feedback"] else ""))
 
-    return FakeModel(Claims=claims, Draft=draft, Mentions=Mentions(mentions=[]), Statements=Statements(statements=[]))
+    def notice(data):
+        """只认得测试用的那种写法。"""
+        sentence, added = (re.search(p, data["message"]) for p in (r"In the (.+?), (sodium goes from (\d+) mg to (\d+) mg per serving)\.", r"We also add (\w+)\."))
+        if not sentence:
+            return NoticeReading(notice=False, products=[], values=[], ingredients=[], others=[])
+        return NoticeReading(notice=True, products=[sentence[1]], others=[],
+                             values=[NoticeValue(nutrient="Sodium", old=sentence[3], new=sentence[4], basis="PerServing", stated="per serving", quote=sentence[2])],
+                             ingredients=[NoticeIngredient(action="Add", name=added[1], quote=added[0])] if added else [])
+
+    return FakeModel(Claims=claims, Draft=draft, Mentions=Mentions(mentions=[]), Statements=Statements(statements=[]), NoticeReading=notice)
 
 
 def claim(entry, field, locale, phrase, subject="LowInSodium", about=True):

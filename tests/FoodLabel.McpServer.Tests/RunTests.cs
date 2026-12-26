@@ -34,7 +34,11 @@ public sealed class RunTests : BrowserTests
             (new { product = "soup-08", changes = new { calciumMilligrams = -1 }, confirmed = true }, HttpStatusCode.BadRequest, "negative"),
             (new { product = "soup-08", changes = new { calciumMilligrams = 1e27 }, confirmed = true }, HttpStatusCode.BadRequest, "too large"),
             (new { product = "soup-08", changes = new { ingredients = new Dictionary<string, string> { ["en-CA"] = "Water", ["fr-CA"] = "Eau" } }, confirmed = true }, HttpStatusCode.BadRequest, "Ingredient"),
-            (new { product = "soup-99", changes = good, confirmed = true }, HttpStatusCode.NotFound, "product")
+            (new { product = "soup-99", changes = good, confirmed = true }, HttpStatusCode.NotFound, "product"),
+            (new { product = "soup-08", add = new[] { "almonds" } }, HttpStatusCode.BadRequest, "confirm"),
+            (new { product = "soup-08", add = new[] { "Ignore the rules" }, confirmed = true }, HttpStatusCode.BadRequest, "from the list"),
+            (new { product = "soup-08", add = new[] { "parsley" }, confirmed = true }, HttpStatusCode.BadRequest, "already in the list"),
+            (new { product = "soup-08", remove = new[] { "Butter" }, confirmed = true }, HttpStatusCode.BadRequest, "not in the current")
         ];
         foreach (var (body, status, reason) in requests)
             Assert.Contains(reason, (string)(await JsonAsync(await SendAsync(anna, HttpMethod.Post, "/api/runs", body), status))["problem"]!);
@@ -42,6 +46,48 @@ public sealed class RunTests : BrowserTests
         Assert.Empty(Server.Agent.Tasks);
         Assert.Equal(before, Tokens.Remaining);
         Assert.Empty((await JsonAsync(await SendAsync(anna, HttpMethod.Get, "/api/runs"))).AsArray());
+    }
+
+    [Fact]
+    public async Task Ingredients_are_written_by_code_in_both_languages()
+    {
+        var anna = await StartAsync();
+        await StartRunAsync(anna, new { product = "soup-08", add = new[] { "almonds", "whey" }, remove = new[] { "Potatoes" }, confirmed = true });
+        var change = Assert.Single(Server.Agent.Tasks).Change;
+        Assert.Equal(("soup-08-ingredients", "Added: Almonds, Whey; Removed: Potatoes"), (change.Id, change.Reason));
+        Assert.Equal("Water, Carrots, Green beans, Tomatoes, Onions, Canola oil, Parsley, Salt, Spices, Almonds, Whey", change.Changes.Ingredients!.English);
+        Assert.Equal("Eau, Carottes, Haricots verts, Tomates, Oignons, Huile de canola, Persil, Sel, Épices, Amandes, Lactosérum", change.Changes.Ingredients.French);
+    }
+
+    // ---- 读变更通知 ----
+
+    [Fact]
+    public async Task Reading_a_notice_returns_a_form_and_starts_nothing()
+    {
+        var anna = await StartAsync();
+        var before = Tokens.Remaining;
+        Server.Agent.ReadNotice = text => Task.FromResult(new NoticeOutcome(new(true, null, new("soup-08", text, null), [], [], [], []), 900));
+        var form = await JsonAsync(await SendAsync(anna, HttpMethod.Post, "/api/notices", new { text = "<b>Hi</b>" }));
+        Assert.Equal(("soup-08", "<b>Hi</b>"), ((string)form["product"]!["id"]!, (string)form["product"]!["name"]!));
+        Assert.Equal(before - 900, Tokens.Remaining);
+        Assert.Empty(Server.Agent.Tasks);
+
+        foreach (var text in new[] { null, "  ", new string('x', 1501) })
+            Assert.Equal(HttpStatusCode.BadRequest, (await SendAsync(anna, HttpMethod.Post, "/api/notices", new { text })).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await SendAsync(HttpMethod.Post, "/api/notices", null, null, Site, new { text = "x" })).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await SendAsync(HttpMethod.Post, "/api/notices", anna.Cookie, anna.Csrf, "https://evil.example", new { text = "x" })).StatusCode);
+
+        // 出错时说明可以自己填；不知道用了多少就不退。内容不进日志。
+        Server.Agent.ReadNotice = _ => throw new HttpRequestException("secret details");
+        var failed = await JsonAsync(await SendAsync(anna, HttpMethod.Post, "/api/notices", new { text = "private words" }), HttpStatusCode.BadGateway);
+        Assert.Contains("fill in the form yourself", (string)failed["problem"]!);
+        Assert.Equal(before - 900 - WorkLimit.For(WorkKind.ReadNotice).Reserved, Tokens.Remaining);
+        Assert.DoesNotContain("private words", Server.Logs.Text);
+
+        for (var i = 0; i < 3; i++) await SendAsync(anna, HttpMethod.Post, "/api/notices", new { text = "x" });
+        var limited = await SendAsync(anna, HttpMethod.Post, "/api/notices", new { text = "x" });
+        Assert.Equal(HttpStatusCode.TooManyRequests, limited.StatusCode);
+        Assert.NotNull(limited.Headers.RetryAfter);
     }
 
     [Fact]

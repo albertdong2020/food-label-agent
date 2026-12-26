@@ -112,3 +112,28 @@ class RuleSuggestion(BaseModel):
     quote: str = Field(description="The words of the reason that state the rule, copied character for character. Empty if there is no lasting rule.")
     language: Literal["English", "French", "Both"]
     text: str = Field(description="The rule in one short line, in the language the person used. Empty if there is no lasting rule.")
+
+
+# ---- 读变更通知。字段名称要和 .NET 的 NoticeReading 相同。 ----
+
+class NoticeValue(BaseModel):
+    nutrient: Literal["SaturatedFat", "TransFat", "Sugars", "Sodium", "Calcium"]
+    old: str = Field(description="The current amount as written, digits only, for example 4,5 or 210. Empty if the notice does not give it.")
+    new: str = Field(description="The new amount as written, digits only.")
+    basis: Literal["PerServing", "Per100", "Other", "NotStated"] = Field(description="What the amount refers to. NotStated if the notice does not say it for this amount.")
+    stated: str = Field(description="The words that state the basis, copied character for character, for example 'per serving'. Empty if not stated.")
+    quote: str = Field(description="The words with the nutrient, both amounts and the units, copied character for character from one line.")
+
+
+class NoticeIngredient(BaseModel):
+    action: Literal["Add", "Remove"]
+    name: str = Field(description="Only the name of the ingredient, copied character for character.")
+    quote: str = Field(description="The sentence that says it is added or removed, copied character for character.")
+
+
+class NoticeReading(BaseModel):
+    notice: bool = Field(description="True if the text announces a change to the formula or label data of a food product.")
+    products: list[str] = Field(description="One item for each product that changes: its fullest name or its code, copied character for character.")
+    values: list[NoticeValue]
+    ingredients: list[NoticeIngredient]
+    others: list[str] = Field(description="Sentences about any other change to the product, copied character for character.")

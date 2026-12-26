@@ -61,3 +61,13 @@ FIND_RULE = """A person rejected a draft and gave a reason. Decide whether the r
 A comment about this one draft only, such as "keep the word tomato" or "this sentence is too long", is not a lasting rule.
 If it is a lasting rule, copy the words that state it, and write it as one short line without adding anything the person did not say.
 Use the language the person names. If none is named, use the language of the draft."""
+
+# ---- 读变更通知（7d） ----
+
+NOTICE = """The data holds one message, in English or French. It may be a notice that the formula of a food product changes. Copy out what changes. Code checks every item and a person confirms it.
+1. products: the products that change. Use the words of the message, even if they are vague. Leave out products that are only mentioned. If no product is named, return an empty list.
+2. values: every statement of a new amount of saturated fat, trans fat, sugars, sodium or calcium for those products. If the message states a new amount twice, even in the subject line, report both statements. Leave out amounts that stay the same.
+3. ingredients: every ingredient that is added or removed. "Replacing A with B" removes A and adds B. Using more or less of an ingredient is not adding or removing it.
+4. others: every other change to the product, such as the serving size, claims, shelf life or a nutrient not listed above. Leave out dates, prices, logistics and requests.
+Never fill in, convert or correct anything that the message does not say. If a detail is missing or unclear, leave it empty or use NotStated.
+If the message is not about a change to a product, set notice to false and leave every list empty."""

@@ -186,3 +186,21 @@ def test_every_step_has_an_english_text():
     assert used <= set(service.MODEL_STEPS) and len(used) >= 6
     assert tools <= set(service.CODE_STEPS) and len(tools) >= 7
     assert all(t.isascii() for t in [*service.MODEL_STEPS.values(), *service.CODE_STEPS.values()])
+
+
+async def test_reads_a_notice(tmp_path):
+    def notice(**limit):
+        return {"text": "In the Garden vegetable soup, sodium goes from 120 mg to 380 mg per serving.",
+                "limit": {"maxCalls": 1, "maxTokens": 5000, "maxSeconds": 10} | limit}
+
+    async with running(Site(tmp_path)) as site:
+        answer = (await site.http.post("/notices", json=notice())).json()
+        assert answer == {"form": {"isNotice": True, "text": notice()["text"]}, "tokens": 100}
+        assert site.run_ids == [None]  # 读通知不属于任何一次运行
+
+        assert (await site.http.post("/notices", json=notice(maxCalls=0))).json() == {"form": None, "tokens": 0}
+        site.client.delay = 30
+        assert (await site.http.post("/notices", json=notice(maxSeconds=0.5))).json() == {"form": None, "tokens": None}
+        for wrong in ({"text": ""}, {"text": "x" * 1501}, {"extra": 1}):
+            response = await site.http.post("/notices", json=notice() | wrong)
+            assert response.status_code == 400 and "sodium" not in response.text

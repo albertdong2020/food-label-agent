@@ -2,6 +2,8 @@ using System.Collections.Concurrent;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json.Nodes;
+using FoodLabel.McpServer.Limits;
+using FoodLabel.McpServer.Notices;
 using FoodLabel.McpServer.Runs;
 using FoodLabel.McpServer.Visitors;
 using FoodLabel.Rules;
@@ -19,6 +21,10 @@ public sealed class FakeAgent : IAgent
 
     public Work Script { get; set; } = (_, _, _) => Task.FromResult(new AgentOutcome(AgentResult.Finished, 0));
     public ConcurrentQueue<AgentTask> Tasks { get; } = new();
+
+    public Func<string, Task<NoticeOutcome>> ReadNotice { get; set; } = _ => Task.FromResult(new NoticeOutcome(null, 0));
+
+    public Task<NoticeOutcome> ReadNoticeAsync(string text, WorkLimit limit, CancellationToken cancellationToken) => ReadNotice(text).WaitAsync(cancellationToken);
 
     public Task<AgentOutcome> RunAsync(AgentTask task, Action<AgentStep> onStep, CancellationToken cancellationToken)
     {

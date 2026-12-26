@@ -77,7 +77,7 @@ public sealed class AzureOpenAIOptions
     public string EmbeddingDeployment { get; set; } = "embed-small";
 }
 
-/// <summary>仓库里的文件。只有原文和向量缓存；data/expected 是评分用的答案，server 不能读。</summary>
+/// <summary>仓库里的文件。只有原文、向量缓存和配料清单；data/expected、data/notices 有评分用的答案，server 不能读。</summary>
 public sealed class RepositoryFiles(string root)
 {
     public string Root { get; } = root;
@@ -85,6 +85,9 @@ public sealed class RepositoryFiles(string root)
     public string Sources { get; } = Path.Combine(root, "docs", "sources", "2026-12-24");
 
     public string EmbeddingCache { get; } = Path.Combine(root, "eval", "retrieval", "cache", "text-embedding-3-small.bin");
+
+    /// <summary>可以加进配方的新配料。</summary>
+    public string Ingredients { get; } = Path.Combine(root, "data", "ingredients.json");
 
     public string Proposals { get; } = Path.Combine(root, ".proposals");
 

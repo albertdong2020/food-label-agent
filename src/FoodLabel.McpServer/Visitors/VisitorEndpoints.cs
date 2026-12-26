@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using FoodLabel.McpServer.Limits;
+using FoodLabel.McpServer.Notices;
 using FoodLabel.McpServer.Proposals;
 using FoodLabel.McpServer.Runs;
 
@@ -43,6 +44,7 @@ public static class VisitorEndpoints
         own.MapGet("/visitor", (HttpContext http) => ToSession(Visitor(http)));
 
         own.MapRuns();
+        own.MapNotices();
 
         var proposals = own.MapGroup("/proposals");
         proposals.MapGet("/", (HttpContext http) => Visitor(http).Workspace.Proposals.All);

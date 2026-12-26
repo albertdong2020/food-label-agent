@@ -10,12 +10,12 @@ namespace FoodLabel.McpServer.Tests;
 public class ReadOnlyToolTests(McpServerFixture server) : IClassFixture<McpServerFixture>
 {
     [Fact]
-    public async Task Offers_twelve_tools_and_none_of_them_approves()
+    public async Task Offers_thirteen_tools_and_none_of_them_approves()
     {
         await using var client = await server.ConnectAsync();
         var tools = await client.ListToolsAsync();
 
-        Assert.Equal(["check_allergen_sources", "check_change", "check_label_rules", "find_mentions", "get_company_rules", "get_product_content", "get_proposal", "get_source_versions", "list_products", "propose_change", "propose_company_rule", "search_regulations"], tools.Select(t => t.Name).Order());
+        Assert.Equal(["check_allergen_sources", "check_change", "check_label_rules", "check_notice", "find_mentions", "get_company_rules", "get_product_content", "get_proposal", "get_source_versions", "list_products", "propose_change", "propose_company_rule", "search_regulations"], tools.Select(t => t.Name).Order());
         Assert.All(tools, t => Assert.Equal(!t.Name.StartsWith("propose_"), t.ProtocolTool.Annotations?.ReadOnlyHint));
         Assert.All(tools, t => Assert.False(string.IsNullOrWhiteSpace(t.Description), t.Name));
     }

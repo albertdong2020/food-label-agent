@@ -1,5 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using FoodLabel.McpServer.Limits;
+using FoodLabel.McpServer.Notices;
 using Microsoft.Extensions.Options;
 
 namespace FoodLabel.McpServer.Runs;
@@ -20,28 +22,11 @@ public sealed class HttpAgent(IHttpClientFactory clients, IOptions<AgentOptions>
 
     public async Task<AgentOutcome> RunAsync(AgentTask task, Action<AgentStep> onStep, CancellationToken cancellationToken)
     {
-        using var request = new HttpRequestMessage(HttpMethod.Post, new Uri(new Uri(options.Value.Url), "/runs"))
-        {
-            Content = JsonContent.Create(new
-            {
-                task.RunId, task.Change, task.Continue,
-                Limit = new { task.Limit.MaxCalls, task.Limit.MaxTokens, MaxSeconds = task.Limit.MaxTime.TotalSeconds }
-            }, options: Json)
-        };
-
-        HttpResponseMessage response;
-        try
-        {
-            response = await clients.CreateClient(ClientName).SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
-        }
-        catch (HttpRequestException ex) when (ex.HttpRequestError == HttpRequestError.ConnectionError)
-        {
+        if (await SendAsync("/runs", new { task.RunId, task.Change, task.Continue, Limit = ToJson(task.Limit) }, cancellationToken) is not { } response)
             return new(AgentResult.Unavailable, 0);
-        }
 
         using (response)
         {
-            response.EnsureSuccessStatusCode();
             using var reader = new StreamReader(await response.Content.ReadAsStreamAsync(cancellationToken));
             while (await reader.ReadLineAsync(cancellationToken) is { } text)
             {
@@ -51,5 +36,28 @@ public sealed class HttpAgent(IHttpClientFactory clients, IOptions<AgentOptions>
             }
         }
         throw new IOException("agent 没有说明结果就断开了");
+    }
+
+    public async Task<NoticeOutcome> ReadNoticeAsync(string text, WorkLimit limit, CancellationToken cancellationToken)
+    {
+        using var response = await SendAsync("/notices", new { Text = text, Limit = ToJson(limit) }, cancellationToken);
+        return response is null ? new(null, 0) : (await response.Content.ReadFromJsonAsync<NoticeOutcome>(Json, cancellationToken))!;
+    }
+
+    private static object ToJson(WorkLimit limit) => new { limit.MaxCalls, limit.MaxTokens, MaxSeconds = limit.MaxTime.TotalSeconds };
+
+    /// <returns>null 表示连不上，什么都没有开始。</returns>
+    private async Task<HttpResponseMessage?> SendAsync(string path, object body, CancellationToken cancellationToken)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Post, new Uri(new Uri(options.Value.Url), path)) { Content = JsonContent.Create(body, options: Json) };
+        try
+        {
+            var response = await clients.CreateClient(ClientName).SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
+            return response.EnsureSuccessStatusCode();
+        }
+        catch (HttpRequestException ex) when (ex.HttpRequestError == HttpRequestError.ConnectionError)
+        {
+            return null;
+        }
     }
 }

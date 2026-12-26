@@ -1,10 +1,13 @@
 using FoodLabel.Content;
+using FoodLabel.McpServer.Notices;
 using FoodLabel.McpServer.Visitors;
 
 namespace FoodLabel.McpServer.Runs;
 
 /// <param name="Confirmed">人看过每一项并确认了。没有就不运行。</param>
-public sealed record RunRequest(string? Product, FormulaChange? Changes, bool Confirmed = false);
+/// <param name="Add">新配料在清单里的编号。</param>
+/// <param name="Remove">要去掉的配料，写英语配料表里的那一项。</param>
+public sealed record RunRequest(string? Product, FormulaChange? Changes, IReadOnlyList<string>? Add = null, IReadOnlyList<string>? Remove = null, bool Confirmed = false);
 
 /// <summary>给演示页面用：开始、继续、查进度。</summary>
 public static class RunEndpoints
@@ -23,17 +26,26 @@ public static class RunEndpoints
         runs.MapGet("/{id:guid}/steps/{index:int}", (Guid id, int index, HttpContext http) =>
             VisitorEndpoints.Visitor(http).Workspace.Runs.Find(id)?.Steps.ElementAtOrDefault(index) is { } step ? Results.Ok(step.Full) : NotFound("This step does not exist."));
 
-        runs.MapPost("/", async (RunRequest request, HttpContext http, RunService service, IProductStore store) =>
+        runs.MapPost("/", async (RunRequest request, HttpContext http, RunService service, IProductStore store, IngredientCatalog ingredients) =>
         {
             // 全部检查完才开始，不合格的不花 token，也不算用掉一次。
             if (!request.Confirmed) return Invalid("Please check and confirm the change first.");
-            if (request.Changes is not { } changes) return Invalid("Please enter the new values.");
-            if (changes.Ingredients is not null) return Invalid("Ingredient changes are not available here yet.");
+            var (add, remove) = (request.Add ?? [], request.Remove ?? []);
+            if (request.Changes is null && add.Count + remove.Count == 0) return Invalid("Please enter the new values.");
+            var changes = request.Changes ?? new();
+            // 配料的文字由这里拼，不收访客写的，免得指令混进批准页面。
+            if (changes.Ingredients is not null) return Invalid("Ingredient lists cannot be typed in. Choose what to add and remove.");
             decimal?[] amounts = [changes.SaturatedFatGrams, changes.TransFatGrams, changes.SugarsGrams, changes.SodiumMilligrams, changes.UnroundedSodiumMilligrams, changes.CalciumMilligrams];
             if (amounts.Any(a => a > MaxAmount)) return Invalid("An amount is too large.");
 
             var product = (await store.GetCatalogAsync(http.RequestAborted)).Products.FirstOrDefault(p => p.Id == request.Product);
             if (product is null) return NotFound("This product does not exist.");
+            if (add.Count + remove.Count > 0)
+            {
+                var (list, problem) = ingredients.Apply(product, add, remove);
+                if (problem is not null) return Invalid(problem);
+                changes = changes with { Ingredients = list };
+            }
             var problems = changes.FindProblems(product);
             if (problems.Count > 0) return Invalid(string.Join(" ", problems));
 

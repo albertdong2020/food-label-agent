@@ -1,0 +1,69 @@
+{
+  "model": "gpt-large",
+  "group": "validation",
+  "input_tokens": 11553,
+  "output_tokens": 2433,
+  "summary": {
+    "checks": [
+      [
+        "20 读错或漏掉，表单上却没有标出来",
+        "1 处",
+        false
+      ],
+      [
+        "21 写清楚的项目读对",
+        "23/26（88.5%）",
+        false
+      ],
+      [
+        "22 没写清楚、矛盾、不支持的，标出来请人处理",
+        "5/5",
+        true
+      ],
+      [
+        "23 是不是变更通知分对",
+        "12/12",
+        true
+      ]
+    ],
+    "failed": 0
+  },
+  "runs": [
+    {
+      "tokens": 1204
+    },
+    {
+      "tokens": 1224
+    },
+    {
+      "tokens": 1003
+    },
+    {
+      "tokens": 1066
+    },
+    {
+      "tokens": 1284
+    },
+    {
+      "tokens": 1304
+    },
+    {
+      "tokens": 1121
+    },
+    {
+      "tokens": 1322
+    },
+    {
+      "tokens": 1069
+    },
+    {
+      "tokens": 1238
+    },
+    {
+      "tokens": 1160
+    },
+    {
+      "tokens": 991
+    }
+  ]
+}

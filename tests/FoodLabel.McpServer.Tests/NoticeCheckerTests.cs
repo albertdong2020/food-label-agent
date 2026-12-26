@@ -8,7 +8,7 @@ using static FoodLabel.McpServer.Notices.NoticeNutrient;
 namespace FoodLabel.McpServer.Tests;
 
 /// <summary>
-/// 核对模型从通知里读到的内容。只用调整组的 6 封和这里另写的句子。
+/// 核对模型从通知里读到的内容。只用两轮的调整组和这里另写的句子。
 /// 读对的要填好；不管模型怎么读错，表单上都不能悄悄出现错的内容。
 /// </summary>
 public class NoticeCheckerTests
@@ -30,17 +30,44 @@ public class NoticeCheckerTests
             new(Calcium, "200", "180", NotStated, "", "Calcium went from 200 mg to 180 mg.")]),
         ["t5"] = Reading("Beef and vegetable stew (FK-ENTREE-03)", [new(SaturatedFat, "3", "2.5", PerServing, "per serving", "Saturated fat goes from 3 g to 2.5 g"),
             new(Sodium, "850", "700", PerServing, "per serving", "Sodium goes from 850 mg to 700 mg.")], others: ["The shelf life in the freezer is extended from 9 months to 12 months."]),
-        ["t6"] = new(false, [], [], [], [])
+        ["t6"] = new(false, [], [], [], []),
+        ["u1"] = Reading("lighter Macaroni and cheese", [new(SaturatedFat, "4.5", "4", PerServing, "per serving (250 g)", "Saturated fat (g) | 4.5 | 4"),
+            new(Sodium, "580", "500", PerServing, "per serving (250 g)", "Sodium (mg) | 580 | 500")]),
+        ["u2"] = Reading("Strawberry yogurt", [new(Sugars, "13", "11", PerServing, "a serving", "sugars drop from 13 to 11 g"), new(Sodium, "60", "45", PerServing, "a serving", "sodium drops from 60 to 45 mg")]),
+        ["u3"] = Reading("Yogourt aux pêches", [new(Sugars, "13", "10", PerServing, "Une portion de 115 g", "10 g de sucres au lieu de 13 g"),
+            new(SaturatedFat, "1,5", "1", PerServing, "Une portion de 115 g", "1 g de lipides saturés au lieu de 1,5 g")]),
+        ["u4"] = Reading("Shepherd's pie (FK-ENTREE-07)", [new(SaturatedFat, "5", "3.5", PerServing, "Per serving", "Per serving, saturated fat is now 3.5 g; it was 5 g.")],
+            [new(Remove, "butter", "the butter in the Shepherd's pie is being replaced with canola oil"), new(Add, "canola oil", "the butter in the Shepherd's pie is being replaced with canola oil")]),
+        ["u5"] = Reading("Soupe aux tomates", [], [new(Remove, "farine de blé", "nous remplaçons la farine de blé par de la fécule de maïs"), new(Add, "fécule de maïs", "nous remplaçons la farine de blé par de la fécule de maïs")]),
+        ["u6"] = Reading("Chocolatey oat bar", [], [new(Remove, "soy lecithin", "so soy lecithin comes out of the recipe"), new(Add, "almonds", "We will also sprinkle almonds on top of the bar.")]),
+        ["u7"] = Reading("Peanut caramel bar", [new(Sugars, "14", "12", NoticeBasis.Other, "Each Peanut caramel bar", "Each Peanut caramel bar now has 12 g of sugars instead of 14 g")]),
+        ["u8"] = Reading("Honey corn crisps (FK-CEREAL-02)", [new(Sugars, "", "", PerServing, "per serving", "We took out 3 g of sugars per serving"), new(Sodium, "", "", PerServing, "per serving", "cut the sodium by 15 % per serving")]),
+        ["u9"] = Reading("Corn squares", [new(Sodium, "0.1", "0.08", PerServing, "per 30 g serving", "sodium goes from 0.1 g to 0.08 g per 30 g serving")]),
+        ["u10"] = Reading("Plain Greek yogurt", [new(Sodium, "50", "35", PerServing, "per serving", "sodium would go from 50 mg to 35 mg per serving"), new(Sodium, "", "40", PerServing, "per serving", "The new sodium amount is 40 mg per serving."),
+            new(SaturatedFat, "7", "6", PerServing, "per serving", "The saturated fat was right: from 7 g to 6 g per serving.")]),
+        ["u11"] = Reading("Yogourt au citron", [new(Sugars, "14", "12", PerServing, "par portion de 115 g", "les sucres passent de 14 g à 12 g par portion de 115 g")]),
+        ["u12"] = new(true, ["Beef lasagna", "Beef and vegetable stew"], [new(Sodium, "720", "650", PerServing, "per serving", "Beef lasagna: from 720 mg to 650 mg"),
+            new(Sodium, "900", "800", PerServing, "per serving", "Beef and vegetable stew: from 900 mg to 800 mg")], [], []),
+        ["u13"] = Reading("Cherry marzipan bar", [new(Sodium, "45", "35", PerServing, "Per 40 g serving", "Per 40 g serving, fibre goes from 2 g to 4 g and sodium from 45 mg to 35 mg.")],
+            others: ["Per 40 g serving, fibre goes from 2 g to 4 g and sodium from 45 mg to 35 mg.", "Marketing also wants to print \"Source of fibre\" on the front."]),
+        ["u14"] = Reading("Flocons de blé entier", [new(Sugars, "8", "7", PerServing, "par portion", "Les sucres passent donc de 8 g à 7 g par portion.")], others: ["La portion indiquée sur la boîte de Flocons de blé entier passe de 35 g à 30 g."]),
+        ["u15"] = new(false, [], [], [], []),
+        ["u16"] = new(false, [], [], [], []),
+        ["u17"] = Reading("marzipan bar", [new(Sugars, "14", "12", PerServing, "per serving", "Sugars go down from 14 g to 12 g per serving.")]),
+        ["u18"] = Reading("Date and seed bar", [new(Sodium, "", "50", PerServing, "per serving", "The recalculated sodium is 50 mg per serving.")], others: ["In the Date and seed bar we will use more rolled oats and fewer dates, as dates have become expensive."])
     };
 
     private sealed record Answer(bool IsNotice, string? Product, FormulaChange Changes, IReadOnlyList<string> Add, IReadOnlyList<string> Remove, IReadOnlyList<string> Flagged, IReadOnlyList<string> NotHandled);
     private sealed record Notice(string Id, string Language, string Situation, string Text, Answer Answer);
 
-    private static readonly IReadOnlyDictionary<string, Notice> Tuning = JsonSerializer.Deserialize<List<Notice>>(
-        File.ReadAllText(Path.Combine(McpServerFixture.Root, "data", "notices", "tuning.json")), ProductFileLoader.Options)!.ToDictionary(n => n.Id);
+    private static readonly IReadOnlyDictionary<string, Notice> Tuning = new[] { "tuning.json", "round2-tuning.json" }.SelectMany(f => JsonSerializer.Deserialize<List<Notice>>(
+        File.ReadAllText(Path.Combine(McpServerFixture.Root, "data", "notices", f)), ProductFileLoader.Options)!).ToDictionary(n => n.Id);
+
+    public static TheoryData<string> All => [.. Ideal.Keys];
+    public static TheoryData<string> WithChanges => [.. Ideal.Where(i => i.Value.Notice).Select(i => i.Key)];
 
     [Theory]
-    [InlineData("t1"), InlineData("t2"), InlineData("t3"), InlineData("t4"), InlineData("t5"), InlineData("t6")]
+    [MemberData(nameof(All))]
     public void A_perfect_reading_gives_the_expected_form(string id)
     {
         var (answer, form) = (Tuning[id].Answer, Check(Tuning[id].Text, Ideal[id]));
@@ -52,7 +79,8 @@ public class NoticeCheckerTests
         Assert.Equal(answer.Remove, form.Remove.Select(a => a.Id).OfType<string>());
         var flagged = form.Values.Where(v => v.Problem is not null).Select(v => v.Nutrient.ToString().ToLowerInvariant())
             .Concat(form.Add.Any(a => a.Problem is not null) ? ["add"] : []).Concat(form.Remove.Any(a => a.Problem is not null) ? ["remove"] : []);
-        Assert.Equal(answer.Flagged.Order(), flagged.Order());
+        if (form.Product?.Problem is not null) flagged = flagged.Append("product");
+        Assert.Equal(answer.Flagged.Select(f => f.ToLowerInvariant()).Order(), flagged.Order());
         Assert.All(answer.NotHandled, words => Assert.Contains(form.NotHandled, t => t.Contains(words)));
         // 留空的都有英语的原因；填好的都有原话。
         Assert.All(form.Values, v => Assert.Equal(v.Value is null, v.Problem is not null));
@@ -60,7 +88,7 @@ public class NoticeCheckerTests
     }
 
     [Theory]
-    [InlineData("t1"), InlineData("t2"), InlineData("t3"), InlineData("t4"), InlineData("t5")]
+    [MemberData(nameof(WithChanges))]
     public void Whatever_the_model_leaves_out_is_still_flagged(string id)
     {
         var (text, ideal) = (Tuning[id].Text, Ideal[id]);
@@ -71,7 +99,7 @@ public class NoticeCheckerTests
             Assert.NotNull(Assert.Single(form.Values, v => v.Nutrient == missing).Problem);
         }
         // 清单上的新配料也一样。
-        foreach (var added in ideal.Ingredients.Where(x => x.Action == Add && x.Name != "hazelnuts"))
+        foreach (var added in ideal.Ingredients.Where(x => x.Action == Add && x.Name is not ("hazelnuts" or "canola oil")))
             Assert.Contains(Check(text, ideal with { Ingredients = ideal.Ingredients.Where(x => x != added).ToList() }).Add, a => a.Problem is not null);
         if (id is not "t4") Assert.NotNull(Check(text, ideal with { Products = [] }).Product!.Problem);
     }
@@ -81,7 +109,7 @@ public class NoticeCheckerTests
     public void A_wrong_number_never_gets_into_the_form()
     {
         var checkedCount = 0;
-        foreach (var id in new[] { "t1", "t3", "t5" })
+        foreach (var id in new[] { "t1", "t3", "t5", "u1", "u2", "u3", "u4", "u11", "u13" })
         {
             var (text, ideal, answer) = (Tuning[id].Text, Ideal[id], Tuning[id].Answer.Changes);
             var numbers = System.Text.RegularExpressions.Regex.Matches(text, @"\d+(\.\d+)?").Select(m => m.Value).Append("999").Append("16").Distinct();
@@ -126,6 +154,55 @@ public class NoticeCheckerTests
         Assert.Equal(value is null, sodium.Problem is not null);
         if (now == "380" && value is not null) Assert.Contains("assume", sodium.Note);
         if (old == "" && value is not null) Assert.Contains("does not give the current amount", sodium.Note);
+    }
+
+    [Theory]
+    [InlineData("Sodium (mg) | 120 | 380", "120", "380", 380)]
+    [InlineData("Sodium (mg) | 120 | 380 | 17 %", "120", "380", 380)]
+    [InlineData("Sodium (g) | 120 | 380", "120", "380", null)]
+    [InlineData("Fibre 2 g to 4 g, sodium 120 mg to 380 mg", "120", "380", 380)]
+    [InlineData("Protein 4 g and 380 mg of sodium instead of 120 mg", "120", "380", 380)]
+    [InlineData("380 mg sodium instead of 120 mg, and 2 g sugars", "120", "380", 380)]
+    [InlineData("Sodium up by 260 mg, from 120 mg to 380 mg", "120", "380", 380)]           // 差别对得上
+    [InlineData("Sodium up by 200 mg, from 120 mg to 380 mg", "120", "380", null)]          // 对不上
+    [InlineData("Sodium goes down by 40 mg", "", "40", null)]                               // 差别当成了新数值
+    [InlineData("Sodium goes down by 60 mg", "", "60", null)]                               // 刚好是现在的一半
+    [InlineData("Sodium is 40 mg lower", "", "40", null)]
+    [InlineData("We took out 40 mg of sodium", "", "40", null)]
+    [InlineData("Sodium: -40 mg", "", "40", null)]
+    [InlineData("Le sodium est réduit de 40 mg", "", "40", null)]
+    [InlineData("Le sodium est réduit de 120 mg à 80 mg", "120", "80", 80)]
+    [InlineData("40 mg de sodium en moins", "", "40", null)]
+    [InlineData("Sodium is now about 380 mg", "", "380", null)]
+    [InlineData("Le sodium est maintenant de moins de 380 mg", "", "380", null)]
+    [InlineData("Sodium will be 350 to 380 mg", "", "380", null)]                           // 一个范围
+    public void The_new_amount_must_be_exact_and_belong_to_sodium(string sentence, string old, string now, int? value)
+    {
+        var sodium = Check($"Garden vegetable soup, per serving\n{sentence}", Reading("Garden vegetable soup", [new(Sodium, old, now, PerServing, "per serving", sentence)])).Values.Single(v => v.Nutrient == Sodium);
+        Assert.Equal((value, value is null), ((int?)sodium.Value, sodium.Problem is not null));
+    }
+
+    [Theory]
+    [InlineData("Sodium (mg) | 120 | 380")]
+    [InlineData("We cut the sodium by 15 %.")]
+    [InlineData("Le sodium diminue de 15 %.")]
+    [InlineData("Sodium is 40 mg lower.")]
+    public void Changes_the_model_did_not_report_are_flagged(string sentence)
+    {
+        var form = Check($"Garden vegetable soup\n{sentence}", Reading("Garden vegetable soup", []));
+        Assert.True(form.IsNotice);
+        Assert.Equal((Sodium, null, sentence), (Assert.Single(form.Values).Nutrient, form.Values[0].Value, form.Values[0].Quote));
+        Assert.NotNull(form.Values[0].Problem);
+    }
+
+    [Fact]
+    public void A_different_size_in_brackets_is_a_new_serving_size()
+    {
+        const string row = "Sodium (mg) | 120 | 380";
+        NoticeForm Read(string size) => Check($"Garden vegetable soup, per serving ({size})\n{row}", Reading("Garden vegetable soup", [new(Sodium, "120", "380", PerServing, "per serving", row)]));
+        Assert.Equal(380, Read("250 mL").Values[0].Value);
+        Assert.Contains("serving size changes", Read("300 mL").Values[0].Problem);
+        Assert.Contains("serving size changes", Read("1 bowl, 300 mL").Values[0].Problem);
     }
 
     [Fact]
@@ -188,6 +265,11 @@ public class NoticeCheckerTests
     [InlineData("Garden vegetable soup (FK-SOUP-08)", "soup-08")]
     [InlineData("FK-SOUP-08", "soup-08")]
     [InlineData("Soupe aux légumes du jardin", "soup-08")]
+    [InlineData("the new, improved Garden vegetable soup", null)]
+    [InlineData("the new improved Garden vegetable soup", "soup-08")]
+    [InlineData("new FK-SOUP-08", "soup-08")]
+    [InlineData("Soupe aux légumes du jardin améliorée", "soup-08")]
+    [InlineData("Light Garden vegetable soup", null)]
     [InlineData("vegetable soup", null)]
     [InlineData("our soup", null)]
     [InlineData("Garden vegetable soup (FK-SOUP-01)", null)]

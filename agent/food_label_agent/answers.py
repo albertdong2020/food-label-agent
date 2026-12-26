@@ -119,10 +119,10 @@ class RuleSuggestion(BaseModel):
 class NoticeValue(BaseModel):
     nutrient: Literal["SaturatedFat", "TransFat", "Sugars", "Sodium", "Calcium"]
     old: str = Field(description="The current amount as written, digits only, for example 4,5 or 210. Empty if the notice does not give it.")
-    new: str = Field(description="The new amount as written, digits only.")
+    new: str = Field(description="The new amount as written, digits only. Empty if the notice gives only a difference or a percentage.")
     basis: Literal["PerServing", "Per100", "Other", "NotStated"] = Field(description="What the amount refers to. NotStated if the notice does not say it for this amount.")
     stated: str = Field(description="The words that state the basis, copied character for character, for example 'per serving'. Empty if not stated.")
-    quote: str = Field(description="The words with the nutrient, both amounts and the units, copied character for character from one line.")
+    quote: str = Field(description="The words with the nutrient, both amounts and the units, copied character for character from one line. In a table, the whole row.")
 
 
 class NoticeIngredient(BaseModel):

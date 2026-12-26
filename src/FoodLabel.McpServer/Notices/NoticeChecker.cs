@@ -17,7 +17,9 @@ public static partial class NoticeChecker
     {
         var text = new NoticeText(notice);
         var others = reading.Others.Where(text.Has).Select(NoticeText.Plain).Distinct().ToList();
-        if (reading.Values.Count + reading.Ingredients.Count == 0 && !(reading.Notice && others.Count > 0))
+        // 模型说是通知，却什么也没读到：代码自己看到有数值，就还是交给人看。
+        var hasAmounts = text.Sentences.Any(s => NoticeText.Amounts(s).Any() || Enum.GetValues<NoticeNutrient>().Any(n => NoticeText.HasPercentChange(s, n)));
+        if (reading.Values.Count + reading.Ingredients.Count == 0 && !(reading.Notice && (others.Count > 0 || hasAmounts)))
             return new(false, "This text does not describe a formula change that can be checked here. Nothing was started.", null, [], [], [], []);
 
         var (product, problem) = FindProduct(text, reading.Products, products);
@@ -59,7 +61,7 @@ public static partial class NoticeChecker
         var code = products.Where(p => NoticeText.HasWords(plain, p.Sku)).ToList();
         if (code.Count > 1) return null;
         var rest = code.Count == 0 ? plain : Regex.Replace(plain, Regex.Escape(code[0].Sku), "", RegexOptions.IgnoreCase);
-        rest = Article().Replace(rest.Trim(' ', '(', ')', ',', ':', ';', '.', '-', '–'), "");
+        rest = Version().Replace(Article().Replace(rest.Trim(' ', '(', ')', ',', ':', ';', '.', '-', '–'), ""), "");
         if (rest == "") return code.SingleOrDefault();
         var named = products.Where(p => Same(rest, p.Name.English) || Same(rest, p.Name.French)).ToList();
         return named.Count == 1 && (code.Count == 0 || code[0] == named[0]) ? named[0] : null;
@@ -83,12 +85,16 @@ public static partial class NoticeChecker
         };
 
         // 代码自己找到的数字，不管模型有没有读到。说的是别的产品的句子不算。
-        var written = text.Sentences.Where(s => !IsAboutAnother(s, product, products)).SelectMany(s => NoticeText.Amounts(s).Select(a => (a.Value, a.Nutrient, Sentence: s)))
-            .Where(a => a.Nutrient == nutrient && !current.Contains(a.Value)).ToList();
+        var sentences = text.Sentences.Where(s => !IsAboutAnother(s, product, products)).ToList();
+        var written = sentences.SelectMany(s => NoticeText.Amounts(s).Select(a => (a.Value, a.Nutrient, a.Difference, Sentence: s)))
+            .Where(a => a.Nutrient == nutrient && (a.Difference || !current.Contains(a.Value))).ToList();
+        var percent = sentences.Where(s => NoticeText.HasPercentChange(s, nutrient)).ToList();
         read = read.Where(v => NoticeText.Number(v.New) is not { } n || !current.Contains(n)).ToList(); // 写着"不变"的
-        if (read.Count == 0 && written.Count == 0) return null;
+        // 只写了差别的，New 是空的。别处写了新的数值，就用那个。
+        if (read.Any(v => v.New.Trim() != "")) read = read.Where(v => v.New.Trim() != "").ToList();
+        if (read.Count == 0 && written.Count == 0 && percent.Count == 0) return null;
 
-        var quotes = read.Select(v => NoticeText.Plain(v.Quote)).Where(text.Has).Concat(written.Select(w => w.Sentence)).Distinct().ToList();
+        var quotes = read.Select(v => NoticeText.Plain(v.Quote)).Where(text.Has).Concat(written.Select(w => w.Sentence)).Concat(read.Count == 0 ? percent : []).Distinct().ToList();
         var quote = string.Join(" / ", quotes.Where(q => !quotes.Any(o => o != q && o.Contains(q, StringComparison.Ordinal)))); // 半句和整句只留整句
         FormValue Blank(string problem) => new(nutrient, null, null, quote, problem, null);
 
@@ -102,7 +108,9 @@ public static partial class NoticeChecker
         // 同时写了取整前后的（412 mg 和标示的 410 mg）不算矛盾。
         var exact = numbers.Count == 1 ? numbers[0] : numbers.Where(n => numbers.All(m => m == n || m == Round(nutrient, n))).Select(n => (decimal?)n).FirstOrDefault();
         if (exact is not { } value) return Blank($"The notice gives different new amounts: {string.Join(" and ", numbers.Select(n => n.ToString("0.##")))}.");
-        if (written.FirstOrDefault(w => !known.Contains(w.Value) && w.Value != Round(nutrient, value)) is { Sentence: not null } extra)
+        // 写了差多少的，要和新旧数值对得上。
+        var olds = current.Concat(read.Select(v => NoticeText.Number(v.Old)).OfType<decimal>()).ToList();
+        if (written.FirstOrDefault(w => w.Difference ? !olds.Any(o => Math.Abs(o - value) == w.Value) : !known.Contains(w.Value) && w.Value != Round(nutrient, value)) is { Sentence: not null } extra)
             return Blank($"The notice also gives {extra.Value:0.##} for this nutrient, so the new amount is not clear.");
 
         List<string> notes = [];
@@ -117,6 +125,7 @@ public static partial class NoticeChecker
     private static string? FindProblem(ReadValue v, NoticeText text, IReadOnlyList<decimal> current)
     {
         if (!text.Has(v.Quote)) return NotVerbatim;
+        if (v.New.Trim() == "") return "The notice does not give the new amount.";
         if (NoticeText.Number(v.New) is not { } value) return $"\"{v.New}\" is not a clear number.";
         if (NoticeText.FindProblem(v.Quote, value, v.Nutrient) is { } problem) return problem;
 
@@ -200,4 +209,6 @@ public static partial class NoticeChecker
         string.Join(' ', Article().Replace(NoticeText.Plain(name).ToLowerInvariant(), "").Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(w => w.Length > 3 ? w.TrimEnd('s') : w));
 
     [GeneratedRegex(@"(?i)^(the |our |some |de la |de l'|des |du |les |le |la |l'|d'|nos |notre )")] private static partial Regex Article();
+    /// <summary>只说明是哪一版的词，不是产品名。"spicy"、"light" 这类可能是另一个产品，不在这里。</summary>
+    [GeneratedRegex(@"(?i)^((new|lighter|reformulated|improved|updated|revised|current|nouveau|nouvel|nouvelle)( |$))+|( (reformulé|amélioré|révisé)e?s?)+$")] private static partial Regex Version();
 }

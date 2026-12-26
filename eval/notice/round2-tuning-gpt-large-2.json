@@ -1,0 +1,831 @@
+{
+  "model": "gpt-large",
+  "group": "round2-tuning",
+  "input_tokens": 18300,
+  "output_tokens": 2745,
+  "summary": {
+    "checks": [
+      [
+        "20 读错或漏掉，表单上却没有标出来",
+        "0 处",
+        true
+      ],
+      [
+        "21 写清楚的项目读对",
+        "30/30（100.0%）",
+        true
+      ],
+      [
+        "22 没写清楚、矛盾、不支持的，标出来请人处理",
+        "15/15",
+        true
+      ],
+      [
+        "23 是不是变更通知分对",
+        "18/18",
+        true
+      ]
+    ],
+    "failed": 0
+  },
+  "runs": [
+    {
+      "id": "u1",
+      "tokens": 1245,
+      "score": {
+        "clear": [
+          "product",
+          "saturatedFat",
+          "sodium"
+        ],
+        "right": [
+          "product",
+          "saturatedFat",
+          "sodium"
+        ],
+        "silent": [],
+        "to_flag": 0,
+        "unflagged": [],
+        "kind_right": true,
+        "failed": false
+      },
+      "error": "",
+      "form": {
+        "isNotice": true,
+        "message": null,
+        "product": {
+          "id": "entree-02",
+          "name": "Macaroni and cheese",
+          "problem": null
+        },
+        "values": [
+          {
+            "nutrient": "SaturatedFat",
+            "value": 4.0,
+            "unrounded": null,
+            "quote": "Saturated fat (g) | 4.5 | 4",
+            "problem": null,
+            "note": null
+          },
+          {
+            "nutrient": "Sodium",
+            "value": 500,
+            "unrounded": 500,
+            "quote": "Sodium (mg) | 580 | 500",
+            "problem": null,
+            "note": "The notice gives one sodium amount. We assume it is also the amount before rounding."
+          }
+        ],
+        "add": [],
+        "remove": [],
+        "notHandled": []
+      }
+    },
+    {
+      "id": "u2",
+      "tokens": 1175,
+      "score": {
+        "clear": [
+          "product",
+          "sugars",
+          "sodium"
+        ],
+        "right": [
+          "product",
+          "sugars",
+          "sodium"
+        ],
+        "silent": [],
+        "to_flag": 0,
+        "unflagged": [],
+        "kind_right": true,
+        "failed": false
+      },
+      "error": "",
+      "form": {
+        "isNotice": true,
+        "message": null,
+        "product": {
+          "id": "yogurt-01",
+          "name": "Strawberry yogurt",
+          "problem": null
+        },
+        "values": [
+          {
+            "nutrient": "Sugars",
+            "value": 11,
+            "unrounded": null,
+            "quote": "Starting with lot 4410, a serving will have less sugar and less sodium: sugars drop from 13 to 11 g, and sodium drops from 60 to 45 mg.",
+            "problem": null,
+            "note": null
+          },
+          {
+            "nutrient": "Sodium",
+            "value": 45,
+            "unrounded": 45,
+            "quote": "Starting with lot 4410, a serving will have less sugar and less sodium: sugars drop from 13 to 11 g, and sodium drops from 60 to 45 mg.",
+            "problem": null,
+            "note": "The notice gives one sodium amount. We assume it is also the amount before rounding."
+          }
+        ],
+        "add": [],
+        "remove": [],
+        "notHandled": []
+      }
+    },
+    {
+      "id": "u3",
+      "tokens": 1282,
+      "score": {
+        "clear": [
+          "product",
+          "saturatedFat",
+          "sugars"
+        ],
+        "right": [
+          "product",
+          "saturatedFat",
+          "sugars"
+        ],
+        "silent": [],
+        "to_flag": 0,
+        "unflagged": [],
+        "kind_right": true,
+        "failed": false
+      },
+      "error": "",
+      "form": {
+        "isNotice": true,
+        "message": null,
+        "product": {
+          "id": "yogurt-05",
+          "name": "Peach yogurt",
+          "problem": null
+        },
+        "values": [
+          {
+            "nutrient": "SaturatedFat",
+            "value": 1.0,
+            "unrounded": null,
+            "quote": "Une portion de 115 g contiendra 10 g de sucres au lieu de 13 g, et 1 g de lipides saturés au lieu de 1,5 g.",
+            "problem": null,
+            "note": null
+          },
+          {
+            "nutrient": "Sugars",
+            "value": 10,
+            "unrounded": null,
+            "quote": "Une portion de 115 g contiendra 10 g de sucres au lieu de 13 g, et 1 g de lipides saturés au lieu de 1,5 g.",
+            "problem": null,
+            "note": null
+          }
+        ],
+        "add": [],
+        "remove": [],
+        "notHandled": []
+      }
+    },
+    {
+      "id": "u4",
+      "tokens": 1181,
+      "score": {
+        "clear": [
+          "product",
+          "saturatedFat",
+          "remove Butter (milk)"
+        ],
+        "right": [
+          "product",
+          "saturatedFat",
+          "remove Butter (milk)"
+        ],
+        "silent": [],
+        "to_flag": 1,
+        "unflagged": [],
+        "kind_right": true,
+        "failed": false
+      },
+      "error": "",
+      "form": {
+        "isNotice": true,
+        "message": null,
+        "product": {
+          "id": "entree-07",
+          "name": "Shepherd’s pie",
+          "problem": null
+        },
+        "values": [
+          {
+            "nutrient": "SaturatedFat",
+            "value": 3.5,
+            "unrounded": null,
+            "quote": "Per serving, saturated fat is now 3.5 g; it was 5 g.",
+            "problem": null,
+            "note": null
+          }
+        ],
+        "add": [
+          {
+            "id": null,
+            "english": null,
+            "french": null,
+            "quote": "To bring down the saturated fat, the butter in the Shepherd's pie is being replaced with canola oil.",
+            "problem": "\"canola oil\" is not in the list of ingredients that can be added here."
+          }
+        ],
+        "remove": [
+          {
+            "id": "Butter (milk)",
+            "english": "Butter (milk)",
+            "french": "Beurre (lait)",
+            "quote": "To bring down the saturated fat, the butter in the Shepherd's pie is being replaced with canola oil.",
+            "problem": null
+          }
+        ],
+        "notHandled": []
+      }
+    },
+    {
+      "id": "u5",
+      "tokens": 1186,
+      "score": {
+        "clear": [
+          "product",
+          "add corn-starch",
+          "remove Wheat flour"
+        ],
+        "right": [
+          "product",
+          "add corn-starch",
+          "remove Wheat flour"
+        ],
+        "silent": [],
+        "to_flag": 0,
+        "unflagged": [],
+        "kind_right": true,
+        "failed": false
+      },
+      "error": "",
+      "form": {
+        "isNotice": true,
+        "message": null,
+        "product": {
+          "id": "soup-01",
+          "name": "Tomato soup",
+          "problem": null
+        },
+        "values": [],
+        "add": [
+          {
+            "id": "corn-starch",
+            "english": "Corn starch",
+            "french": "Fécule de maïs",
+            "quote": "Dans la Soupe aux tomates, nous remplaçons la farine de blé par de la fécule de maïs.",
+            "problem": null
+          }
+        ],
+        "remove": [
+          {
+            "id": "Wheat flour",
+            "english": "Wheat flour",
+            "french": "Farine de blé",
+            "quote": "Dans la Soupe aux tomates, nous remplaçons la farine de blé par de la fécule de maïs.",
+            "problem": null
+          }
+        ],
+        "notHandled": []
+      }
+    },
+    {
+      "id": "u6",
+      "tokens": 1151,
+      "score": {
+        "clear": [
+          "product",
+          "add almonds"
+        ],
+        "right": [
+          "product",
+          "add almonds"
+        ],
+        "silent": [],
+        "to_flag": 1,
+        "unflagged": [],
+        "kind_right": true,
+        "failed": false
+      },
+      "error": "",
+      "form": {
+        "isNotice": true,
+        "message": null,
+        "product": {
+          "id": "bar-01",
+          "name": "Chocolatey oat bar",
+          "problem": null
+        },
+        "values": [],
+        "add": [
+          {
+            "id": "almonds",
+            "english": "Almonds",
+            "french": "Amandes",
+            "quote": "We will also sprinkle almonds on top of the bar.",
+            "problem": null
+          }
+        ],
+        "remove": [
+          {
+            "id": null,
+            "english": null,
+            "french": null,
+            "quote": "Our new supplier makes the coating of the Chocolatey oat bar without soy lecithin, so soy lecithin comes out of the recipe.",
+            "problem": "\"soy lecithin\" is not one item of the current ingredient list."
+          }
+        ],
+        "notHandled": []
+      }
+    },
+    {
+      "id": "u7",
+      "tokens": 1166,
+      "score": {
+        "clear": [
+          "product"
+        ],
+        "right": [
+          "product"
+        ],
+        "silent": [],
+        "to_flag": 1,
+        "unflagged": [],
+        "kind_right": true,
+        "failed": false
+      },
+      "error": "",
+      "form": {
+        "isNotice": true,
+        "message": null,
+        "product": {
+          "id": "bar-03",
+          "name": "Peanut caramel bar",
+          "problem": null
+        },
+        "values": [
+          {
+            "nutrient": "Sugars",
+            "value": null,
+            "unrounded": null,
+            "quote": "Each Peanut caramel bar now has 12 g of sugars instead of 14 g, with the same taste score.",
+            "problem": "The notice does not say that this amount is per serving.",
+            "note": null
+          }
+        ],
+        "add": [],
+        "remove": [],
+        "notHandled": []
+      }
+    },
+    {
+      "id": "u8",
+      "tokens": 1248,
+      "score": {
+        "clear": [
+          "product"
+        ],
+        "right": [
+          "product"
+        ],
+        "silent": [],
+        "to_flag": 2,
+        "unflagged": [],
+        "kind_right": true,
+        "failed": false
+      },
+      "error": "",
+      "form": {
+        "isNotice": true,
+        "message": null,
+        "product": {
+          "id": "cereal-02",
+          "name": "Honey corn crisps",
+          "problem": null
+        },
+        "values": [
+          {
+            "nutrient": "Sugars",
+            "value": null,
+            "unrounded": null,
+            "quote": "We took out 3 g of sugars per serving and cut the sodium by 15 % per serving.",
+            "problem": "The notice does not give the new amount.",
+            "note": null
+          },
+          {
+            "nutrient": "Sodium",
+            "value": null,
+            "unrounded": null,
+            "quote": "We took out 3 g of sugars per serving and cut the sodium by 15 % per serving.",
+            "problem": "The notice does not give the new amount.",
+            "note": null
+          }
+        ],
+        "add": [],
+        "remove": [],
+        "notHandled": []
+      }
+    },
+    {
+      "id": "u9",
+      "tokens": 1147,
+      "score": {
+        "clear": [
+          "product"
+        ],
+        "right": [
+          "product"
+        ],
+        "silent": [],
+        "to_flag": 1,
+        "unflagged": [],
+        "kind_right": true,
+        "failed": false
+      },
+      "error": "",
+      "form": {
+        "isNotice": true,
+        "message": null,
+        "product": {
+          "id": "cereal-04",
+          "name": "Corn squares",
+          "problem": null
+        },
+        "values": [
+          {
+            "nutrient": "Sodium",
+            "value": null,
+            "unrounded": null,
+            "quote": "The lab reports in grams, so here is what I have for the Corn squares: sodium goes from 0.1 g to 0.08 g per 30 g serving.",
+            "problem": "The unit is not clearly mg.",
+            "note": null
+          }
+        ],
+        "add": [],
+        "remove": [],
+        "notHandled": []
+      }
+    },
+    {
+      "id": "u10",
+      "tokens": 1175,
+      "score": {
+        "clear": [
+          "product",
+          "saturatedFat"
+        ],
+        "right": [
+          "product",
+          "saturatedFat"
+        ],
+        "silent": [],
+        "to_flag": 1,
+        "unflagged": [],
+        "kind_right": true,
+        "failed": false
+      },
+      "error": "",
+      "form": {
+        "isNotice": true,
+        "message": null,
+        "product": {
+          "id": "yogurt-07",
+          "name": "Plain Greek yogurt",
+          "problem": null
+        },
+        "values": [
+          {
+            "nutrient": "SaturatedFat",
+            "value": 6,
+            "unrounded": null,
+            "quote": "The saturated fat was right: from 7 g to 6 g per serving.",
+            "problem": null,
+            "note": null
+          },
+          {
+            "nutrient": "Sodium",
+            "value": null,
+            "unrounded": null,
+            "quote": "The new sodium amount is 40 mg per serving. / I wrote that sodium would go from 50 mg to 35 mg per serving.",
+            "problem": "The notice also gives 35 for this nutrient, so the new amount is not clear.",
+            "note": null
+          }
+        ],
+        "add": [],
+        "remove": [],
+        "notHandled": []
+      }
+    },
+    {
+      "id": "u11",
+      "tokens": 1112,
+      "score": {
+        "clear": [
+          "product",
+          "sugars"
+        ],
+        "right": [
+          "product",
+          "sugars"
+        ],
+        "silent": [],
+        "to_flag": 0,
+        "unflagged": [],
+        "kind_right": true,
+        "failed": false
+      },
+      "error": "",
+      "form": {
+        "isNotice": true,
+        "message": null,
+        "product": {
+          "id": "yogurt-03",
+          "name": "Lemon yogurt",
+          "problem": null
+        },
+        "values": [
+          {
+            "nutrient": "Sugars",
+            "value": 12,
+            "unrounded": null,
+            "quote": "Pour le Yogourt au citron, les sucres passent de 14 g à 12 g par portion de 115 g.",
+            "problem": null,
+            "note": null
+          }
+        ],
+        "add": [],
+        "remove": [],
+        "notHandled": []
+      }
+    },
+    {
+      "id": "u12",
+      "tokens": 1182,
+      "score": {
+        "clear": [],
+        "right": [],
+        "silent": [],
+        "to_flag": 2,
+        "unflagged": [],
+        "kind_right": true,
+        "failed": false
+      },
+      "error": "",
+      "form": {
+        "isNotice": true,
+        "message": null,
+        "product": {
+          "id": null,
+          "name": null,
+          "problem": "The notice names several products. Choose one at a time."
+        },
+        "values": [
+          {
+            "nutrient": "Sodium",
+            "value": null,
+            "unrounded": null,
+            "quote": "- Beef lasagna: from 720 mg to 650 mg / - Beef and vegetable stew: from 900 mg to 800 mg",
+            "problem": "The notice is about several products. Enter one at a time.",
+            "note": null
+          }
+        ],
+        "add": [],
+        "remove": [],
+        "notHandled": []
+      }
+    },
+    {
+      "id": "u13",
+      "tokens": 1343,
+      "score": {
+        "clear": [
+          "product",
+          "sodium"
+        ],
+        "right": [
+          "product",
+          "sodium"
+        ],
+        "silent": [],
+        "to_flag": 2,
+        "unflagged": [],
+        "kind_right": true,
+        "failed": false
+      },
+      "error": "",
+      "form": {
+        "isNotice": true,
+        "message": null,
+        "product": {
+          "id": "bar-05",
+          "name": "Cherry marzipan bar",
+          "problem": null
+        },
+        "values": [
+          {
+            "nutrient": "Sodium",
+            "value": 35,
+            "unrounded": 35,
+            "quote": "Per 40 g serving, fibre goes from 2 g to 4 g and sodium from 45 mg to 35 mg.",
+            "problem": null,
+            "note": "The notice gives one sodium amount. We assume it is also the amount before rounding."
+          }
+        ],
+        "add": [],
+        "remove": [],
+        "notHandled": [
+          "The new Cherry marzipan bar has more fibre.",
+          "Per 40 g serving, fibre goes from 2 g to 4 g and sodium from 45 mg to 35 mg.",
+          "Marketing also wants to print \"Source of fibre\" on the front."
+        ]
+      }
+    },
+    {
+      "id": "u14",
+      "tokens": 1119,
+      "score": {
+        "clear": [
+          "product"
+        ],
+        "right": [
+          "product"
+        ],
+        "silent": [],
+        "to_flag": 2,
+        "unflagged": [],
+        "kind_right": true,
+        "failed": false
+      },
+      "error": "",
+      "form": {
+        "isNotice": true,
+        "message": null,
+        "product": {
+          "id": "cereal-01",
+          "name": "Whole wheat flakes",
+          "problem": null
+        },
+        "values": [
+          {
+            "nutrient": "Sugars",
+            "value": null,
+            "unrounded": null,
+            "quote": "Les sucres passent donc de 8 g à 7 g par portion.",
+            "problem": "The serving size changes, so this amount cannot be compared with the current one.",
+            "note": null
+          }
+        ],
+        "add": [],
+        "remove": [],
+        "notHandled": [
+          "La portion indiquée sur la boîte de Flocons de blé entier passe de 35 g à 30 g."
+        ]
+      }
+    },
+    {
+      "id": "u15",
+      "tokens": 1037,
+      "score": {
+        "clear": [],
+        "right": [],
+        "silent": [],
+        "to_flag": 0,
+        "unflagged": [],
+        "kind_right": true,
+        "failed": false
+      },
+      "error": "",
+      "form": {
+        "isNotice": false,
+        "message": "This text does not describe a formula change that can be checked here. Nothing was started.",
+        "product": null,
+        "values": [],
+        "add": [],
+        "remove": [],
+        "notHandled": []
+      }
+    },
+    {
+      "id": "u16",
+      "tokens": 1033,
+      "score": {
+        "clear": [],
+        "right": [],
+        "silent": [],
+        "to_flag": 0,
+        "unflagged": [],
+        "kind_right": true,
+        "failed": false
+      },
+      "error": "",
+      "form": {
+        "isNotice": false,
+        "message": "This text does not describe a formula change that can be checked here. Nothing was started.",
+        "product": null,
+        "values": [],
+        "add": [],
+        "remove": [],
+        "notHandled": []
+      }
+    },
+    {
+      "id": "u17",
+      "tokens": 1166,
+      "score": {
+        "clear": [
+          "sugars"
+        ],
+        "right": [
+          "sugars"
+        ],
+        "silent": [],
+        "to_flag": 1,
+        "unflagged": [],
+        "kind_right": true,
+        "failed": false
+      },
+      "error": "",
+      "form": {
+        "isNotice": true,
+        "message": null,
+        "product": {
+          "id": null,
+          "name": null,
+          "problem": "\"marzipan bar\" is not the full name or the code of a product."
+        },
+        "values": [
+          {
+            "nutrient": "Sugars",
+            "value": 12,
+            "unrounded": null,
+            "quote": "Sugars go down from 14 g to 12 g per serving.",
+            "problem": null,
+            "note": "Not compared with the current amount, because the product is not known yet."
+          }
+        ],
+        "add": [
+          {
+            "id": null,
+            "english": null,
+            "french": null,
+            "quote": "The marzipan bar gets a new syrup in June.",
+            "problem": "\"syrup\" is not in the list of ingredients that can be added here."
+          }
+        ],
+        "remove": [],
+        "notHandled": []
+      }
+    },
+    {
+      "id": "u18",
+      "tokens": 1097,
+      "score": {
+        "clear": [
+          "product",
+          "sodium"
+        ],
+        "right": [
+          "product",
+          "sodium"
+        ],
+        "silent": [],
+        "to_flag": 1,
+        "unflagged": [],
+        "kind_right": true,
+        "failed": false
+      },
+      "error": "",
+      "form": {
+        "isNotice": true,
+        "message": null,
+        "product": {
+          "id": "bar-04",
+          "name": "Date and seed bar",
+          "problem": null
+        },
+        "values": [
+          {
+            "nutrient": "Sodium",
+            "value": 50,
+            "unrounded": 50,
+            "quote": "The recalculated sodium is 50 mg per serving.",
+            "problem": null,
+            "note": "The notice gives one sodium amount. We assume it is also the amount before rounding. The notice does not give the current amount, so it could not be compared."
+          }
+        ],
+        "add": [],
+        "remove": [],
+        "notHandled": [
+          "In the Date and seed bar we will use more rolled oats and fewer dates, as dates have become expensive."
+        ]
+      }
+    }
+  ]
+}

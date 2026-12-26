@@ -7,7 +7,7 @@ export function Header() {
       <header className="top">
         <nav className="wrap" aria-label="Main">
           <a className="name" href="/">Food label agent</a>
-          <a href={home}>Albert Dong</a>
+          <span className="links"><a href="/products/">Products</a><a href={home}>Albert Dong</a></span>
         </nav>
       </header>
     </>

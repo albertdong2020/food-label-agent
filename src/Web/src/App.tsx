@@ -247,6 +247,7 @@ export function App() {
             <section className="step stack current">
               <h2 id="current" tabIndex={-1}>{product?.name ?? run.change.product}</h2>
               <p>{run.change.reason}</p>
+              <p><a href={`/products/${run.change.product}/`}>See the product page</a></p>
               {info && <p role="status" className="banner">{info}</p>}
               {run.status !== 'Running' && <button type="button" className="text-button" disabled={busy} onClick={() => void another()}>Check another change</button>}
             </section>

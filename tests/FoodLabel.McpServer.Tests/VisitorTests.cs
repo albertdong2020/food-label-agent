@@ -53,6 +53,29 @@ public sealed class VisitorTests : BrowserTests
         AssertRealDataUntouched();
     }
 
+    /// <summary>批准后的样子只给批准的那位访客看，撤销后就没有了。</summary>
+    [Fact]
+    public async Task Only_the_visitor_who_approved_a_text_sees_it_on_the_product_page()
+    {
+        var (anna, ben) = (await StartAsync(), await StartAsync());
+        var published = await ProductAsync(null);
+        var id = await ProposeAsync(anna);
+        Assert.Null((await ProductAsync(anna))["yours"]); // 还没有批准
+
+        await SuccessAsync(anna, id, "approve");
+        var view = await ProductAsync(anna);
+        Assert.Equal(NewBody, (string)view["yours"]!["pages"]!.AsArray().Single(p => (string)p!["id"]! == "soup-01-page")!["body"]!["en-CA"]!);
+        Assert.True(JsonNode.DeepEquals(view["published"]!["product"], view["yours"]!["product"]));
+        Assert.True(JsonNode.DeepEquals(published["published"], view["published"]));
+        Assert.Null((await ProductAsync(ben))["yours"]);
+        Assert.Null((await ProductAsync(null))["yours"]);
+
+        await SuccessAsync(anna, id, "undo");
+        Assert.Null((await ProductAsync(anna))["yours"]);
+
+        async Task<JsonNode> ProductAsync(Browser? browser) => await JsonAsync(await SendAsync(HttpMethod.Get, "/api/products/soup-01", browser?.Cookie, null, null));
+    }
+
     [Fact]
     public async Task Tools_still_return_the_published_text_after_an_approval()
     {

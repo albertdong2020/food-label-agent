@@ -2,7 +2,7 @@
 
 When a recipe changes, which labels, web pages and promotions become wrong? This agent finds them, quotes the Canadian rule behind each problem, and drafts corrections. A person approves or rejects every one.
 
-**Try it: [albertdong-food-label.azurewebsites.net](https://albertdong-food-label.azurewebsites.net)**. You can also open the recorded run there, which needs no AI budget.
+**Try it: [albertdong-food-label.azurewebsites.net](https://albertdong-food-label.azurewebsites.net)**. You can also open the recorded run there, which needs no AI budget. The [product pages](https://albertdong-food-label.azurewebsites.net/products/) show the content it works on, and what your approved changes look like.
 
 I built this to show how I design, test and deploy an AI agent. The products are fictional, no food law expert has checked it, and it is not legal advice.
 

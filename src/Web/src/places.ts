@@ -41,8 +41,10 @@ export function placeName(place: Pick<Issue, 'entry' | 'field' | 'locale'>, entr
 
 export interface Piece { text: string; changed: boolean }
 
-/** Compares two texts word by word: the pieces of each, with those that the other does not have marked as changed. */
-export function compare(before: string, after: string): { before: Piece[]; after: Piece[] } {
+export interface MergedPiece { text: string; mark: 'del' | 'ins' | null }
+
+/** Compares two texts word by word: the pieces of each, with those that the other does not have marked as changed, and both in one text. */
+export function compare(before: string, after: string): { before: Piece[]; after: Piece[]; merged: MergedPiece[] } {
   const split = (s: string) => s.match(/\s+|[\p{L}\p{N}]+|[^\s\p{L}\p{N}]/gu) ?? [];
   const [a, b] = [split(before), split(after)];
   // same[i][j]: how many pieces a[i..] and b[j..] have in common, in order
@@ -50,19 +52,30 @@ export function compare(before: string, after: string): { before: Piece[]; after
   for (let i = a.length - 1; i >= 0; i--)
     for (let j = b.length - 1; j >= 0; j--) same[i]![j] = a[i] === b[j] ? same[i + 1]![j + 1]! + 1 : Math.max(same[i + 1]![j]!, same[i]![j + 1]!);
 
-  const result = { before: [] as Piece[], after: [] as Piece[] };
+  const result = { before: [] as Piece[], after: [] as Piece[], merged: [] as MergedPiece[] };
   const add = (to: Piece[], text: string, changed: boolean) => {
     const last = to.at(-1);
     if (last?.changed === changed) last.text += text;
     else to.push({ text, changed });
   };
+  const merge = (text: string, mark: MergedPiece['mark']) => {
+    const last = result.merged.at(-1);
+    if (last?.mark === mark) last.text += text;
+    else result.merged.push({ text, mark });
+  };
   let [i, j] = [0, 0];
   while (i < a.length || j < b.length) {
     if (i < a.length && j < b.length && a[i] === b[j]) {
+      merge(a[i]!, null);
       add(result.before, a[i++]!, false);
       add(result.after, b[j++]!, false);
-    } else if (j === b.length || (i < a.length && same[i + 1]![j]! >= same[i]![j + 1]!)) add(result.before, a[i++]!, true);
-    else add(result.after, b[j++]!, true);
+    } else if (j === b.length || (i < a.length && same[i + 1]![j]! >= same[i]![j + 1]!)) {
+      merge(a[i]!, 'del');
+      add(result.before, a[i++]!, true);
+    } else {
+      merge(b[j]!, 'ins');
+      add(result.after, b[j++]!, true);
+    }
   }
   return result;
 }

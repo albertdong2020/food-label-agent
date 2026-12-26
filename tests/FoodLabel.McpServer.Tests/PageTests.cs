@@ -103,6 +103,39 @@ public sealed class PageTests : BrowserTests
     }
 
     [Fact]
+    public async Task A_product_has_its_label_pages_and_promotions_and_needs_no_session()
+    {
+        var view = await JsonAsync(await SendAsync(HttpMethod.Get, "/api/products/soup-08", null, null, null));
+        Assert.Equal(("Low in sodium", "Faible teneur en sodium"), ((string)view["published"]!["product"]!["frontClaims"]!["en-CA"]![0]!, (string)view["published"]!["product"]!["frontClaims"]!["fr-CA"]![0]!));
+        Assert.Equal(["soup-08-page", "soup-08-recipe"], view["published"]!["pages"]!.AsArray().Select(p => (string)p!["id"]!));
+        Assert.Equal(["soup-08-promo"], view["published"]!["promos"]!.AsArray().Select(p => (string)p!["id"]!));
+        Assert.Null(view["yours"]);
+        Assert.Equal(HttpStatusCode.NotFound, (await SendAsync(HttpMethod.Get, "/api/products/soup-99", null, null, null)).StatusCode);
+    }
+
+    [Theory]
+    [InlineData("/products/", "products")]
+    [InlineData("/products/soup-08", "products")]
+    [InlineData("/products/soup-08/", "products")]
+    [InlineData("/", "home")]
+    [InlineData("/products/soup-08/x", null)]
+    [InlineData("/products/x.js", null)]
+    public async Task Every_product_address_opens_the_product_page(string path, string? expected)
+    {
+        var root = Directory.CreateTempSubdirectory("web-").FullName;
+        Directory.CreateDirectory(Path.Combine(root, "products"));
+        await File.WriteAllTextAsync(Path.Combine(root, "index.html"), "home");
+        await File.WriteAllTextAsync(Path.Combine(root, "products", "index.html"), "products");
+        using (var server = Server.WithWebHostBuilder(b => b.UseEnvironment("Production").UseWebRoot(root)))
+        {
+            var response = await server.CreateClient().GetAsync(path);
+            Assert.Equal(expected is null ? HttpStatusCode.NotFound : HttpStatusCode.OK, response.StatusCode);
+            if (expected is not null) Assert.Equal(expected, await response.Content.ReadAsStringAsync());
+        }
+        Directory.Delete(root, recursive: true);
+    }
+
+    [Fact]
     public async Task Only_scripts_of_this_site_can_run()
     {
         var response = await SendAsync(HttpMethod.Get, "/api/catalog", null, null, null);

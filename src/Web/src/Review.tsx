@@ -151,7 +151,7 @@ function PlaceCard({ place, run, entries, actions }: { place: Place; run: Run; e
         </details>
       ))}
       {draft && <Comparison draft={draft} />}
-      {draft && <Decision key={draft.id} draft={draft} canRewrite={place.drafts.length === 1} actions={actions} />}
+      {draft && <Decision key={draft.id} draft={draft} product={run.change.product} canRewrite={place.drafts.length === 1} actions={actions} />}
       {willRewrite(place) && run.status === 'Running' && <p className="working">The agent is working on a new draft.</p>}
       {failed && <p className="why">The agent could not write a draft that passes the checks, so a person has to. {failed}</p>}
       {rule && <p className="note">The agent suggests this company rule: “{rule}” It would only count for other texts after a person confirms it. That is not part of this demo.</p>}
@@ -174,7 +174,7 @@ function Text({ pieces, as: Mark, lang }: { pieces: Piece[]; as: 'del' | 'ins'; 
   return <p className="text" lang={lang}>{pieces.map((p, n) => (p.changed ? <Mark key={n}>{p.text}</Mark> : p.text))}</p>;
 }
 
-function Decision({ draft, canRewrite, actions }: { draft: Proposal; canRewrite: boolean; actions?: Actions }) {
+function Decision({ draft, product, canRewrite, actions }: { draft: Proposal; product: string; canRewrite: boolean; actions?: Actions }) {
   const [rejecting, setRejecting] = useState(false);
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
@@ -214,6 +214,7 @@ function Decision({ draft, canRewrite, actions }: { draft: Proposal; canRewrite:
       {actions && draft.status === 'Approved' && (
         <div className="actions">
           <button type="button" className="button outline" disabled={busy} onClick={() => act(() => actions.undo(draft.id))}>Undo</button>
+          <a href={`/products/${product}/`}>See it on the product page</a>
           <span className="note">You cannot approve this draft again after undoing it.</span>
         </div>
       )}

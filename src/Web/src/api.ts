@@ -4,10 +4,26 @@ export type Nutrient = 'SaturatedFat' | 'TransFat' | 'Sugars' | 'Sodium' | 'Calc
 export type Amounts = Partial<Record<
   'saturatedFatGrams' | 'transFatGrams' | 'sugarsGrams' | 'sodiumMilligrams' | 'unroundedSodiumMilligrams' | 'calciumMilligrams', number | null>>;
 
-export interface Product { id: string; sku: string; name: string; serving: string; current: Amounts; ingredients: string[] | null }
+export type Category = 'Soup' | 'Cereal' | 'SnackBar' | 'Yogurt' | 'FrozenEntree';
+export interface Product { id: string; sku: string; name: string; category: Category; serving: string; current: Amounts; ingredients: string[] | null }
 export interface Ingredient { id: string; english: string; french: string }
 export interface SampleNotice { id: string; title: string; text: string }
 export interface Catalog { products: Product[]; ingredients: Ingredient[]; notices: SampleNotice[]; entries: Record<string, string>; isBackup?: boolean }
+
+export type Locale = 'en-CA' | 'fr-CA';
+export type Localized<T> = Record<Locale, T>;
+export interface ProductDetails {
+  id: string; sku: string; category: Category; name: Localized<string>; ingredients: Localized<string>; allergenStatement: Localized<string>;
+  servingSizeValue: number; servingSizeUnit: string; saturatedFatGrams: number; transFatGrams: number; sugarsGrams: number; sodiumMilligrams: number; calciumMilligrams: number;
+  frontSymbolNutrients: ('SaturatedFat' | 'Sugars' | 'Sodium')[]; frontClaims: Localized<string[]>;
+}
+export interface ProductContent {
+  product: ProductDetails;
+  pages: { id: string; pageType: 'Product' | 'Recipe'; title: Localized<string>; body: Localized<string> }[];
+  promos: { id: string; channel: string; headline: Localized<string>; body: Localized<string> }[];
+}
+/** `yours` has the drafts that this visitor approved. It is null if there are none for this product. */
+export interface ProductView { published: ProductContent; yours: ProductContent | null; isBackup: boolean }
 
 export interface NoticeValue { nutrient: Nutrient; value: number | null; unrounded: number | null; quote: string; problem: string | null; note: string | null }
 export interface NoticeIngredient { id: string | null; english: string | null; french: string | null; quote: string; problem: string | null }
@@ -93,6 +109,7 @@ const get = async <T>(path: string) => (await send('GET', path)).data as T;
 const post = async <T>(path: string, body?: unknown) => (await send('POST', path, body)).data as T;
 
 export const getCatalog = () => get<Catalog>('/api/catalog');
+export const getProduct = (id: string) => get<ProductView>(`/api/products/${encodeURIComponent(id)}`);
 
 /** Starts a session, or goes on with the one this browser already has. */
 async function startSession() {

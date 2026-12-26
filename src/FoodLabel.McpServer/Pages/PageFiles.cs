@@ -18,6 +18,13 @@ public static class PageFiles
         });
 
         if (!Directory.Exists(app.Environment.WebRootPath)) return; // 没有做页面，例如只跑 eval 或测试
+        // 每个产品的网址都用同一个页面，页面自己看网址里是哪个产品。
+        app.Use((context, next) =>
+        {
+            if (context.Request.Path.StartsWithSegments("/products", out var rest) && rest.Value!.Trim('/') is { Length: > 0 } id && !id.Contains('/') && !id.Contains('.'))
+                context.Request.Path = "/products/index.html";
+            return next(context);
+        });
         app.UseDefaultFiles();
         app.UseStaticFiles(new StaticFileOptions
         {

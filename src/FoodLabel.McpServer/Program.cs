@@ -154,6 +154,7 @@ app.MapMcp("/mcp");
 // 下面都是给人用的，不是 MCP 工具，agent 在工具列表里看不到。
 app.MapVisitors();
 app.MapCatalog();
+app.MapProducts();
 app.MapHealth();
 if (!site.Public)
 {

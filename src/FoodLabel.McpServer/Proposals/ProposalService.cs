@@ -28,6 +28,9 @@ public sealed class ProposalService(
 
     public Proposal? Find(Guid id) => proposals.Find(id);
 
+    /// <summary>一个条目现在的草稿，包含批准过的修改。</summary>
+    public Task<JsonObject> ReadEntryAsync(string id) => entries.GetAsync(id);
+
     /// <summary>只存下建议，不碰 Contentful。</summary>
     public async Task<Proposal> ProposeAsync(
         string entryId, string field, string locale, string newValue, string reason, IReadOnlyList<string> quotes, CancellationToken cancellationToken)

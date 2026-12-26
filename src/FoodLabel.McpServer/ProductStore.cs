@@ -94,7 +94,8 @@ public sealed class ContentfulProductStore(
         return new PublishedEntry((string)sys["id"]!, (string)sys["contentType"]!["sys"]!["id"]!, (int)sys["revision"]!, entry["fields"]!.AsObject());
     }
 
-    private static List<T> Read<T>(List<JsonObject> entries, ContentTypeDefinition type) =>
+    /// <param name="entries">Contentful 的格式。访客的草稿也是这个格式。</param>
+    internal static List<T> Read<T>(IEnumerable<JsonObject> entries, ContentTypeDefinition type) =>
         entries.Where(e => (string?)e["sys"]!["contentType"]!["sys"]!["id"] == type.Id)
             .Select(e => ToRepositoryFormat(e, type).Deserialize<T>(ProductFileLoader.Options)!).ToList();
 

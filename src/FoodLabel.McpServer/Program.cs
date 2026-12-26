@@ -32,6 +32,7 @@ builder.Services.AddOptions<ContentfulOptions>().BindConfiguration("Contentful")
 if (!site.Public) builder.Services.AddOptions<ApprovalOptions>().BindConfiguration("Approval").ValidateDataAnnotations().ValidateOnStart();
 builder.Services.AddOptions<LimitOptions>().BindConfiguration("Limits").ValidateDataAnnotations()
     .Validate(o => !site.Public || o.Folder != "", "缺少 Limits:Folder").ValidateOnStart();
+builder.Services.AddOptions<AgentOptions>().BindConfiguration("Agent");
 builder.Services.AddOptions<ContentOptions>().BindConfiguration("Content");
 builder.Services.AddOptions<ProposalOptions>().BindConfiguration("Proposals");
 builder.Services.AddOptions<AzureOpenAIOptions>().BindConfiguration("AzureOpenAI").ValidateDataAnnotations().ValidateOnStart();
@@ -60,7 +61,8 @@ builder.Services.AddSingleton(s =>
         options.DailyTokens, s.GetRequiredService<TimeProvider>(), s.GetRequiredService<ILogger<DailyTokens>>());
 });
 builder.Services.AddSingleton<UsageLimiter>();
-builder.Services.AddSingleton<IAgent, UnavailableAgent>();
+builder.Services.AddHttpClient(HttpAgent.ClientName, c => c.Timeout = Timeout.InfiniteTimeSpan); // 时间由 RunService 管
+builder.Services.AddSingleton<IAgent, HttpAgent>();
 builder.Services.AddSingleton<RunService>();
 
 // Albert 的那一份。整个程序只有这里建立能写入的 client，线上不建立。

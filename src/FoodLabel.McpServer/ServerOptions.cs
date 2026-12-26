@@ -43,6 +43,12 @@ public sealed class LimitOptions
     public string Folder { get; set; } = "";
 }
 
+public sealed class AgentOptions
+{
+    /// <summary>Python 的服务在哪里。只在同一台机器里连。</summary>
+    public string Url { get; set; } = "http://127.0.0.1:8000";
+}
+
 public sealed class ContentOptions
 {
     /// <summary>不填就读 Contentful。填了就改读这个文件夹里的产品，相对路径从仓库根目录算起。只给 eval 用。</summary>

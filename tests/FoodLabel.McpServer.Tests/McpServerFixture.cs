@@ -27,6 +27,8 @@ public sealed class McpServerFixture : WebApplicationFactory<Program>
     public FakeManagementApi Management { get; } = new();
     public LogRecorder Logs { get; } = new();
     public FakeAgent Agent { get; } = new();
+    /// <summary>填了就不用假的 agent，连这个网址上的 Python 服务。</summary>
+    public string? AgentUrl { get; init; }
     /// <summary>线上的设置：没有批准密钥，也没有能写 Contentful 的 token。</summary>
     public (int Port, int McpPort)? PublicPorts { get; init; }
     public TestTime Time { get; } = new();
@@ -46,12 +48,13 @@ public sealed class McpServerFixture : WebApplicationFactory<Program>
             builder.UseSetting("Site:McpPort", mcpPort.ToString());
         }
         builder.UseSetting("Proposals:Folder", ProposalFolder);
+        if (AgentUrl is not null) builder.UseSetting("Agent:Url", AgentUrl);
         builder.ConfigureLogging(l => l.SetMinimumLevel(LogLevel.Trace).AddProvider(Logs));
         builder.UseSetting("AzureOpenAI:Endpoint", "https://example.openai.azure.com");
         builder.ConfigureTestServices(services =>
         {
             services.AddSingleton<TimeProvider>(Time);
-            services.AddSingleton<IAgent>(Agent);
+            if (AgentUrl is null) services.AddSingleton<IAgent>(Agent);
             services.AddHttpClient("contentful").ConfigurePrimaryHttpMessageHandler(() => Contentful);
             services.AddHttpClient("contentful-management").ConfigurePrimaryHttpMessageHandler(() => Management);
             services.AddSingleton<IPassageSearch>(new KeywordSearch(PassageBuilder.LoadFolder(Path.Combine(Root, "docs", "sources", "2026-12-24"), 1200)));

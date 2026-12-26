@@ -15,12 +15,12 @@ namespace FoodLabel.McpServer.Tests;
 /// <summary>假的 agent：做什么由测试决定。默认马上结束。</summary>
 public sealed class FakeAgent : IAgent
 {
-    public delegate Task<AgentOutcome> Work(AgentTask task, Action<string> onStep, CancellationToken cancellationToken);
+    public delegate Task<AgentOutcome> Work(AgentTask task, Action<AgentStep> onStep, CancellationToken cancellationToken);
 
     public Work Script { get; set; } = (_, _, _) => Task.FromResult(new AgentOutcome(AgentResult.Finished, 0));
     public ConcurrentQueue<AgentTask> Tasks { get; } = new();
 
-    public Task<AgentOutcome> RunAsync(AgentTask task, Action<string> onStep, CancellationToken cancellationToken)
+    public Task<AgentOutcome> RunAsync(AgentTask task, Action<AgentStep> onStep, CancellationToken cancellationToken)
     {
         Tasks.Enqueue(task);
         return Script(task, onStep, cancellationToken);
@@ -33,7 +33,7 @@ public abstract class BrowserTests : IDisposable
     protected const string Site = "https://localhost";
     protected const string NewBody = "Ripe tomatoes simmered with onion and garlic until smooth.";
 
-    protected McpServerFixture Server { get; } = new();
+    protected McpServerFixture Server { get; init; } = new();
 
     public void Dispose()
     {

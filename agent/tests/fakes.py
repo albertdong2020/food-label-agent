@@ -1,9 +1,12 @@
 """假的模型和假的工具。样本来自真正的 server，由 .NET 的 AgentFixtureTests 保证一致。"""
 
+import asyncio
 import json
+import re
 from pathlib import Path
+from types import SimpleNamespace
 
-from food_label_agent.answers import Allergens, Claims, Differences, Draft, EvidenceStep, RuleSuggestion
+from food_label_agent.answers import Allergens, Claims, Differences, Draft, EvidenceStep, Mentions, RuleSuggestion, Statements
 from food_label_agent.tools import ToolError
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -46,6 +49,8 @@ class FakeTools:
                 rule = {"id": f"r{len(self.rules) + 1}", "status": "Pending", "language": arguments["language"], "text": arguments["text"]}
                 self.rules.append(rule)
                 return rule
+            case "get_source_versions":
+                return [{"reference": r, "summary": f"Version of {r}"} for r in arguments["references"]]
             case _ if name in self.data:
                 return self.data[name]
         raise ToolError(f"没有这个工具：{name}")
@@ -77,6 +82,36 @@ class FakeModel:
         if isinstance(answer, list):
             return answer.pop(0) if len(answer) > 1 else answer[0]
         return answer
+
+
+class FakeClient:
+    """假的 OpenAI client，回答由 model 决定，每次用 100 token。给 HTTP 服务的测试用，走的是真正的 AzureModel。"""
+
+    def __init__(self, model, delay=0):
+        self.model, self.delay, self.responses = model, delay, self  # client.responses.parse(...)
+        self.started = 0
+
+    async def parse(self, *, input, text_format, **_):
+        self.started += 1
+        await asyncio.sleep(self.delay)
+        answer = await self.model.ask("", json.loads(input), text_format)
+        return SimpleNamespace(usage=SimpleNamespace(input_tokens=70, output_tokens=30), output_parsed=answer, status="completed")
+
+
+def soup_08_model():
+    """soup-08 的钠升高时，找出全部"低钠"的说法，草稿只删掉它们。拒绝后重写时，再加上几个字。"""
+    pattern = re.compile(r"low in sodium|faible teneur en sodium", re.IGNORECASE)
+
+    def claims(data):
+        return Claims(claims=[claim(t["entry"], t["field"], t["locale"], m.group()) for t in data["texts"] for m in pattern.finditer(t["text"])])
+
+    def draft(data):
+        text = data["text"]
+        for phrase in data["remove"]:
+            text = text.replace(phrase, "")
+        return Draft(text=text + (" Bon appétit." if data["feedback"] else ""))
+
+    return FakeModel(Claims=claims, Draft=draft, Mentions=Mentions(mentions=[]), Statements=Statements(statements=[]))
 
 
 def claim(entry, field, locale, phrase, subject="LowInSodium", about=True):

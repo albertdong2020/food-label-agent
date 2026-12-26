@@ -86,6 +86,7 @@ public sealed class RunService(IAgent agent, UsageLimiter limiter, TimeProvider 
 
     private async Task WorkAsync(Workspace workspace, AgentTask task, Work work)
     {
+        const string tooLong = "The agent took too long, so it was stopped.";
         var (status, problem, report) = (RunStatus.Failed, (string?)"The agent stopped because of an error.", (JsonElement?)null);
         using (work) // 先让出位置，再改状态，否则页面一看到结束就重新运行，会被自己挡住
         {
@@ -94,13 +95,15 @@ public sealed class RunService(IAgent agent, UsageLimiter limiter, TimeProvider 
             try
             {
                 // WaitAsync：agent 不理会取消时，也照样按时停下。
-                var outcome = await agent.RunAsync(task, text => AddStep(workspace, task.RunId, text), stop.Token).WaitAsync(stop.Token);
+                var outcome = await agent.RunAsync(task, step => AddStep(workspace, task.RunId, step), stop.Token).WaitAsync(stop.Token);
                 if (outcome.Tokens is { } tokens) work.Finish(tokens);
                 (status, problem) = outcome.Result switch
                 {
                     AgentResult.Waiting => (RunStatus.Waiting, null),
                     AgentResult.Finished => (RunStatus.Finished, null),
                     AgentResult.LimitReached => (RunStatus.Failed, "The agent reached the limit for one run, so it was stopped."),
+                    AgentResult.TimedOut => (RunStatus.Failed, tooLong),
+                    AgentResult.Unavailable => (RunStatus.Failed, "The agent is not available right now."),
                     AgentResult.ProgressLost => (RunStatus.Lost, "The agent was restarted and lost its progress."),
                     _ => (status, problem)
                 };
@@ -108,7 +111,7 @@ public sealed class RunService(IAgent agent, UsageLimiter limiter, TimeProvider 
             }
             catch (OperationCanceledException) when (timeout.IsCancellationRequested)
             {
-                problem = "The agent took too long, so it was stopped.";
+                problem = tooLong;
             }
             catch (Exception ex)
             {
@@ -139,7 +142,7 @@ public sealed class RunService(IAgent agent, UsageLimiter limiter, TimeProvider 
             lock (workspace.Runs)
                 Update(workspace, id, r => r with
                 {
-                    Status = status, Report = report,
+                    Status = status, Report = report ?? r.Report, // 继续时出错，上次的报告还能看
                     Problem = problem is null ? null : problem + " Suggestions that were still waiting are cancelled, and changes you approved are kept. You can run it again."
                 });
             logger.LogInformation("运行 {Id}：{Status}", id, status);
@@ -153,10 +156,10 @@ public sealed class RunService(IAgent agent, UsageLimiter limiter, TimeProvider 
         foreach (var id in proposals.Where(p => !shared.Contains(p))) await workspace.Proposals.CancelAsync(id, CancelNote);
     }
 
-    private void AddStep(Workspace workspace, Guid id, string text)
+    private void AddStep(Workspace workspace, Guid id, AgentStep step)
     {
         lock (workspace.Runs)
-            if (_running.ContainsKey(id)) Update(workspace, id, r => r with { Steps = [.. r.Steps, new RunStep(time.GetUtcNow(), text)] });
+            if (_running.ContainsKey(id)) Update(workspace, id, r => r with { Steps = [.. r.Steps, new RunStep(time.GetUtcNow(), step.By, step.Text, step.Tokens, step)] });
     }
 
     private static void Update(Workspace workspace, Guid id, Func<Run, Run> change) => workspace.Runs.Save(change(workspace.Runs.Find(id)!));

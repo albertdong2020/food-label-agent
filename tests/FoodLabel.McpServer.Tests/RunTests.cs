@@ -326,7 +326,7 @@ public sealed class RunTests : BrowserTests
             var parts = change.Split(':', 2);
             var text = parts.Length == 2 ? parts[1] : parts[0] == "title" ? "Smooth tomato soup" : NewBody;
             ProposalId(await CallToolAsync(task.RunId.ToString(), "propose_change", Arguments(parts[0], text)));
-            onStep($"Suggested {parts[0]}");
+            onStep(new("code", $"Suggested {parts[0]}"));
         }
         return new AgentOutcome(AgentResult.Waiting, 1000);
     };

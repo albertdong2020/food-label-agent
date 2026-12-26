@@ -48,7 +48,8 @@ public sealed record RunChange(string Id, string Product, string Reason, Formula
 }
 
 /// <summary>agent 做完的一步，显示在页面上。</summary>
-public sealed record RunStep(DateTimeOffset At, string Text);
+/// <param name="Full">连同模型看到的和回答的全部内容，比较大，所以要看时才单独取。</param>
+public sealed record RunStep(DateTimeOffset At, string By, string Text, int? Tokens, [property: JsonIgnore] AgentStep Full);
 
 /// <summary>一次运行。每次改变都换成新的一份，所以读的人不会看到改了一半的内容。</summary>
 /// <param name="Id">随机编号，也是 agent 调用工具时带的编号。</param>

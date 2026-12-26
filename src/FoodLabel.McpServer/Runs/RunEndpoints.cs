@@ -19,6 +19,10 @@ public static class RunEndpoints
         runs.MapGet("/{id:guid}", (Guid id, HttpContext http) =>
             VisitorEndpoints.Visitor(http).Workspace.Runs.Find(id) is { } run ? Results.Ok(run) : NotFound("This run does not exist."));
 
+        // 一步的全部内容：模型看到了什么，回答了什么。
+        runs.MapGet("/{id:guid}/steps/{index:int}", (Guid id, int index, HttpContext http) =>
+            VisitorEndpoints.Visitor(http).Workspace.Runs.Find(id)?.Steps.ElementAtOrDefault(index) is { } step ? Results.Ok(step.Full) : NotFound("This step does not exist."));
+
         runs.MapPost("/", async (RunRequest request, HttpContext http, RunService service, IProductStore store) =>
         {
             // 全部检查完才开始，不合格的不花 token，也不算用掉一次。

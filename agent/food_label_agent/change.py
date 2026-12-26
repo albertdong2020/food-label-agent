@@ -49,6 +49,24 @@ class State(TypedDict, total=False):
     report: dict
 
 
+def make_report(state):
+    """collect 做完以后，随时可以做报告。停下等批准时，页面也要显示。"""
+    result = state["result"]
+    return {
+        "product_id": state["change"]["product"],
+        "change": state["change"],
+        "changed": result["changed"],
+        "mentioned": state["mentioned"],
+        "issues": checks.unique(state["issues"]),
+        "fixes": state["fixes"],
+        "not_checked": result["after"]["rules"]["notChecked"] + [
+            "Whether the English and French texts agree: the product review checks this",
+            "Mentions that use neither the product name nor its category: code cannot list them",
+            "Whether a removed ingredient is still named in the allergen statement",
+        ],
+    }
+
+
 def build_change_graph(tools, model, checkpointer=None):
 
     async def load(state):
@@ -131,20 +149,7 @@ def build_change_graph(tools, model, checkpointer=None):
         return {"fixes": change_checks.to_fix(state["content"], state["change"], checks.unique(state["issues"]))}
 
     async def finish(state):
-        result = state["result"]
-        return {"report": {
-            "product_id": state["change"]["product"],
-            "change": state["change"],
-            "changed": result["changed"],
-            "mentioned": state["mentioned"],
-            "issues": checks.unique(state["issues"]),
-            "fixes": state["fixes"],
-            "not_checked": result["after"]["rules"]["notChecked"] + [
-                "Whether the English and French texts agree: the product review checks this",
-                "Mentions that use neither the product name nor its category: code cannot list them",
-                "Whether a removed ingredient is still named in the allergen statement",
-            ],
-        }}
+        return {"report": make_report(state)}
 
     graph = StateGraph(State)
     for node in (load, confirm_mentions, find_claims, find_evidence, find_allergens, find_statements, collect, finish):

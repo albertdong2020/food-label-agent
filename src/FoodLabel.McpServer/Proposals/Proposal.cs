@@ -44,4 +44,4 @@ public sealed record Proposal(
     DateTimeOffset? DecidedAt = null,
     int? SavedVersion = null,
     IReadOnlyList<string>? ChangedFields = null,
-    string? Note = null);
+    string? Note = null) : IRecord;

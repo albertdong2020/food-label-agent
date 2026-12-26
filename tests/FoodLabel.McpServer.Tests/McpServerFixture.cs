@@ -25,19 +25,29 @@ public sealed class McpServerFixture : WebApplicationFactory<Program>
     public FakeDeliveryApi Contentful { get; } = new();
     public FakeManagementApi Management { get; } = new();
     public LogRecorder Logs { get; } = new();
+    /// <summary>线上的设置：没有批准密钥，也没有能写 Contentful 的 token。</summary>
+    public (int Port, int McpPort)? PublicPorts { get; init; }
+    public TestTime Time { get; } = new();
     public string ProposalFolder { get; init; } = Directory.CreateTempSubdirectory("proposals-").FullName;
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseSetting("Contentful:SpaceId", "space1");
         builder.UseSetting("Contentful:DeliveryToken", "secret-delivery-token");
-        builder.UseSetting("Contentful:ManagementToken", FakeManagementApi.Token);
-        builder.UseSetting("Approval:Key", ApprovalKey);
+        builder.UseSetting("Contentful:ManagementToken", PublicPorts is null ? FakeManagementApi.Token : "");
+        builder.UseSetting("Approval:Key", PublicPorts is null ? ApprovalKey : "");
+        if (PublicPorts is var (port, mcpPort))
+        {
+            builder.UseSetting("Site:Public", "true");
+            builder.UseSetting("Site:Port", port.ToString());
+            builder.UseSetting("Site:McpPort", mcpPort.ToString());
+        }
         builder.UseSetting("Proposals:Folder", ProposalFolder);
         builder.ConfigureLogging(l => l.SetMinimumLevel(LogLevel.Trace).AddProvider(Logs));
         builder.UseSetting("AzureOpenAI:Endpoint", "https://example.openai.azure.com");
         builder.ConfigureTestServices(services =>
         {
+            services.AddSingleton<TimeProvider>(Time);
             services.AddHttpClient("contentful").ConfigurePrimaryHttpMessageHandler(() => Contentful);
             services.AddHttpClient("contentful-management").ConfigurePrimaryHttpMessageHandler(() => Management);
             services.AddSingleton<IPassageSearch>(new KeywordSearch(PassageBuilder.LoadFolder(Path.Combine(Root, "docs", "sources", "2026-12-24"), 1200)));
@@ -61,6 +71,13 @@ public sealed class McpServerFixture : WebApplicationFactory<Program>
             if (Directory.Exists(Path.Combine(dir.FullName, "data", "products"))) return dir.FullName;
         throw new DirectoryNotFoundException("找不到 data/products");
     }
+}
+
+/// <summary>可以往后拨的时钟。</summary>
+public sealed class TestTime : TimeProvider
+{
+    public TimeSpan Ahead { get; set; }
+    public override DateTimeOffset GetUtcNow() => base.GetUtcNow() + Ahead;
 }
 
 public sealed class LogRecorder : ILoggerProvider, ILogger

@@ -11,21 +11,21 @@ public static class CompanyRuleEndpoints
     {
         var group = app.MapGroup("/company-rules").RequireApprovalKey();
 
-        group.MapGet("/", (CompanyRuleService service) => service.All);
-        group.MapPost("/", (NewRule rule, CompanyRuleService service) =>
+        group.MapGet("/", (MainWorkspace main) => main.Workspace.Rules.All);
+        group.MapPost("/", (NewRule rule, MainWorkspace main) =>
         {
             try
             {
-                return ToResult(service.Add(rule.Language, rule.Text));
+                return ToResult(main.Workspace.Rules.Add(rule.Language, rule.Text));
             }
             catch (InvalidRuleException ex)
             {
                 return Results.Json(new RuleDecision(null, ex.Message), statusCode: StatusCodes.Status400BadRequest);
             }
         });
-        group.MapPost("/{id:guid}/approve", (Guid id, CompanyRuleService service) => ToResult(service.Approve(id)));
-        group.MapPost("/{id:guid}/reject", (Guid id, CompanyRuleService service) => ToResult(service.Reject(id)));
-        group.MapPost("/{id:guid}/disable", (Guid id, CompanyRuleService service) => ToResult(service.Disable(id)));
+        group.MapPost("/{id:guid}/approve", (Guid id, MainWorkspace main) => ToResult(main.Workspace.Rules.Approve(id)));
+        group.MapPost("/{id:guid}/reject", (Guid id, MainWorkspace main) => ToResult(main.Workspace.Rules.Reject(id)));
+        group.MapPost("/{id:guid}/disable", (Guid id, MainWorkspace main) => ToResult(main.Workspace.Rules.Disable(id)));
     }
 
     private static IResult ToResult(RuleDecision decision) => decision switch

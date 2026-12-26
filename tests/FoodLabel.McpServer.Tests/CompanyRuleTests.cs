@@ -120,7 +120,7 @@ public sealed class CompanyRuleTests : IDisposable
         await using var client = await restarted.ConnectAsync();
 
         Assert.Contains("tray", Text(await client.CallToolAsync("get_company_rules")));
-        Assert.Single(restarted.Services.GetService(typeof(ProposalService)) is ProposalService s ? s.All : []);
+        Assert.Single(restarted.Services.GetService(typeof(MainWorkspace)) is MainWorkspace main ? main.Workspace.Proposals.All : []);
     }
 
     // ---- 共用 ----

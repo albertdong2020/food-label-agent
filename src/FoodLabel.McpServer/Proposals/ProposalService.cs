@@ -13,9 +13,9 @@ public sealed class InvalidProposalException(string message) : Exception(message
 /// <param name="Problem">没有执行的原因；null 表示已经执行。</param>
 public sealed record Decision(Proposal? Proposal, string? Problem = null);
 
-/// <summary>整个 server 里唯一能写 Contentful 的地方，而且只在人批准或撤销时才写。</summary>
+/// <summary>整个 server 里唯一写入内容的地方，而且只在人批准或撤销时才写。写到哪里由 entries 决定：Contentful，或者访客自己的副本。</summary>
 public sealed class ProposalService(
-    ContentfulClient contentful, ProposalFiles proposals, IProductStore store, RegulationLibrary library, SourceVersions versions, TimeProvider time, ILogger<ProposalService> logger)
+    IEntryStore entries, MemoryRecords<Proposal> proposals, IProductStore store, RegulationLibrary library, SourceVersions versions, TimeProvider time, ILogger<ProposalService> logger)
 {
     private const int MinQuoteLength = 20;
     private const int MaxQuotes = 5;
@@ -70,7 +70,7 @@ public sealed class ProposalService(
 
     public Task<Decision> ApproveAsync(Guid id) => DecideAsync(id, ProposalStatus.Pending, async proposal =>
     {
-        var entry = await contentful.GetEntryAsync(proposal.EntryId);
+        var entry = await entries.GetAsync(proposal.EntryId);
         if (FindOutsideChange(entry, proposal, proposal.OldValue) is { } problem)
             return new Decision(Save(proposal, ProposalStatus.Outdated, problem), problem);
 
@@ -83,7 +83,7 @@ public sealed class ProposalService(
     /// <summary>把草稿恢复成原来的文字。发布以后不能用这个撤销，要重新提建议。</summary>
     public Task<Decision> UndoAsync(Guid id) => DecideAsync(id, ProposalStatus.Approved, async proposal =>
     {
-        var entry = await contentful.GetEntryAsync(proposal.EntryId);
+        var entry = await entries.GetAsync(proposal.EntryId);
         if (Version(entry) != LastSavedVersion(proposal.EntryId))
             return new Decision(proposal, "This entry was changed or published after the draft was saved, so it cannot be undone automatically");
         if (FindOutsideChange(entry, proposal, proposal.NewValue) is { } problem) return new Decision(proposal, problem);
@@ -117,7 +117,7 @@ public sealed class ProposalService(
         Save(proposal, working);
         try
         {
-            var saved = await contentful.SaveDraftAsync(entry, after);
+            var saved = await entries.SaveDraftAsync(entry, after);
             return new Decision(Save(proposal with
             {
                 SavedVersion = Version(saved),

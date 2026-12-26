@@ -8,15 +8,25 @@ using FoodLabel.McpServer;
 using FoodLabel.McpServer.CompanyRules;
 using FoodLabel.McpServer.Proposals;
 using FoodLabel.McpServer.Tools;
+using FoodLabel.McpServer.Visitors;
 using FoodLabel.Retrieval;
 using Microsoft.Extensions.Options;
 using ModelContextProtocol;
 
 var builder = WebApplication.CreateBuilder(args);
 
+var site = builder.Configuration.GetSection("Site").Get<SiteOptions>() ?? new();
+if (site.Public)
+    builder.WebHost.ConfigureKestrel(o =>
+    {
+        o.ListenAnyIP(site.Port);
+        o.ListenLocalhost(site.McpPort);
+    });
+
 // 缺少设置时启动就报错，不等到第一次调用。
-builder.Services.AddOptions<ContentfulOptions>().BindConfiguration("Contentful").ValidateDataAnnotations().ValidateOnStart();
-builder.Services.AddOptions<ApprovalOptions>().BindConfiguration("Approval").ValidateDataAnnotations().ValidateOnStart();
+builder.Services.AddOptions<ContentfulOptions>().BindConfiguration("Contentful").ValidateDataAnnotations()
+    .Validate(o => site.Public || o.ManagementToken != "", "缺少 Contentful:ManagementToken").ValidateOnStart();
+if (!site.Public) builder.Services.AddOptions<ApprovalOptions>().BindConfiguration("Approval").ValidateDataAnnotations().ValidateOnStart();
 builder.Services.AddOptions<ContentOptions>().BindConfiguration("Content");
 builder.Services.AddOptions<ProposalOptions>().BindConfiguration("Proposals");
 builder.Services.AddOptions<AzureOpenAIOptions>().BindConfiguration("AzureOpenAI").ValidateDataAnnotations().ValidateOnStart();
@@ -30,19 +40,32 @@ builder.Services.AddSingleton<IProductStore>(s => s.GetRequiredService<IOptions<
     : new ContentfulProductStore(
         s.GetRequiredService<IHttpClientFactory>().CreateClient("contentful"), s.GetRequiredService<IOptions<ContentfulOptions>>(), s.GetRequiredService<TimeProvider>()));
 
-// 能写入的 client 只交给 ProposalService，工具拿不到。
-builder.Services.AddSingleton(s =>
-{
-    var options = s.GetRequiredService<IOptions<ContentfulOptions>>().Value;
-    var client = new ContentfulClient(s.GetRequiredService<IHttpClientFactory>().CreateClient("contentful-management"),
-        options.SpaceId, options.Environment, options.ManagementToken);
-    return new ProposalService(client, new ProposalFiles(ProposalFolder(s)),
-        s.GetRequiredService<IProductStore>(), s.GetRequiredService<RegulationLibrary>(), s.GetRequiredService<SourceVersions>(), s.GetRequiredService<TimeProvider>(),
-        s.GetRequiredService<ILogger<ProposalService>>());
-});
+// 每位访客一份，全部在内存里，没有能写 Contentful 的 client。
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddSingleton(s => new VisitorRegistry(
+    () => NewWorkspace(s, new VisitorEntryStore(s.GetRequiredService<IProductStore>()), new MemoryRecords<Proposal>(), new MemoryRecords<CompanyRule>()),
+    s.GetRequiredService<TimeProvider>()));
+builder.Services.AddHostedService<VisitorCleanup>();
+builder.Services.AddSingleton<CurrentWorkspace>();
 
-builder.Services.AddSingleton(s => new CompanyRuleService(Path.Combine(ProposalFolder(s), "company-rules"),
-    s.GetRequiredService<ProposalService>(), s.GetRequiredService<TimeProvider>(), s.GetRequiredService<ILogger<CompanyRuleService>>()));
+// Albert 的那一份。整个程序只有这里建立能写入的 client，线上不建立。
+if (!site.Public)
+    builder.Services.AddSingleton(s =>
+    {
+        var options = s.GetRequiredService<IOptions<ContentfulOptions>>().Value;
+        var client = new ContentfulClient(s.GetRequiredService<IHttpClientFactory>().CreateClient("contentful-management"),
+            options.SpaceId, options.Environment, options.ManagementToken);
+        return new MainWorkspace(NewWorkspace(s, new ContentfulEntryStore(client),
+            new FileRecords<Proposal>(ProposalFolder(s)), new FileRecords<CompanyRule>(Path.Combine(ProposalFolder(s), "company-rules"))));
+    });
+
+static Workspace NewWorkspace(IServiceProvider s, IEntryStore entries, MemoryRecords<Proposal> proposals, MemoryRecords<CompanyRule> rules)
+{
+    var time = s.GetRequiredService<TimeProvider>();
+    var service = new ProposalService(entries, proposals, s.GetRequiredService<IProductStore>(), s.GetRequiredService<RegulationLibrary>(),
+        s.GetRequiredService<SourceVersions>(), time, s.GetRequiredService<ILogger<ProposalService>>());
+    return new Workspace(service, new CompanyRuleService(rules, service, time, s.GetRequiredService<ILogger<CompanyRuleService>>()));
+}
 
 static string ProposalFolder(IServiceProvider s) =>
     s.GetRequiredService<IOptions<ProposalOptions>>().Value.Folder is { Length: > 0 } folder ? folder : s.GetRequiredService<RepositoryFiles>().Proposals;
@@ -82,9 +105,21 @@ builder.Services.ConfigureHttpJsonOptions(o =>
 });
 
 var app = builder.Build();
+if (site.Public)
+    // 按连接实际用的端口判断。不看 Host 请求头，因为那是对方写的。
+    app.Use((context, next) =>
+    {
+        if (context.Request.Path.StartsWithSegments("/mcp") == (context.Connection.LocalPort == site.McpPort)) return next(context);
+        context.Response.StatusCode = StatusCodes.Status404NotFound;
+        return Task.CompletedTask;
+    });
 app.MapMcp("/mcp");
-// 给人用的，不是 MCP 工具，agent 在工具列表里看不到。
-app.MapApprovals();
-app.MapCompanyRules();
+// 下面都是给人用的，不是 MCP 工具，agent 在工具列表里看不到。
+app.MapVisitors();
+if (!site.Public)
+{
+    app.MapApprovals();
+    app.MapCompanyRules();
+}
 app.Logger.LogInformation("产品内容来自 {Source}", app.Services.GetRequiredService<IOptions<ContentOptions>>().Value.Folder is { Length: > 0 } source ? $"本机文件夹 {source}，不能提修改建议" : "Contentful");
 app.Run();

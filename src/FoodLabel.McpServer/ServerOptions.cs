@@ -13,9 +13,24 @@ public sealed class ContentfulOptions
     [Required(ErrorMessage = "缺少 Contentful:DeliveryToken")]
     public string DeliveryToken { get; set; } = "";
 
-    /// <summary>Content Management API 的 token，能写入。只在人批准或撤销时使用。</summary>
-    [Required(ErrorMessage = "缺少 Contentful:ManagementToken")]
+    /// <summary>Content Management API 的 token，能写入。只在人批准或撤销时使用。线上不用填，见 SiteOptions。</summary>
     public string ManagementToken { get; set; } = "";
+}
+
+/// <summary>放到网上时的设置。</summary>
+public sealed class SiteOptions
+{
+    /// <summary>
+    /// true：只有访客的接口，不开放旧的批准接口，不能写 Contentful，/mcp 只在本机的 McpPort 上。
+    /// false：在自己的电脑上用，全部接口都在同一个端口。
+    /// </summary>
+    public bool Public { get; set; }
+
+    /// <summary>页面和 API 用的端口。</summary>
+    public int Port { get; set; } = 8080;
+
+    /// <summary>MCP 用的端口，只有同一台机器能连。</summary>
+    public int McpPort { get; set; } = 5190;
 }
 
 public sealed class ContentOptions

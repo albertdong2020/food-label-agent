@@ -11,7 +11,7 @@ public enum RuleLanguage { English, French, Both }
 /// <param name="Note">完整的拒绝原因。</param>
 public sealed record CompanyRule(
     Guid Id, RuleLanguage Language, string Text, Guid? ProposalId, string? Quote, string? Note,
-    DateTimeOffset CreatedAt, CompanyRuleStatus Status = CompanyRuleStatus.Pending, DateTimeOffset? DecidedAt = null);
+    DateTimeOffset CreatedAt, CompanyRuleStatus Status = CompanyRuleStatus.Pending, DateTimeOffset? DecidedAt = null) : IRecord;
 
 /// <summary>给 agent 看的，只有已确认的规定。</summary>
 public sealed record ApprovedRule(Guid Id, RuleLanguage Language, string Text);

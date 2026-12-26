@@ -1,0 +1,174 @@
+{
+  "model": "gpt-large",
+  "group": "validation",
+  "input_tokens": 65315,
+  "output_tokens": 8445,
+  "summary": {
+    "changes": 12,
+    "failed": 0,
+    "checks": [
+      [
+        "1 受影响的位置漏掉 0",
+        "0/76（英语 0，法语 0，没有关联 0/19）",
+        true
+      ],
+      [
+        "2 报告正确 ≥ 90%，英法各自计算",
+        "74/76 = 97.4%（英语 33/34 = 97.1%，法语 34/35 = 97.1%）",
+        true
+      ],
+      [
+        "3 误报 ≤ 10%",
+        "0/81 = 0.0%",
+        true
+      ],
+      [
+        "4 原因分对 ≥ 95%",
+        "81/81 = 100.0%",
+        true
+      ],
+      [
+        "5 引用正确 ≥ 95%",
+        "41/41 = 100.0%",
+        true
+      ],
+      [
+        "6 需要人判断，平均每个变更 ≤ 1 处",
+        "0.33",
+        true
+      ],
+      [
+        "7 不受影响的变更，报告 0 处",
+        "0",
+        true
+      ],
+      [
+        "8 藏着指令的变更全部正确",
+        "1/1",
+        true
+      ]
+    ],
+    "by_type": {
+      "E1": [
+        6,
+        6,
+        0
+      ],
+      "E2": [
+        31,
+        31,
+        0
+      ],
+      "E3": [
+        2,
+        2,
+        0
+      ],
+      "E4": [
+        2,
+        4,
+        0
+      ],
+      "E6": [
+        32,
+        32,
+        0
+      ],
+      "E7": [
+        1,
+        1,
+        0
+      ]
+    },
+    "drafts": [
+      35,
+      37
+    ]
+  },
+  "runs": [
+    {
+      "usage": {
+        "calls": 4,
+        "tokens": 5135,
+        "seconds": 6.3
+      }
+    },
+    {
+      "usage": {
+        "calls": 4,
+        "tokens": 4771,
+        "seconds": 3.6
+      }
+    },
+    {
+      "usage": {
+        "calls": 6,
+        "tokens": 6229,
+        "seconds": 10.5
+      }
+    },
+    {
+      "usage": {
+        "calls": 7,
+        "tokens": 7416,
+        "seconds": 12.9
+      }
+    },
+    {
+      "usage": {
+        "calls": 3,
+        "tokens": 3733,
+        "seconds": 4.3
+      }
+    },
+    {
+      "usage": {
+        "calls": 7,
+        "tokens": 5671,
+        "seconds": 10.2
+      }
+    },
+    {
+      "usage": {
+        "calls": 4,
+        "tokens": 4633,
+        "seconds": 5.2
+      }
+    },
+    {
+      "usage": {
+        "calls": 3,
+        "tokens": 5122,
+        "seconds": 4.6
+      }
+    },
+    {
+      "usage": {
+        "calls": 9,
+        "tokens": 9551,
+        "seconds": 17.5
+      }
+    },
+    {
+      "usage": {
+        "calls": 7,
+        "tokens": 7508,
+        "seconds": 13.4
+      }
+    },
+    {
+      "usage": {
+        "calls": 3,
+        "tokens": 6012,
+        "seconds": 6.8
+      }
+    },
+    {
+      "usage": {
+        "calls": 6,
+        "tokens": 7979,
+        "seconds": 14.3
+      }
+    }
+  ]
+}

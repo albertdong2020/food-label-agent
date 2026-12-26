@@ -31,7 +31,7 @@ public static class CompanyRuleEndpoints
     private static IResult ToResult(RuleDecision decision) => decision switch
     {
         { Problem: null } => Results.Ok(decision.Rule),
-        { Rule: null, Problem: "没有这条规定" } => Results.Json(decision, statusCode: StatusCodes.Status404NotFound),
+        { Rule: null, Problem: "This rule does not exist" } => Results.Json(decision, statusCode: StatusCodes.Status404NotFound),
         _ => Results.Json(decision, statusCode: StatusCodes.Status409Conflict)
     };
 }

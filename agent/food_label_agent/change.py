@@ -73,7 +73,7 @@ def build_change_graph(tools, model, checkpointer=None):
         content, mentioned, invalid = change_checks.merge_mentions(state["content"], state["candidates"], found)
         # 原话对不上的提及不采用，但在报告里说明。
         issues = [change_checks.caused(checks.issue("MENTION", m["entry"], None, m["locale"], "needs_human",
-                  f"模型说这里用 \"{m['words']}\" 提到了产品，但文案里找不到"), change_checks.CHANGE) for m in invalid]
+                  f"The model says \"{m['words']}\" refers to the product here, but the text does not contain it"), change_checks.CHANGE) for m in invalid]
         return {"content": content, "mentioned": mentioned, "issues": issues}
 
     def about(state):
@@ -88,7 +88,7 @@ def build_change_graph(tools, model, checkpointer=None):
         issues, to_search = change_checks.check_claims(state["result"], claims)
         issues += change_checks.check_symbol(state["result"])
         issues += [change_checks.caused(checks.issue("CLAIM", c["entry"], c["field"], c["locale"], "needs_human",
-                   f"模型说有 \"{c['phrase']}\"，但文案里找不到"), change_checks.CHANGE) for c in invalid]
+                   f"The model reported \"{c['phrase']}\", but the text does not contain it"), change_checks.CHANGE) for c in invalid]
         return {"issues": issues, "to_search": to_search}
 
     def after_claims(state):
@@ -99,9 +99,9 @@ def build_change_graph(tools, model, checkpointer=None):
         item, citations = await evidence_step(tools, model, item)
         if citations is None:
             return {"to_search": [item] + rest}
-        why = "配方变了，代码没有这条规则，请对照原文判断" if citations else "配方变了，也没有找到官方依据"
+        why = "the formula changed and code has no rule for this claim. Compare it with the official text" if citations else "the formula changed and no official source was found"
         return {"to_search": rest, "issues": [change_checks.caused(
-            checks.issue("CLAIM", *place, "needs_human", f"\"{item['phrase']}\"：{why}", item["phrase"], citations), change_checks.CHANGE)
+            checks.issue("CLAIM", *place, "needs_human", f"\"{item['phrase']}\": {why}", item["phrase"], citations), change_checks.CHANGE)
             for place in item["places"]]}
 
     # ---- 分支 2：过敏原 ----
@@ -139,10 +139,10 @@ def build_change_graph(tools, model, checkpointer=None):
             "mentioned": state["mentioned"],
             "issues": checks.unique(state["issues"]),
             "fixes": state["fixes"],
-            "not_checked": [n for n in result["after"]["rules"]["notChecked"] if not n.startswith("过敏原")] + [
-                "英法两种语言是否一致：用流程 A 检查",
-                "完全不写产品名称、也不写类别的提及：代码列不出来",
-                "拿掉的配料是否还写在过敏原声明里",
+            "not_checked": result["after"]["rules"]["notChecked"] + [
+                "Whether the English and French texts agree: the product review checks this",
+                "Mentions that use neither the product name nor its category: code cannot list them",
+                "Whether a removed ingredient is still named in the allergen statement",
             ],
         }}
 

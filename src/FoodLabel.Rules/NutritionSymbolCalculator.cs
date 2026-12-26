@@ -5,9 +5,9 @@ public static class NutritionSymbolCalculator
 {
     private static readonly IReadOnlyList<string> NotCheckedYet =
     [
-        "豁免：FDR B.01.350(5) 至 (14)。只有酸奶的 (9) 和 (12) 由 YogurtExemption 另外检查",
-        "禁止带标志的产品：FDR B.01.350(15)",
-        "Health Canada 的临时政策和 marketing authorization，例如 2025-03-06 关于 granola 类谷物的政策"
+        "Exemptions in FDR B.01.350(5) to (14), except (9) and (12) for yogurt, which are checked",
+        "Products that must not carry the symbol: FDR B.01.350(15)",
+        "Health Canada interim policies and marketing authorizations, for example the 2025-03-06 policy on granola-type cereals"
     ];
 
     public static SymbolAssessment Assess(ProductFacts product)
@@ -15,7 +15,7 @@ public static class NutritionSymbolCalculator
         var problems = FindProblems(product);
         if (problems.Count > 0)
         {
-            var explanation = string.Join("；", problems);
+            var explanation = string.Join("; ", problems);
             return new SymbolAssessment(null, null,
                 Enum.GetValues<Nutrient>().Select(n => Review(n, explanation, [])).ToList(), NotCheckedYet);
         }
@@ -78,9 +78,9 @@ public static class NutritionSymbolCalculator
             citations.Add(Citations.SaturatedFatOnly);
 
         if (declared is null)
-            return Review(nutrient, "缺少营养成分表上的含量", citations);
+            return Review(nutrient, "The amount in the Nutrition Facts table is missing", citations);
         if (declared < 0)
-            return Review(nutrient, "含量不能是负数", citations);
+            return Review(nutrient, "The amount cannot be negative", citations);
 
         var dailyValue = DailyValue(nutrient, consumer);
         var usesServing = basis == serving;
@@ -108,7 +108,7 @@ public static class NutritionSymbolCalculator
 
             if (roundedPercent >= threshold != meets)
                 return new NutrientFinding(nutrient, Outcome.NeedsHumanReview, amount, percent,
-                    $"官方允许两种算法，但结论不同：取整前 {percent}%，取整后 {roundedPercent}%，门槛 {threshold}%", citations);
+                    $"The two official methods give different results: {percent}% before rounding, {roundedPercent}% after rounding, threshold {threshold}%", citations);
         }
 
         return new NutrientFinding(nutrient, meets ? Outcome.MeetsThreshold : Outcome.BelowThreshold,
@@ -118,16 +118,16 @@ public static class NutritionSymbolCalculator
     private static List<string> FindProblems(ProductFacts p)
     {
         List<string> problems = [];
-        if (p.IntendedFor is null) problems.Add("不知道产品给谁吃");
-        if (p.ServingSize is null) problems.Add("缺少份量");
-        if (p.ReferenceAmount is null) problems.Add("缺少参考量");
-        if (p.IsMainDish is null) problems.Add("不知道是不是主菜");
-        if (p.ReferenceAmountIsForPreparedFoodOnly is null) problems.Add("不知道参考量是否只针对冲调后的食品");
-        if (p.ServingSize is { Value: <= 0 } || p.ReferenceAmount is { Value: <= 0 }) problems.Add("份量和参考量必须大于 0");
+        if (p.IntendedFor is null) problems.Add("The intended consumer is unknown");
+        if (p.ServingSize is null) problems.Add("The serving size is missing");
+        if (p.ReferenceAmount is null) problems.Add("The reference amount is missing");
+        if (p.IsMainDish is null) problems.Add("It is unknown whether this is a main dish");
+        if (p.ReferenceAmountIsForPreparedFoodOnly is null) problems.Add("It is unknown whether the reference amount applies only to the prepared food");
+        if (p.ServingSize is { Value: <= 0 } || p.ReferenceAmount is { Value: <= 0 }) problems.Add("The serving size and reference amount must be greater than 0");
 
         // 参考量只针对冲调后的食品时不比较两者，单位可以不同。
         if (p is { ServingSize: { } s, ReferenceAmount: { } r, ReferenceAmountIsForPreparedFoodOnly: false } && s.Unit != r.Unit)
-            problems.Add("份量和参考量的单位不同，不能比较");
+            problems.Add("The serving size and reference amount use different units and cannot be compared");
         return problems;
     }
 

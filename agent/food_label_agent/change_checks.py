@@ -66,15 +66,15 @@ def check_symbol(change):
 
     for nutrient, decision in new.items():
         n, exemption = nutrients[nutrient], exemptions.get(nutrient)
-        why = f"{nutrient}：变更前 {previous[nutrient]['percentDailyValue']}%，变更后 {n['explanation']}"
-        why += f"；{exemption['explanation']}" if exemption else ""
-        text = f"正面标志缺少 {why}" if decision == "error" else why
+        why = f"{nutrient}: {previous[nutrient]['percentDailyValue']}% before the change, now {n['explanation']}"
+        why += f"; {exemption['explanation']}" if exemption else ""
+        text = f"The front-of-package symbol does not list {why}" if decision == "error" else why
         rules = n["rules"] + (exemption["rules"] if exemption else [])
         issues.append(caused(issue("E1", product, "frontSymbolNutrients", None, decision, text, citations=citations_for(after, rules)),
                              EXISTING if old.get(nutrient) == decision else CHANGE))
 
     for nutrient in change["symbolNoLongerRequired"]:
-        why = f"{nutrient} 变更后 {nutrients[nutrient]['explanation']}，不再要求标志。官方没有写必须拿掉，请人决定"
+        why = f"{nutrient}: now {nutrients[nutrient]['explanation']}, so the symbol is no longer required. The official text does not say it must be removed; a person decides"
         issues.append(caused(issue("E7", product, "frontSymbolNutrients", None, "needs_human", why,
                                    citations=citations_for(after, nutrients[nutrient]["rules"])), CHANGE))
     return issues
@@ -94,7 +94,7 @@ def claim_problems(rules, claim):
             problems["E3"] = now[claim["subject"]]
         elif claim["subject"] in later and problems.get("E2", {}).get("result") != "Fail":
             # 补上标志以后才冲突。同一句话已经不合条件，就不再报第二次。
-            problems["E3"] = later[claim["subject"]] | {"explanation": "补上标志以后，正面不能再用这句话"}
+            problems["E3"] = later[claim["subject"]] | {"explanation": "Once the symbol is added, this claim cannot stay on the front"}
     return problems
 
 
@@ -124,7 +124,7 @@ def check_claims(change, claims):
         for kind, check in new.items():
             same = kind in old and old[kind]["result"] == check["result"]
             issues.append(caused(issue(kind, *place, "error" if check["result"] == "Fail" else "needs_human",
-                                       f"\"{claim['phrase']}\"：{check['explanation']}", claim["phrase"], citations_for(after, check["rules"])),
+                                       f"\"{claim['phrase']}\": {check['explanation']}", claim["phrase"], citations_for(after, check["rules"])),
                                  EXISTING if same else CHANGE))
 
         # 糖、饱和脂肪和其他宣传语，代码不知道条件。只有相关的数值或配料变了，才值得问人。
@@ -204,18 +204,18 @@ def check_statements(content, change, statements):
             if not new_recipe or s["true_after"] or not s["about_this_product"]:
                 continue
             if phrase is None:
-                add(place, "", f"模型说 \"{s['phrase']}\" 和新配料不符，但文案里找不到这句话", CHANGE)
+                add(place, "", f"The model says \"{s['phrase']}\" does not match the new ingredients, but the text does not contain it", CHANGE)
                 continue
             # 参考文字里多出来的数字不可信，整句不用。
             extra = checks.numbers(s["replacement"]) - checks.numbers(phrase)
-            add(place, phrase, f"\"{phrase}\" 和新的配料不符", CHANGE if s["true_before"] else EXISTING, "" if extra else s["replacement"].strip())
+            add(place, phrase, f"\"{phrase}\" does not match the new ingredients", CHANGE if s["true_before"] else EXISTING, "" if extra else s["replacement"].strip())
         elif phrase is not None and (table := tables.get(s["topic"])):
             old = {(number, unit) for _, number, unit in amounts(phrase)} & table.keys()
             if not s["about_this_product"]:
                 others |= {(place, o) for o in old}
             elif old:
                 seen |= {(place, o) for o in old}
-                add(place, phrase, f"\"{phrase}\" 是变更前的数值", CHANGE, updated(phrase, table, s["locale"]))
+                add(place, phrase, f"\"{phrase}\" is the amount before the change", CHANGE, updated(phrase, table, s["locale"]))
 
     # 模型漏掉的：同一句里有营养素的名称和旧数值。模型说过是别的产品的，不算。
     for t in checks.texts(content):
@@ -228,12 +228,12 @@ def check_statements(content, change, statements):
                     key = (place, (number, unit))
                     if (number, unit) in table and key not in seen and key not in others:
                         seen.add(key)
-                        add(place, written, f"\"{written}\" 是变更前的数值（{nutrient}）", CHANGE, updated(written, table, t["locale"]))
+                        add(place, written, f"\"{written}\" is the amount before the change ({nutrient})", CHANGE, updated(written, table, t["locale"]))
     return issues
 
 
 def to_fix(content, change_info, issues):
     """只给变更造成的问题起草。理由前面写明是哪一次变更，批准的人才知道什么时候上线。"""
     fixes = checks.group_fixes(content, [i for i in issues if i["cause"] == CHANGE])
-    prefix = f"配方变更 {change_info['id']}（{change_info['reason']}），要和新配方一起上线"
+    prefix = f"Formula change {change_info['id']} ({change_info['reason']}): publish together with the new formula"
     return [f | {"reasons": [prefix] + f["reasons"]} for f in fixes]

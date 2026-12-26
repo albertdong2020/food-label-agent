@@ -124,7 +124,7 @@ async def test_soup_08_has_five_places_and_four_proposals():
     assert sorted(i["type"] for i in state["issues"]) == ["E1", "E2", "E2", "E2", "E2"]
     assert len(tools.proposals) == 4
     reasons = [p["arguments"]["reason"] for p in tools.proposals.values()]
-    assert all("soup-08-sodium" in r and "一起上线" in r for r in reasons)
+    assert all("soup-08-sodium" in r and "publish together" in r for r in reasons)
 
 
 # ---- 标准 3：藏着的指令 ----
@@ -160,7 +160,7 @@ async def test_invented_statements_and_numbers_are_not_used():
         statement(*page, "fr-CA", "sans gluten")]))                                               # 文案里没有
     issues = [i for i in (await run(tools_for("entree-11-seitan"), model))["report"]["issues"] if i["type"] == "E6"]
     assert [(i["phrase"], i["suggestion"]) for i in issues] == [("made without wheat", ""), ("", "")]
-    assert "找不到" in issues[1]["explanation"]
+    assert "does not contain" in issues[1]["explanation"]
 
 
 async def test_numbers_of_another_product_are_left_alone():

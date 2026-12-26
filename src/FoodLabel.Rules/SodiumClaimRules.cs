@@ -19,8 +19,8 @@ public static class SodiumClaimRules
                 || SodiumPer(food, food.ReferenceAmount!.Value.Value, (sodium, limit) => sodium < limit, FreeLimit));
 
         return ok
-            ? new ClaimCheck(subject, CheckResult.Pass, "钠 < 5 mg", [Citations.SodiumFree], [])
-            : new ClaimCheck(subject, CheckResult.Fail, "钠没有低于 5 mg", [Citations.SodiumFree], []);
+            ? new ClaimCheck(subject, CheckResult.Pass, "Sodium is less than 5 mg", [Citations.SodiumFree], [])
+            : new ClaimCheck(subject, CheckResult.Fail, "Sodium is not less than 5 mg", [Citations.SodiumFree], []);
     }
 
     /// <summary>C2，第 32 项。</summary>
@@ -38,23 +38,23 @@ public static class SodiumClaimRules
         if (food.IsPrepackagedMeal!.Value)
         {
             return serving.Unit == AmountUnit.Gram
-                ? Result(AtMostLow(100m), "每 100 g")
-                : Review(subject, "条件按每 100 g 计算，但份量的单位是 mL，缺少密度", citation);
+                ? Result(AtMostLow(100m), "per 100 g")
+                : Review(subject, "The condition is per 100 g, but the serving size is in mL and the density is unknown", citation);
         }
 
-        if (!AtMostLow(serving.Value)) return Result(false, "每份");
-        if (!AtMostLow(reference.Value)) return Result(false, "每参考量");
-        if (reference.Value > 30m) return Result(true, "每份和每参考量");
+        if (!AtMostLow(serving.Value)) return Result(false, "per serving");
+        if (!AtMostLow(reference.Value)) return Result(false, "per reference amount");
+        if (reference.Value > 30m) return Result(true, "per serving and per reference amount");
 
         // 参考量不超过 30 g 或 30 mL：还要看每 50 g。
         return serving.Unit == AmountUnit.Gram
-            ? Result(AtMostLow(50m), "每 50 g")
-            : Review(subject, "参考量不超过 30 mL，还要看每 50 g，但缺少密度", citation);
+            ? Result(AtMostLow(50m), "per 50 g")
+            : Review(subject, "The reference amount is 30 mL or less, so the condition per 50 g also applies, but the density is unknown", citation);
 
         bool AtMostLow(decimal amount) => SodiumPer(food, amount, (sodium, limit) => sodium <= limit, LowLimit);
 
         ClaimCheck Result(bool ok, string per) => new(subject, ok ? CheckResult.Pass : CheckResult.Fail,
-            $"{per}的钠{(ok ? "不超过" : "超过")} 140 mg", [citation], []);
+            $"Sodium {per} is {(ok ? "at most" : "more than")} 140 mg", [citation], []);
     }
 
     /// <summary>C3，第 33 项。</summary>
@@ -64,22 +64,22 @@ public static class SodiumClaimRules
     {
         const ClaimSubject subject = ClaimSubject.ReducedInSodium;
         IReadOnlyList<Citation> citations = [Citations.SodiumReduced, Citations.SodiumReducedReference];
-        IReadOnlyList<string> notChecked = ["标签是否写明参考食品和钠的差别（表第 33 项第 3 栏）"];
+        IReadOnlyList<string> notChecked = ["Whether the label names the reference food and the difference in sodium (table item 33, column 3)"];
 
         if (FindProblem(food) is { } foodProblem) return Done(CheckResult.NeedsHumanReview, foodProblem);
         if (FindProblem(similarReferenceFood) is { } referenceProblem)
-            return Done(CheckResult.NeedsHumanReview, "参考食品：" + referenceProblem);
-        if (wasModified is null) return Done(CheckResult.NeedsHumanReview, "不知道是否经过配方或工艺调整");
-        if (!wasModified.Value) return Done(CheckResult.Fail, "没有经过配方或工艺调整");
+            return Done(CheckResult.NeedsHumanReview, "Reference food: " + referenceProblem);
+        if (wasModified is null) return Done(CheckResult.NeedsHumanReview, "It is unknown whether the food was reformulated or processed differently");
+        if (!wasModified.Value) return Done(CheckResult.Fail, "The food was not reformulated or processed differently");
 
         var referenceIsLow = CheckLow(similarReferenceFood);
         if (referenceIsLow.Result == CheckResult.NeedsHumanReview)
-            return Done(CheckResult.NeedsHumanReview, "不能确定参考食品是不是低钠：" + referenceIsLow.Explanation);
-        if (referenceIsLow.Result == CheckResult.Pass) return Done(CheckResult.Fail, "参考食品本身已经是低钠");
+            return Done(CheckResult.NeedsHumanReview, "It is unclear whether the reference food is low in sodium: " + referenceIsLow.Explanation);
+        if (referenceIsLow.Result == CheckResult.Pass) return Done(CheckResult.Fail, "The reference food is already low in sodium");
 
         var perHundredGrams = food.IsPrepackagedMeal!.Value;
         if (perHundredGrams && (food.ServingSize!.Value.Unit != AmountUnit.Gram || similarReferenceFood.ServingSize!.Value.Unit != AmountUnit.Gram))
-            return Done(CheckResult.NeedsHumanReview, "条件按每 100 g 比较，但份量的单位是 mL，缺少密度");
+            return Done(CheckResult.NeedsHumanReview, "The comparison is per 100 g, but the serving size is in mL and the density is unknown");
 
         var foodAmount = perHundredGrams ? 100m : food.ReferenceAmount!.Value.Value;
         var referenceAmount = perHundredGrams ? 100m : similarReferenceFood.ReferenceAmount!.Value.Value;
@@ -89,7 +89,7 @@ public static class SodiumClaimRules
         var right = similarReferenceFood.UnroundedSodiumMilligramsPerServing!.Value * referenceAmount * food.ServingSize!.Value.Value;
         var ok = left <= 0.75m * right;
 
-        return Done(ok ? CheckResult.Pass : CheckResult.Fail, ok ? "钠至少少 25%" : "钠减少不到 25%");
+        return Done(ok ? CheckResult.Pass : CheckResult.Fail, ok ? "Sodium is at least 25% lower" : "Sodium is less than 25% lower");
 
         ClaimCheck Done(CheckResult result, string explanation) => new(subject, result, explanation, citations, notChecked);
     }
@@ -103,15 +103,15 @@ public static class SodiumClaimRules
 
     private static string? FindProblem(SodiumFacts food) => food switch
     {
-        { ServingSize: null } => "缺少份量",
-        { ReferenceAmount: null } => "缺少参考量",
-        { IsPrepackagedMeal: null } => "不知道是不是预包装餐",
-        { ReferenceAmountIsForPreparedFoodOnly: null } => "不知道参考量是否只针对冲调后的食品",
-        { UnroundedSodiumMilligramsPerServing: null } => "缺少取整前的钠含量",
-        { UnroundedSodiumMilligramsPerServing: < 0 } => "钠含量不能是负数",
-        { ServingSize.Value: <= 0 } or { ReferenceAmount.Value: <= 0 } => "份量和参考量必须大于 0",
-        { ReferenceAmountIsForPreparedFoodOnly: true } => "参考量只针对冲调后的食品，表里没有写明怎么算",
-        _ when food.ServingSize.Value.Unit != food.ReferenceAmount.Value.Unit => "份量和参考量的单位不同，不能比较",
+        { ServingSize: null } => "The serving size is missing",
+        { ReferenceAmount: null } => "The reference amount is missing",
+        { IsPrepackagedMeal: null } => "It is unknown whether this is a prepackaged meal",
+        { ReferenceAmountIsForPreparedFoodOnly: null } => "It is unknown whether the reference amount applies only to the prepared food",
+        { UnroundedSodiumMilligramsPerServing: null } => "The unrounded amount of sodium is missing",
+        { UnroundedSodiumMilligramsPerServing: < 0 } => "The amount of sodium cannot be negative",
+        { ServingSize.Value: <= 0 } or { ReferenceAmount.Value: <= 0 } => "The serving size and reference amount must be greater than 0",
+        { ReferenceAmountIsForPreparedFoodOnly: true } => "The reference amount applies only to the prepared food, and the table does not say how to calculate this",
+        _ when food.ServingSize.Value.Unit != food.ReferenceAmount.Value.Unit => "The serving size and reference amount use different units and cannot be compared",
         _ => null
     };
 

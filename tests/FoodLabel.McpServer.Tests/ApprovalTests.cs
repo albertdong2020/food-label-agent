@@ -57,7 +57,7 @@ public sealed class ApprovalTests : IDisposable
         var approved = await SuccessAsync((string)(await ProposeAsync())["id"]!, "approve");
 
         Assert.Equal("Approved", (string)approved["status"]!);
-        Assert.Equal(["body（en-CA）"], approved["changedFields"]!.AsArray().Select(f => (string)f!));
+        Assert.Equal(["body (en-CA)"], approved["changedFields"]!.AsArray().Select(f => (string)f!));
 
         var expected = before.DeepClone();
         expected["fields"]!["body"]!["en-CA"] = NewBody;
@@ -183,7 +183,7 @@ public sealed class ApprovalTests : IDisposable
 
         var approved = await SuccessAsync(id, "approve");
         Assert.Empty(product["fields"]!["frontClaims"]!["en-CA"]!.AsArray());
-        Assert.Equal(["frontClaims（en-CA）"], approved["changedFields"]!.AsArray().Select(f => (string)f!));
+        Assert.Equal(["frontClaims (en-CA)"], approved["changedFields"]!.AsArray().Select(f => (string)f!));
 
         await SuccessAsync(id, "undo");
         Assert.True(JsonNode.DeepEquals(before, product["fields"]));

@@ -18,7 +18,7 @@ public static class ApprovalEndpoints
         var group = app.MapGroup("/approvals").RequireApprovalKey();
 
         group.MapGet("/", (ProposalService service) => service.All);
-        group.MapGet("/{id:guid}", (Guid id, ProposalService service) => ToResult(new Decision(service.Find(id), service.Find(id) is null ? "没有这条建议" : null)));
+        group.MapGet("/{id:guid}", (Guid id, ProposalService service) => ToResult(new Decision(service.Find(id), service.Find(id) is null ? "This proposal does not exist" : null)));
         group.MapPost("/{id:guid}/approve", (Guid id, ProposalService service) => RunAsync(() => service.ApproveAsync(id)));
         group.MapPost("/{id:guid}/reject", (Guid id, Rejection? body, ProposalService service) => RunAsync(() => service.RejectAsync(id, body?.Reason)));
         group.MapPost("/{id:guid}/undo", (Guid id, ProposalService service) => RunAsync(() => service.UndoAsync(id)));
@@ -39,11 +39,11 @@ public static class ApprovalEndpoints
         }
         catch (ContentfulException ex) when ((int)ex.StatusCode < 500)
         {
-            return Failed($"Contentful 返回 {(int)ex.StatusCode}，没有写入。请检查 token 和权限后再试");
+            return Failed($"Contentful returned {(int)ex.StatusCode}. Nothing was written. Check the token and permissions, then try again");
         }
         catch (Exception ex) when (ex is ContentfulException or HttpRequestException or TaskCanceledException)
         {
-            return Failed("连接 Contentful 时出错。请看这条建议的状态：Pending 或 Approved 表示这次没有写入；Applying 或 Undoing 表示不确定，要到 Contentful 里看");
+            return Failed("The connection to Contentful failed. Check the status of this proposal: Pending or Approved means nothing was written this time; Applying or Undoing means it is uncertain, so look in Contentful");
         }
     }
 

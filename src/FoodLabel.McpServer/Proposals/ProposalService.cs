@@ -85,7 +85,7 @@ public sealed class ProposalService(
     {
         var entry = await contentful.GetEntryAsync(proposal.EntryId);
         if (Version(entry) != LastSavedVersion(proposal.EntryId))
-            return new Decision(proposal, "写入之后，这个条目又被改过或发布过，不能自动撤销");
+            return new Decision(proposal, "This entry was changed or published after the draft was saved, so it cannot be undone automatically");
         if (FindOutsideChange(entry, proposal, proposal.NewValue) is { } problem) return new Decision(proposal, problem);
 
         return await WriteAsync(entry, proposal, proposal.OldValue, ProposalStatus.Undoing, ProposalStatus.Undone, ProposalStatus.Approved);
@@ -96,8 +96,8 @@ public sealed class ProposalService(
         await _lock.WaitAsync();
         try
         {
-            if (proposals.Find(id) is not { } proposal) return new Decision(null, "没有这条建议");
-            if (proposal.Status != required) return new Decision(proposal, $"状态是 {proposal.Status}，只有 {required} 才能这样操作");
+            if (proposals.Find(id) is not { } proposal) return new Decision(null, "This proposal does not exist");
+            if (proposal.Status != required) return new Decision(proposal, $"The status is {proposal.Status}. This is only possible when it is {required}");
             return await action(proposal);
         }
         finally
@@ -126,7 +126,7 @@ public sealed class ProposalService(
         }
         catch (ContentfulException ex) when (ex.StatusCode == HttpStatusCode.Conflict)
         {
-            const string problem = "写入的同时，内容被别人改过，Contentful 拒绝了这次写入";
+            const string problem = "Someone changed the content at the same moment, so Contentful refused the draft";
             return new Decision(Save(proposal, onConflict, problem), problem);
         }
         catch (ContentfulException ex) when ((int)ex.StatusCode < 500)
@@ -142,12 +142,12 @@ public sealed class ProposalService(
     private string? FindOutsideChange(JsonObject entry, Proposal proposal, string expectedText)
     {
         var sys = entry["sys"]!;
-        if ((string?)sys["contentType"]!["sys"]!["id"] != proposal.ContentType) return "content type 不对";
-        if ((int?)sys["publishedCounter"] != proposal.PublishedRevision) return "提出建议以后，这个条目又发布过";
-        if (!ContentfulClient.IsPublished(entry) && Version(entry) != LastSavedVersion(proposal.EntryId)) return "这个条目有别人的草稿，还没有发布";
+        if ((string?)sys["contentType"]!["sys"]!["id"] != proposal.ContentType) return "The content type does not match";
+        if ((int?)sys["publishedCounter"] != proposal.PublishedRevision) return "This entry was published again after the proposal was made";
+        if (!ContentfulClient.IsPublished(entry) && Version(entry) != LastSavedVersion(proposal.EntryId)) return "This entry has an unpublished draft from someone else";
 
         var field = EditableField.For(proposal.ContentType).Single(f => f.Definition.Id == proposal.Field);
-        return field.Read(entry["fields"]!.AsObject(), proposal.Locale) == expectedText ? null : "这个字段的文字已经变了";
+        return field.Read(entry["fields"]!.AsObject(), proposal.Locale) == expectedText ? null : "The text of this field has changed";
     }
 
     private int? LastSavedVersion(string entryId) => proposals.All.Where(p => p.EntryId == entryId).Max(p => p.SavedVersion);
@@ -178,7 +178,7 @@ public sealed class ProposalService(
         (from field in before.Select(f => f.Key).Union(after.Select(f => f.Key))
          from locale in Locales(before, field).Union(Locales(after, field))
          where !JsonNode.DeepEquals(before[field]?[locale], after[field]?[locale])
-         select $"{field}（{locale}）").ToList();
+         select $"{field} ({locale})").ToList();
 
     private static IEnumerable<string> Locales(JsonObject fields, string field) => (fields[field] as JsonObject)?.Select(l => l.Key) ?? [];
 }

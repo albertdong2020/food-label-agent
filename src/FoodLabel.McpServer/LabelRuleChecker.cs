@@ -24,6 +24,7 @@ public sealed record CitationReport(string Rule, string Reference, string Quote,
 /// <param name="SodiumClaimConditions">这个食品本身能不能用"无钠""低钠"。产品文字里有没有写这些话，不在这里判断。</param>
 /// <param name="ClaimsNotAllowedOnFront">和现在的正面标志冲突，或者不能用在幼儿产品上的宣传语。</param>
 /// <param name="ClaimsNotAllowedOnceSymbolIsAdded">现在不冲突，但补上缺少的标志以后就不能放在正面的宣传语。</param>
+/// <param name="CheckedElsewhere">这里没有检查、但可以用别的办法检查的项目。agent 的流程会自己处理，所以和 NotChecked 分开。</param>
 /// <param name="Citations">上面各项 Rules 编号对应的官方原文。</param>
 public sealed record LabelRuleReport(
     string ProductId,
@@ -36,6 +37,7 @@ public sealed record LabelRuleReport(
     IReadOnlyList<ClaimReport> ClaimsNotAllowedOnFront,
     IReadOnlyList<ClaimReport> ClaimsNotAllowedOnceSymbolIsAdded,
     IReadOnlyList<string> NotChecked,
+    IReadOnlyList<string> CheckedElsewhere,
     IReadOnlyList<CitationReport> Citations);
 
 /// <summary>把第 1 阶段的规则用在一个产品上。所有数字都由规则代码算，这里只整理结果。</summary>
@@ -79,11 +81,11 @@ public static class LabelRuleChecker
             laterRestrictions.Select(ToReport).ToList(),
             [
                 .. assessment.NotChecked,
-                "\"reduced\"、\"lower\"、\"lightly salted\" 等要和参考食品比较的宣传语：产品数据里没有参考食品",
-                "糖和饱和脂肪宣传语本身的条件：只检查了和标志的冲突",
-                "参考量表的过渡期：2022 年 11 月的旧版可以用到 2027-12-31，这里只按 2024-10-18 的新版算",
-                "过敏原：用 check_allergen_sources 检查；英法两种语言是否一致：没有工具检查"
+                "Claims that compare with a reference food, such as \"reduced\", \"lower\" or \"lightly salted\": the product data has no reference food",
+                "The conditions for sugar and saturated fat claims themselves: only conflicts with the symbol are checked",
+                "The transition period for reference amounts: the November 2022 version may be used until 2027-12-31, but only the 2024-10-18 version is used here"
             ],
+            ["Allergens: use check_allergen_sources. Whether the English and French texts agree: no tool checks this."],
             citations);
     }
 

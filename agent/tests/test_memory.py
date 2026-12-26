@@ -112,7 +112,7 @@ async def test_the_reviewer_is_told_when_a_rule_was_not_followed():
     model = FakeModel(Claims=FRENCH_BODY, Draft=good_draft, StyledText=StyledText(text="99"))
     await review(tools, model, saver=InMemorySaver())
     [proposal] = tools.proposals.values()
-    assert "没能按公司规定调整" in proposal["arguments"]["reason"]
+    assert "could not be adjusted to the company rules" in proposal["arguments"]["reason"]
 
 
 # ---- 标准 6：从拒绝到记住 ----

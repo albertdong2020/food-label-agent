@@ -69,20 +69,20 @@ def check_symbol(rules, claims):
     by_nutrient = {n["nutrient"]: n for n in rules["nutrients"]}
     later = {c["claim"] for c in rules["claimsNotAllowedOnceSymbolIsAdded"]}
     blocked = sorted({c["phrase"] for c in claims if c["field"] == "frontClaims" and c["subject"] in later})
-    note = f"。补上标志后，正面的这些话也不能用：{'、'.join(blocked)}" if blocked else ""
+    note = f". Once the symbol is added, these claims cannot stay on the front: {', '.join(blocked)}" if blocked else ""
 
     issues = []
     if rules["missingFromSymbol"]:
-        parts = [f"{n}：{by_nutrient[n]['explanation']}" for n in rules["missingFromSymbol"]]
+        parts = [f"{n}: {by_nutrient[n]['explanation']}" for n in rules["missingFromSymbol"]]
         rule_ids = {r for n in rules["missingFromSymbol"] for r in by_nutrient[n]["rules"]}
-        issues.append(issue("E1", product, "frontSymbolNutrients", None, "error", "正面标志缺少 " + "；".join(parts) + note,
+        issues.append(issue("E1", product, "frontSymbolNutrients", None, "error", "The front-of-package symbol does not list " + "; ".join(parts) + note,
                             citations=citations_for(rules, rule_ids)))
 
     exemptions = {e["nutrient"]: e for e in rules["exemptions"]}
     unclear = list(rules["symbolNeedsHumanReview"]) + [n for n, r in by_nutrient.items() if r["outcome"] == "NeedsHumanReview"]
     for nutrient in unclear:
         finding = exemptions.get(nutrient, by_nutrient[nutrient])
-        issues.append(issue("E1", product, "frontSymbolNutrients", None, "needs_human", f"{nutrient}：{finding['explanation']}",
+        issues.append(issue("E1", product, "frontSymbolNutrients", None, "needs_human", f"{nutrient}: {finding['explanation']}",
                             citations=citations_for(rules, finding["rules"])))
     return issues
 
@@ -101,7 +101,7 @@ def check_claims(rules, claims):
 
         def add(kind, check):
             decision = "error" if check["result"] == "Fail" else "needs_human"
-            issues.append(issue(kind, *place, decision, f"\"{claim['phrase']}\"：{check['explanation']}", claim["phrase"],
+            issues.append(issue(kind, *place, decision, f"\"{claim['phrase']}\": {check['explanation']}", claim["phrase"],
                                 citations_for(rules, check["rules"])))
 
         condition = conditions.get(claim["subject"])
@@ -131,13 +131,14 @@ def check_allergens(product_id, ingredients, reports):
         if not found_in and not declared:
             continue
         certain = declared or any(i["certain"] for i in found_in)
-        names = "、".join(dict.fromkeys(i["ingredient"] for i in found_in)) or "另一种语言的标签写明，产品"
+        names = ", ".join(dict.fromkeys(i["ingredient"] for i in found_in))
+        origin = f"{source} comes from {names}" if names else f"The label names {source} in the other language only"
         for locale, shown, name in ((EN, report["shownInEnglish"], report["englishName"]), (FR, report["shownInFrench"], report["frenchName"])):
             if shown is True:
                 continue
             decision = "error" if certain and shown is False else "needs_human"
-            why = f"{names} 含有 {source}，标签没有写明来源" if shown is False else f"{names} 含有 {source}，代码不能判断标签写得对不对"
-            issues.append(issue("E4", product_id, "allergenStatement", locale, decision, why if certain else "可能：" + why,
+            why = f"{origin}. This label does not name the source" if shown is False else f"{origin}. Code cannot tell whether this label names it correctly"
+            issues.append(issue("E4", product_id, "allergenStatement", locale, decision, why if certain else "Possible: " + why,
                                 citations=report["citations"], source=name))
     return issues
 
@@ -156,13 +157,13 @@ def check_languages(content, differences):
     for place, pair in by_place.items():
         en, fr = numbers(pair.get(EN, "")), numbers(pair.get(FR, ""))
         if en != fr:
-            found[place] = f"数字不同：英语多出 {sorted((en - fr).elements())}，法语多出 {sorted((fr - en).elements())}"
+            found[place] = f"Different numbers: only in English {sorted((en - fr).elements())}, only in French {sorted((fr - en).elements())}"
     for d in differences:
         place = (d["entry"], d["field"])
         pair = by_place.get(place, {})
         real = d["english"].strip() and d["french"].strip() and d["english"] in pair.get(EN, "") and d["french"] in pair.get(FR, "")
         if real:
-            found.setdefault(place, f"英语写 \"{d['english']}\"，法语写 \"{d['french']}\"：{d['explanation']}")
+            found.setdefault(place, f"English says \"{d['english']}\", French says \"{d['french']}\": {d['explanation']}")
     return [issue("E5", *place, locale, "needs_human", why) for place, why in found.items() for locale in LOCALES]
 
 

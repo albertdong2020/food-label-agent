@@ -128,7 +128,7 @@
       {
         "claim": "FreeOfSodium",
         "result": "Fail",
-        "explanation": "钠没有低于 5 mg",
+        "explanation": "Sodium is not less than 5 mg",
         "rules": [
           "C1"
         ]
@@ -136,7 +136,7 @@
       {
         "claim": "LowInSodium",
         "result": "Fail",
-        "explanation": "每份的钠超过 140 mg",
+        "explanation": "Sodium per serving is more than 140 mg",
         "rules": [
           "C2"
         ]
@@ -146,7 +146,7 @@
       {
         "claim": "FreeOfSugars",
         "result": "Fail",
-        "explanation": "标志已经列出同一种营养素",
+        "explanation": "The front-of-package symbol already lists the same nutrient",
         "rules": [
           "C4"
         ]
@@ -154,7 +154,7 @@
       {
         "claim": "LowInSugars",
         "result": "Fail",
-        "explanation": "标志已经列出同一种营养素",
+        "explanation": "The front-of-package symbol already lists the same nutrient",
         "rules": [
           "C4"
         ]
@@ -162,7 +162,7 @@
       {
         "claim": "LowerInSugars",
         "result": "Fail",
-        "explanation": "标志已经列出同一种营养素",
+        "explanation": "The front-of-package symbol already lists the same nutrient",
         "rules": [
           "C4"
         ]
@@ -170,7 +170,7 @@
       {
         "claim": "NoAddedSugars",
         "result": "Fail",
-        "explanation": "标志已经列出同一种营养素",
+        "explanation": "The front-of-package symbol already lists the same nutrient",
         "rules": [
           "C4"
         ]
@@ -178,13 +178,15 @@
     ],
     "claimsNotAllowedOnceSymbolIsAdded": [],
     "notChecked": [
-      "豁免：FDR B.01.350(5) 至 (14)。只有酸奶的 (9) 和 (12) 由 YogurtExemption 另外检查",
-      "禁止带标志的产品：FDR B.01.350(15)",
-      "Health Canada 的临时政策和 marketing authorization，例如 2025-03-06 关于 granola 类谷物的政策",
-      "\"reduced\"、\"lower\"、\"lightly salted\" 等要和参考食品比较的宣传语：产品数据里没有参考食品",
-      "糖和饱和脂肪宣传语本身的条件：只检查了和标志的冲突",
-      "参考量表的过渡期：2022 年 11 月的旧版可以用到 2027-12-31，这里只按 2024-10-18 的新版算",
-      "过敏原：用 check_allergen_sources 检查；英法两种语言是否一致：没有工具检查"
+      "Exemptions in FDR B.01.350(5) to (14), except (9) and (12) for yogurt, which are checked",
+      "Products that must not carry the symbol: FDR B.01.350(15)",
+      "Health Canada interim policies and marketing authorizations, for example the 2025-03-06 policy on granola-type cereals",
+      "Claims that compare with a reference food, such as \"reduced\", \"lower\" or \"lightly salted\": the product data has no reference food",
+      "The conditions for sugar and saturated fat claims themselves: only conflicts with the symbol are checked",
+      "The transition period for reference amounts: the November 2022 version may be used until 2027-12-31, but only the 2024-10-18 version is used here"
+    ],
+    "checkedElsewhere": [
+      "Allergens: use check_allergen_sources. Whether the English and French texts agree: no tool checks this."
     ],
     "citations": [
       {

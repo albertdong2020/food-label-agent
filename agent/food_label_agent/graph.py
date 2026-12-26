@@ -77,7 +77,7 @@ def build_graph(tools, model, checkpointer=None):
         issues, to_search = checks.check_claims(state["rules"], claims)
         issues += checks.check_symbol(state["rules"], claims)
         # 原话对不上的不能当作证据，但也不悄悄丢掉。
-        issues += [checks.issue("CLAIM", c["entry"], c["field"], c["locale"], "needs_human", f"模型说有 \"{c['phrase']}\"，但文案里找不到") for c in invalid]
+        issues += [checks.issue("CLAIM", c["entry"], c["field"], c["locale"], "needs_human", f"The model reported \"{c['phrase']}\", but the text does not contain it") for c in invalid]
         return {"issues": issues, "to_search": to_search}
 
     def after_claims(state):
@@ -90,9 +90,9 @@ def build_graph(tools, model, checkpointer=None):
         if citations is None:
             return {"to_search": [item] + rest}
 
-        why = "代码没有这条规则，请对照原文判断" if citations else f"查了 {len(item['queries'])} 次，没有找到官方依据"
+        why = "code has no rule for this claim. Compare it with the official text" if citations else f"no official source was found (searches: {len(item['queries'])})"
         return {"to_search": rest, "issues": [
-            checks.issue("CLAIM", *place, "needs_human", f"\"{item['phrase']}\"：{why}", item["phrase"], citations) for place in item["places"]]}
+            checks.issue("CLAIM", *place, "needs_human", f"\"{item['phrase']}\": {why}", item["phrase"], citations) for place in item["places"]]}
 
     # ---- 分支 2：过敏原 ----
 
@@ -121,8 +121,8 @@ def build_graph(tools, model, checkpointer=None):
             "product_id": state["product_id"],
             "issues": checks.unique(state["issues"]),
             "fixes": state["fixes"],
-            # server 列出的最后一项是过敏原和英法一致，这个流程已经查过了。
-            "not_checked": [n for n in state["rules"]["notChecked"] if not n.startswith("过敏原")],
+            # server 把过敏原和英法一致放在 checkedElsewhere，这个流程已经查过了。
+            "not_checked": state["rules"]["notChecked"],
         }}
 
     graph = StateGraph(State)

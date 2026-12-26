@@ -42,7 +42,7 @@ public static class YogurtExemption
     public static ExemptionCheck Check(Nutrient nutrient, YogurtFacts yogurt)
     {
         if (nutrient == Nutrient.Sodium)
-            return new(nutrient, ExemptionResult.NotExempt, null, "酸奶的钠没有豁免", [Citations.YogurtNoSodiumExemption]);
+            return new(nutrient, ExemptionResult.NotExempt, null, "Yogurt has no exemption for sodium", [Citations.YogurtNoSodiumExemption]);
 
         // 先看配料：只要有一种配料让豁免失效，钙再多也没有用。
         var (allowed, loses, condition) = nutrient == Nutrient.SaturatedFat
@@ -52,28 +52,28 @@ public static class YogurtExemption
         var names = IngredientNames(yogurt.Ingredients);
         var losing = names.Where(loses.Contains).ToList();
         if (losing.Count > 0)
-            return new(nutrient, ExemptionResult.NotExempt, null, $"配料里有 {string.Join("、", losing)}，失去豁免",
+            return new(nutrient, ExemptionResult.NotExempt, null, $"The exemption is lost because of these ingredients: {string.Join(", ", losing)}",
                 [Citations.YogurtExemption, condition, nutrient == Nutrient.SaturatedFat ? Citations.YogurtExampleSaturatedFat : Citations.YogurtExampleSugars]);
 
         if (CalciumPercent(yogurt) is not var (percent, threshold, calciumCitation))
-            return new(nutrient, ExemptionResult.NeedsHumanReview, null, "缺少份量、参考量或钙的含量，或者单位不同，算不出钙的百分比", [Citations.YogurtExemption]);
+            return new(nutrient, ExemptionResult.NeedsHumanReview, null, "The calcium percentage cannot be calculated: the serving size, reference amount or calcium is missing, or the units differ", [Citations.YogurtExemption]);
 
         List<Citation> citations = [Citations.YogurtExemption, condition, calciumCitation, Citations.CalciumDailyValue(yogurt.IntendedFor!.Value)];
-        var calcium = $"钙是每日值的 {percent:0.0}%";
+        var calcium = $"Calcium is {percent:0.0}% of the daily value";
 
         if (percent < threshold)
         {
             citations.Add(Citations.YogurtLowerCalcium);
             // 官方没有写钙的百分比要不要先取整，所以取整后达到 5% 的也交给人。
             return NutritionFactsRounding.Percent(percent) >= 5m
-                ? new(nutrient, ExemptionResult.NeedsHumanReview, percent, $"{calcium}，不到法规的 {threshold}%，但可能适用 SOR/2024-89 的 5%", citations)
-                : new(nutrient, ExemptionResult.NotExempt, percent, $"{calcium}，不到 5%", citations);
+                ? new(nutrient, ExemptionResult.NeedsHumanReview, percent, $"{calcium}, below the {threshold}% in the regulations, but the 5% in SOR/2024-89 may apply", citations)
+                : new(nutrient, ExemptionResult.NotExempt, percent, $"{calcium}, below 5%", citations);
         }
 
-        var unknown = names.Count == 0 ? ["（没有配料表）"] : names.Where(n => !allowed.Contains(n)).ToList();
+        var unknown = names.Count == 0 ? ["(no ingredient list)"] : names.Where(n => !allowed.Contains(n)).ToList();
         return unknown.Count > 0
-            ? new(nutrient, ExemptionResult.NeedsHumanReview, percent, $"{calcium}，达到 {threshold}%；但官方没有写明这些配料会不会影响豁免：{string.Join("、", unknown)}", citations)
-            : new(nutrient, ExemptionResult.Exempt, percent, $"{calcium}，达到 {threshold}%，配料也都符合条件", citations);
+            ? new(nutrient, ExemptionResult.NeedsHumanReview, percent, $"{calcium}, which reaches {threshold}%, but the official text does not say whether these ingredients affect the exemption: {string.Join(", ", unknown)}", citations)
+            : new(nutrient, ExemptionResult.Exempt, percent, $"{calcium}, which reaches {threshold}%, and all ingredients meet the conditions", citations);
     }
 
     private static (decimal Percent, int Threshold, Citation Citation)? CalciumPercent(YogurtFacts y)

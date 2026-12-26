@@ -103,9 +103,9 @@ def add_approval(graph, tools, model, after):
         fixes = []
         for fix in state["fixes"]:
             if fix["new"] is not None and not fix["proposal_id"]:
-                reasons = fix["reasons"] + (["注意：没能按公司规定调整，请人改写"] if fix.get("style_problem") else [])
+                reasons = fix["reasons"] + (["Note: the draft could not be adjusted to the company rules, so a person should edit it"] if fix.get("style_problem") else [])
                 proposal = await tools.call("propose_change", entryId=fix["entry"], field=fix["field"], locale=fix["locale"],
-                                            newValue=fix["new"], reason="；".join(reasons)[:1000], quotes=fix["quotes"])
+                                            newValue=fix["new"], reason="; ".join(reasons)[:1000], quotes=fix["quotes"])
                 fix = fix | {"proposal_id": proposal["id"], "status": proposal["status"]}
             fixes.append(fix)
         return {"fixes": fixes}

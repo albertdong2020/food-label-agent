@@ -71,7 +71,7 @@ public sealed class CompanyRuleService
         text = Validate(text);
         lock (_lock)
         {
-            if (All.FirstOrDefault(r => r.Status == CompanyRuleStatus.Approved && r.Language == language && r.Text == text) is { } same) return new(same, "已经有这条规定");
+            if (All.FirstOrDefault(r => r.Status == CompanyRuleStatus.Approved && r.Language == language && r.Text == text) is { } same) return new(same, "This rule already exists");
             return Count(CompanyRuleStatus.Approved) >= MaxActive
                 ? new(null, TooMany)
                 : new(Save(new CompanyRule(Guid.NewGuid(), language, text, null, null, null, _time.GetUtcNow(), CompanyRuleStatus.Approved, _time.GetUtcNow())));
@@ -84,14 +84,14 @@ public sealed class CompanyRuleService
 
     public RuleDecision Disable(Guid id) => Decide(id, CompanyRuleStatus.Approved, CompanyRuleStatus.Disabled);
 
-    private static string TooMany => $"已经有 {MaxActive} 条规定，请先停用一条";
+    private static string TooMany => $"There are already {MaxActive} rules. Disable one first";
 
     private RuleDecision Decide(Guid id, CompanyRuleStatus required, CompanyRuleStatus next)
     {
         lock (_lock)
         {
-            if (!_all.TryGetValue(id, out var rule)) return new(null, "没有这条规定");
-            if (rule.Status != required) return new(rule, $"状态是 {rule.Status}，只有 {required} 才能这样操作");
+            if (!_all.TryGetValue(id, out var rule)) return new(null, "This rule does not exist");
+            if (rule.Status != required) return new(rule, $"The status is {rule.Status}. This is only possible when it is {required}");
             if (next == CompanyRuleStatus.Approved && Count(CompanyRuleStatus.Approved) >= MaxActive) return new(rule, TooMany);
             return new(Save(rule with { Status = next, DecidedAt = _time.GetUtcNow() }));
         }

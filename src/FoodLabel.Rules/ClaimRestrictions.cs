@@ -11,11 +11,11 @@ public static class ClaimRestrictions
     {
         var nutrient = RelatedNutrient(claim);
 
-        if (!onPrincipalDisplayPanel) return Pass("宣传语不在主展示面");
-        if (nutrient is null || !nutrientsInSymbol.Contains(nutrient.Value)) return Pass("标志没有列出这种营养素");
-        if (IsReducedIn(claim)) return Pass("\"reduced in\" 是例外");
+        if (!onPrincipalDisplayPanel) return Pass("The claim is not on the principal display panel");
+        if (nutrient is null || !nutrientsInSymbol.Contains(nutrient.Value)) return Pass("The symbol does not list this nutrient");
+        if (IsReducedIn(claim)) return Pass("\"Reduced in\" is an exception");
 
-        return new ClaimCheck(claim, CheckResult.Fail, "标志已经列出同一种营养素",
+        return new ClaimCheck(claim, CheckResult.Fail, "The front-of-package symbol already lists the same nutrient",
             [Citations.ClaimSymbolConflict, Citations.ClaimSymbolExceptions], []);
 
         ClaimCheck Pass(string why) => new(claim, CheckResult.Pass, why,
@@ -27,10 +27,10 @@ public static class ClaimRestrictions
     {
         var (result, why) = intendedFor switch
         {
-            null => (CheckResult.NeedsHumanReview, "不知道产品给谁吃"),
-            IntendedConsumer.ChildrenAndOrAdults => (CheckResult.Pass, "不是只给幼儿的产品"),
-            _ when claim is ClaimSubject.NoAddedSodium or ClaimSubject.NoAddedSugars => (CheckResult.Pass, "属于幼儿产品可以用的宣传语"),
-            _ => (CheckResult.Fail, "只给 4 岁以下幼儿的产品不能用这个宣传语")
+            null => (CheckResult.NeedsHumanReview, "The intended consumer is unknown"),
+            IntendedConsumer.ChildrenAndOrAdults => (CheckResult.Pass, "The product is not only for young children"),
+            _ when claim is ClaimSubject.NoAddedSodium or ClaimSubject.NoAddedSugars => (CheckResult.Pass, "This claim is allowed on products for young children"),
+            _ => (CheckResult.Fail, "This claim is not allowed on products only for children under 4")
         };
         return new ClaimCheck(claim, result, why, [Citations.ClaimsForYoungChildren], []);
     }

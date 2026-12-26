@@ -19,7 +19,7 @@ def test_missing_symbol_is_reported_without_asking_the_model():
     _, rules, _ = data("soup-01")
     [found] = checks.check_symbol(rules, [claim("soup-01", "frontClaims", "en-CA", "Low in sodium")])
     assert found["decision"] == "error" and "17%" in found["explanation"]
-    assert "补上标志后" in found["explanation"]
+    assert "Once the symbol is added" in found["explanation"]
     assert "FDR B.01.350(1)(b)" in {c["reference"] for c in found["citations"]}
 
 

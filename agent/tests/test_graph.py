@@ -33,7 +33,7 @@ async def test_full_run_stops_for_approval_and_then_reports():
     report = (await resume(graph))["report"]
     assert {f["status"] for f in report["fixes"]} == {"Approved"}
     assert sorted(i["type"] for i in report["issues"]) == ["E1", "E2", "E2", "E2", "E2"]
-    assert len(report["not_checked"]) == 6 and not any("过敏原" in n for n in report["not_checked"])
+    assert len(report["not_checked"]) == 6 and not any("llergen" in n for n in report["not_checked"])
 
 
 async def test_resume_does_not_trust_the_caller():
@@ -112,7 +112,7 @@ async def test_search_stops_even_if_the_model_wants_more():
     state = await start(build_graph(tools, model, InMemorySaver()), "soup-05", submit=False)
     assert tools.names().count("search_regulations") == 1 and model.count("EvidenceStep") == 2
     [found] = [i for i in state["report"]["issues"] if i["type"] == "CLAIM"]
-    assert found["citations"] == [] and "没有找到" in found["explanation"]
+    assert found["citations"] == [] and "no official source was found" in found["explanation"]
 
 
 async def test_invented_quote_is_not_used():

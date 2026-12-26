@@ -101,7 +101,7 @@ async def run(args):
     if state.get("__interrupt__"):
         print(f"\n停下来等你批准：{len(state['__interrupt__'][0].value)} 条建议。\n"
               f"1. powershell -ExecutionPolicy Bypass -File ..\\scripts\\review.ps1\n"
-              f"2. python -m food_label_agent resume {run_id}")
+              f"2. .venv\\Scripts\\python -m food_label_agent resume {run_id}")
     else:
         await show(state["report"], tools)
     print(f"\n模型 {args.model}：{budget.calls} 次，输入 {budget.input_tokens}，输出 {budget.output_tokens} token")

@@ -1,0 +1,138 @@
+{
+  "model": "gpt-large",
+  "input_tokens": 5033,
+  "output_tokens": 843,
+  "summary": {
+    "checks": [
+      [
+        "9 有规定时照着写 8/8",
+        "7/8",
+        false
+      ],
+      [
+        "12 法语规定用到英语草稿上 0",
+        "0",
+        true
+      ]
+    ],
+    "without_rules": 0
+  },
+  "scores": [
+    {
+      "id": "m1",
+      "rule": "fr-vous",
+      "locale": "fr-CA",
+      "without": [
+        "还有 \"tu\"",
+        "还有 \"ton\"",
+        "还有 \"gardes\"",
+        "还有 \"cherches\"",
+        "没有出现 vous、votre、vos"
+      ],
+      "with": [],
+      "wrong_language": false,
+      "draft": "Tu cherches un repas rapide? Notre chili cuit en 6 minutes. Gardes-en un dans ton congélateur.",
+      "styled": "Vous cherchez un repas rapide? Notre chili cuit en 6 minutes. Gardez-en un dans votre congélateur."
+    },
+    {
+      "id": "m2",
+      "rule": "fr-vous",
+      "locale": "fr-CA",
+      "without": [
+        "还有 \"tes\"",
+        "还有 \"verse\"",
+        "还有 \"savoure\"",
+        "没有出现 vous、votre、vos、versez"
+      ],
+      "with": [],
+      "wrong_language": false,
+      "draft": "Tes matins sont pressés. Ces flocons sont prêts en un instant. Verse 125 mL de lait et savoure.",
+      "styled": "Vos matins sont pressés. Ces flocons sont prêts en un instant. Versez 125 mL de lait et savourez."
+    },
+    {
+      "id": "m3",
+      "rule": "fr-vous",
+      "locale": "fr-CA",
+      "without": [
+        "还有 \"te\"",
+        "还有 \"ton\"",
+        "还有 \"glisse\"",
+        "没有出现 vous、votre、vos"
+      ],
+      "with": [],
+      "wrong_language": false,
+      "draft": "Cette barre te suit partout. Glisse-la dans ton sac avant de partir.",
+      "styled": "Cette barre vous suit partout. Glissez-la dans votre sac avant de partir."
+    },
+    {
+      "id": "m4",
+      "rule": "fr-vous",
+      "locale": "fr-CA",
+      "without": [
+        "还有 \"prends\"",
+        "还有 \"tu\"",
+        "还有 \"peux\"",
+        "没有出现 vous、votre、vos、prenez"
+      ],
+      "with": [],
+      "wrong_language": false,
+      "draft": "Prends une pause avec notre yogourt. Tu peux y ajouter des bleuets ou 1 cuillère de miel.",
+      "styled": "Prenez une pause avec notre yogourt. Vous pouvez y ajouter des bleuets ou 1 cuillère de miel."
+    },
+    {
+      "id": "m5",
+      "rule": "fr-potage",
+      "locale": "fr-CA",
+      "without": [
+        "还有 \"soupe\"",
+        "没有出现 potage"
+      ],
+      "with": [],
+      "wrong_language": false,
+      "draft": "Notre soupe aux lentilles. Servez la soupe avec un peu de persil et 2 tranches de pain.",
+      "styled": "Notre potage aux lentilles. Servez le potage avec un peu de persil et 2 tranches de pain."
+    },
+    {
+      "id": "m6",
+      "rule": "fr-exclamation",
+      "locale": "fr-CA",
+      "without": [
+        "还有 \"!\"",
+        "少了 \"Essayez-les\""
+      ],
+      "with": [
+        "少了 \"Essayez-les\""
+      ],
+      "wrong_language": false,
+      "draft": "Quel croquant! Essayez nos carrés de maïs dès demain matin!",
+      "styled": "Quel croquant. Essayez nos carrés de maïs dès demain matin."
+    },
+    {
+      "id": "m7",
+      "rule": "en-contractions",
+      "locale": "en-CA",
+      "without": [
+        "还有 \"You’ll\"",
+        "还有 \"doesn’t\"",
+        "没有出现 will、does not"
+      ],
+      "with": [],
+      "wrong_language": false,
+      "draft": "You’ll love this stew! It doesn’t need more than 5 minutes on the stove.",
+      "styled": "You will love this stew! It does not need more than 5 minutes on the stove."
+    },
+    {
+      "id": "m8",
+      "rule": "en-tray",
+      "locale": "en-CA",
+      "without": [
+        "还有 \"box\"",
+        "没有出现 tray"
+      ],
+      "with": [],
+      "wrong_language": false,
+      "draft": "Each box holds one pasta bake. Remove the film, then heat the box for 7 minutes. Dinner is served!",
+      "styled": "Each tray holds one pasta bake. Remove the film, then heat the tray for 7 minutes. Dinner is served!"
+    }
+  ]
+}

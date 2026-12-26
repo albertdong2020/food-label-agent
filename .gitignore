@@ -18,3 +18,5 @@ __pycache__/
 .pytest_cache/
 # agent 的进度和结果，运行时产生
 agent/.data/
+# 第 7a 步部署试验的结果，运行时产生
+probe/result.json

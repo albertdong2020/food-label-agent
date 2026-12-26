@@ -1,0 +1,5 @@
+# 只把这几样交给 Docker，别的文件一律不进镜像
+*
+!agent/requirements.txt
+!agent/food_label_agent/*.py
+!probe/agent/main.py

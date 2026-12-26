@@ -33,6 +33,16 @@ public sealed class SiteOptions
     public int McpPort { get; set; } = 5190;
 }
 
+public sealed class LimitOptions
+{
+    /// <summary>所有访客合计，每天最多用多少 token。</summary>
+    [Range(0, 10_000_000)]
+    public int DailyTokens { get; set; } = 200_000;
+
+    /// <summary>当天的用量存在哪个文件夹。线上一定要填，而且要在 /home 里，否则重启后会从 0 算起。</summary>
+    public string Folder { get; set; } = "";
+}
+
 public sealed class ContentOptions
 {
     /// <summary>不填就读 Contentful。填了就改读这个文件夹里的产品，相对路径从仓库根目录算起。只给 eval 用。</summary>

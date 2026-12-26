@@ -6,10 +6,12 @@ using Azure.Identity;
 using FoodLabel.Content;
 using FoodLabel.McpServer;
 using FoodLabel.McpServer.CompanyRules;
+using FoodLabel.McpServer.Limits;
 using FoodLabel.McpServer.Proposals;
 using FoodLabel.McpServer.Tools;
 using FoodLabel.McpServer.Visitors;
 using FoodLabel.Retrieval;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.Extensions.Options;
 using ModelContextProtocol;
 
@@ -27,6 +29,8 @@ if (site.Public)
 builder.Services.AddOptions<ContentfulOptions>().BindConfiguration("Contentful").ValidateDataAnnotations()
     .Validate(o => site.Public || o.ManagementToken != "", "缺少 Contentful:ManagementToken").ValidateOnStart();
 if (!site.Public) builder.Services.AddOptions<ApprovalOptions>().BindConfiguration("Approval").ValidateDataAnnotations().ValidateOnStart();
+builder.Services.AddOptions<LimitOptions>().BindConfiguration("Limits").ValidateDataAnnotations()
+    .Validate(o => !site.Public || o.Folder != "", "缺少 Limits:Folder").ValidateOnStart();
 builder.Services.AddOptions<ContentOptions>().BindConfiguration("Content");
 builder.Services.AddOptions<ProposalOptions>().BindConfiguration("Proposals");
 builder.Services.AddOptions<AzureOpenAIOptions>().BindConfiguration("AzureOpenAI").ValidateDataAnnotations().ValidateOnStart();
@@ -47,6 +51,14 @@ builder.Services.AddSingleton(s => new VisitorRegistry(
     s.GetRequiredService<TimeProvider>()));
 builder.Services.AddHostedService<VisitorCleanup>();
 builder.Services.AddSingleton<CurrentWorkspace>();
+
+builder.Services.AddSingleton(s =>
+{
+    var options = s.GetRequiredService<IOptions<LimitOptions>>().Value;
+    return new DailyTokens(options.Folder is { Length: > 0 } folder ? folder : Path.Combine(ProposalFolder(s), "usage"),
+        options.DailyTokens, s.GetRequiredService<TimeProvider>(), s.GetRequiredService<ILogger<DailyTokens>>());
+});
+builder.Services.AddSingleton<UsageLimiter>();
 
 // Albert 的那一份。整个程序只有这里建立能写入的 client，线上不建立。
 if (!site.Public)
@@ -106,6 +118,13 @@ builder.Services.ConfigureHttpJsonOptions(o =>
 
 var app = builder.Build();
 if (site.Public)
+{
+    // 限次要用访客真正的 IP。App Service 把它加在 X-Forwarded-For 的最后，前面的都可能是对方编的，所以只取最后一个。
+    var forwarded = new ForwardedHeadersOptions { ForwardedHeaders = ForwardedHeaders.XForwardedFor, ForwardLimit = 1 };
+    forwarded.KnownIPNetworks.Clear();
+    forwarded.KnownProxies.Clear();
+    app.UseForwardedHeaders(forwarded);
+
     // 按连接实际用的端口判断。不看 Host 请求头，因为那是对方写的。
     app.Use((context, next) =>
     {
@@ -113,6 +132,7 @@ if (site.Public)
         context.Response.StatusCode = StatusCodes.Status404NotFound;
         return Task.CompletedTask;
     });
+}
 app.MapMcp("/mcp");
 // 下面都是给人用的，不是 MCP 工具，agent 在工具列表里看不到。
 app.MapVisitors();

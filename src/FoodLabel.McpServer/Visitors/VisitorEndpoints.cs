@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text;
+using FoodLabel.McpServer.Limits;
 using FoodLabel.McpServer.Proposals;
 
 namespace FoodLabel.McpServer.Visitors;
@@ -19,9 +20,14 @@ public static class VisitorEndpoints
     {
         var api = app.MapGroup("/api").AddEndpointFilter(RequireSameSite);
 
-        api.MapPost("/visitor", (HttpContext http, VisitorRegistry visitors) =>
+        api.MapPost("/visitor", (HttpContext http, VisitorRegistry visitors, UsageLimiter limiter) =>
         {
             if (visitors.Authenticate(http.Request.Cookies[CookieName]) is { } existing) return Results.Ok(ToSession(existing));
+            if (limiter.TryAddVisitor(http.Connection.RemoteIpAddress) is { } wait)
+            {
+                http.Response.Headers.RetryAfter = ((int)Math.Ceiling(wait.TotalSeconds)).ToString();
+                return Problem("Too many sessions were started from your network. Please try again in a few minutes.", StatusCodes.Status429TooManyRequests);
+            }
             if (visitors.Create() is not var (visitor, cookie))
                 return Problem("Too many visitors are using the demo right now. Please try again later.", StatusCodes.Status503ServiceUnavailable);
 

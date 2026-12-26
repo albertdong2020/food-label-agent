@@ -39,6 +39,7 @@ public sealed class McpServerFixture : WebApplicationFactory<Program>
         if (PublicPorts is var (port, mcpPort))
         {
             builder.UseSetting("Site:Public", "true");
+            builder.UseSetting("Limits:Folder", Path.Combine(ProposalFolder, "usage"));
             builder.UseSetting("Site:Port", port.ToString());
             builder.UseSetting("Site:McpPort", mcpPort.ToString());
         }

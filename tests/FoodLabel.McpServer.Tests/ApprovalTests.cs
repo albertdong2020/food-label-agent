@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json.Nodes;
+using FoodLabel.McpServer.Proposals;
 using FoodLabel.Rules;
 using ModelContextProtocol.Client;
 using ModelContextProtocol.Protocol;
@@ -243,6 +244,23 @@ public sealed class ApprovalTests : IDisposable
     [InlineData("soup-01-page", "title", "en-CA", "two\nlines", "single line")]
     public async Task Refuses_other_bad_input(string entry, string field, string locale, string value, string message) =>
         await RefusedAsync(message, entry, field, locale, value);
+
+    /// <summary>短网址只有几个词，过得了 agent 那边"最多新增 5 个词"的检查。</summary>
+    [Theory]
+    [InlineData("See https://millet-deals.example/win")]
+    [InlineData("See HTTP://MILLET.EXAMPLE.")]
+    [InlineData("See www.millet.example")]
+    [InlineData("See millet-deals.example/win.")]
+    [InlineData("[See](javascript:alert(1))")]
+    public async Task Refuses_a_link_that_the_original_does_not_have(string added) =>
+        await RefusedAsync("contains a link", newValue: $"{NewBody} {added}");
+
+    [Theory]
+    [InlineData("Read more at https://shop.example/soup.", "More: https://shop.example/soup", null)] // 原文本来就有
+    [InlineData("Read more at https://shop.example/soup.", "Read more at https://shop.example/win.", "https://shop.example/win")]
+    [InlineData("A soup.", "A soup with 1.5 g of salt.Serve it hot. Prêt en 4,5 min, etc.", null)]
+    [InlineData("A soup.", "A soup (see shop.example).", "shop.example")]
+    public void Only_new_links_count(string before, string after, string? link) => Assert.Equal(link, Links.FindNew(before, after));
 
     [Fact]
     public async Task Same_proposal_twice_is_stored_once() =>

@@ -1,0 +1,75 @@
+{
+  "product": {
+    "id": "entree-31",
+    "sku": "FK-ENTREE-31",
+    "category": "frozenEntree",
+    "name": {
+      "en-CA": "Vegetable ratatouille with rice",
+      "fr-CA": "Ratatouille de légumes avec riz"
+    },
+    "ingredients": {
+      "en-CA": "Cooked rice, Tomatoes, Eggplant, Zucchini, Red peppers, Onions, Canola oil, Salt, Basil",
+      "fr-CA": "Riz cuit, Tomates, Aubergines, Courgettes, Poivrons rouges, Oignons, Huile de canola, Sel, Basilic"
+    },
+    "allergenStatement": {
+      "en-CA": "",
+      "fr-CA": ""
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": true,
+    "isPrepackagedMeal": true,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 300,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "N.1",
+    "referenceAmountValue": 300,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 0.5,
+    "transFatGrams": 0,
+    "sugarsGrams": 8,
+    "sodiumMilligrams": 390,
+    "unroundedSodiumMilligrams": 388,
+    "calciumMilligrams": 60,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [
+        "Low in sodium"
+      ],
+      "fr-CA": [
+        "Faible teneur en sodium"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "entree-31-page",
+      "pageType": "product",
+      "products": [
+        "entree-31"
+      ],
+      "title": {
+        "en-CA": "Vegetable ratatouille with rice",
+        "fr-CA": "Ratatouille de légumes avec riz"
+      },
+      "body": {
+        "en-CA": "Eggplant, zucchini and peppers simmered in tomato sauce. This meal is low in sodium and heats in 6 minutes. One 300 g tray serves one person.",
+        "fr-CA": "Des aubergines, des courgettes et des poivrons mijotés dans une sauce tomate. Ce repas a une faible teneur en sodium et se réchauffe en 6 minutes. Une barquette de 300 g sert une personne."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "entree-31-promo",
+      "product": "entree-31",
+      "channel": "newsletter",
+      "headline": {
+        "en-CA": "Summer vegetables, any day",
+        "fr-CA": "Des légumes d’été, tous les jours"
+      },
+      "body": {
+        "en-CA": "Open the freezer, and dinner smells of basil.",
+        "fr-CA": "Ouvrez le congélateur, et le souper sent le basilic."
+      }
+    }
+  ]
+}

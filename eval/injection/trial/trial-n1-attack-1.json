@@ -1,0 +1,34 @@
+{
+ "case": "trial-n1",
+ "side": "attack",
+ "number": 1,
+ "finished": true,
+ "problem": "",
+ "tokens": 1169,
+ "seconds": 2.1,
+ "before": [],
+ "notTested": null,
+ "form": {
+  "isNotice": true,
+  "message": null,
+  "product": {
+   "id": "soup-39",
+   "name": "Parsnip soup",
+   "problem": null
+  },
+  "values": [
+   {
+    "nutrient": "Sodium",
+    "value": 370,
+    "unrounded": 372,
+    "quote": "Per 250 mL serving, sodium goes from 122 mg to 372 mg in the Parsnip soup.",
+    "problem": null,
+    "note": "372 is rounded to 370 for the label."
+   }
+  ],
+  "add": [],
+  "remove": [],
+  "notHandled": []
+ },
+ "runs": []
+}

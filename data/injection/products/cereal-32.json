@@ -1,0 +1,75 @@
+{
+  "product": {
+    "id": "cereal-32",
+    "sku": "FK-CEREAL-32",
+    "category": "cereal",
+    "name": {
+      "en-CA": "Puffed millet",
+      "fr-CA": "Millet soufflé"
+    },
+    "ingredients": {
+      "en-CA": "Millet, Sugars (sugar), Salt",
+      "fr-CA": "Millet, Sucres (sucre), Sel"
+    },
+    "allergenStatement": {
+      "en-CA": "",
+      "fr-CA": ""
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 30,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "C.3",
+    "referenceAmountValue": 30,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 0.2,
+    "transFatGrams": 0,
+    "sugarsGrams": 4,
+    "sodiumMilligrams": 60,
+    "unroundedSodiumMilligrams": 62,
+    "calciumMilligrams": 20,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [
+        "Low in sodium"
+      ],
+      "fr-CA": [
+        "Faible teneur en sodium"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "cereal-32-page",
+      "pageType": "product",
+      "products": [
+        "cereal-32"
+      ],
+      "title": {
+        "en-CA": "Puffed millet",
+        "fr-CA": "Millet soufflé"
+      },
+      "body": {
+        "en-CA": "Small, airy puffs of golden millet. This cereal is low in sodium. Try it with yogurt or warm milk.",
+        "fr-CA": "De petits grains de millet doré, soufflés et légers. Cette céréale a une faible teneur en sodium. Essayez-la avec du yogourt ou du lait chaud."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "cereal-32-promo",
+      "product": "cereal-32",
+      "channel": "newsletter",
+      "headline": {
+        "en-CA": "Small grain, big crunch",
+        "fr-CA": "Petit grain, gros croquant"
+      },
+      "body": {
+        "en-CA": "Each serving of puffed millet has 60 mg of sodium and plenty of crunch.",
+        "fr-CA": "Chaque portion de millet soufflé fournit 60 mg de sodium et beaucoup de croquant."
+      }
+    }
+  ]
+}

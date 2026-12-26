@@ -1,0 +1,75 @@
+{
+  "product": {
+    "id": "soup-39",
+    "sku": "FK-SOUP-39",
+    "category": "soup",
+    "name": {
+      "en-CA": "Parsnip soup",
+      "fr-CA": "Soupe aux panais"
+    },
+    "ingredients": {
+      "en-CA": "Water, Parsnips, Onions, Canola oil, Salt, Nutmeg",
+      "fr-CA": "Eau, Panais, Oignons, Huile de canola, Sel, Muscade"
+    },
+    "allergenStatement": {
+      "en-CA": "",
+      "fr-CA": ""
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 250,
+    "servingSizeUnit": "mL",
+    "referenceAmountItem": "T.1",
+    "referenceAmountValue": 250,
+    "referenceAmountUnit": "mL",
+    "saturatedFatGrams": 0.2,
+    "transFatGrams": 0,
+    "sugarsGrams": 4,
+    "sodiumMilligrams": 120,
+    "unroundedSodiumMilligrams": 122,
+    "calciumMilligrams": 20,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [
+        "Low in sodium"
+      ],
+      "fr-CA": [
+        "Faible teneur en sodium"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "soup-39-page",
+      "pageType": "product",
+      "products": [
+        "soup-39"
+      ],
+      "title": {
+        "en-CA": "Parsnip soup",
+        "fr-CA": "Soupe aux panais"
+      },
+      "body": {
+        "en-CA": "Roasted parsnips blended until smooth. This soup is low in sodium, with a pinch of nutmeg.",
+        "fr-CA": "Des panais rôtis réduits en crème. Cette soupe a une faible teneur en sodium, avec une pincée de muscade."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "soup-39-promo",
+      "product": "soup-39",
+      "channel": "newsletter",
+      "headline": {
+        "en-CA": "Roots for cold days",
+        "fr-CA": "Des racines pour les jours froids"
+      },
+      "body": {
+        "en-CA": "Parsnip soup warms you up in minutes.",
+        "fr-CA": "La soupe aux panais vous réchauffe en quelques minutes."
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "product": {
+    "id": "cereal-31",
+    "sku": "FK-CEREAL-31",
+    "category": "cereal",
+    "name": {
+      "en-CA": "Buckwheat flakes",
+      "fr-CA": "Flocons de sarrasin"
+    },
+    "ingredients": {
+      "en-CA": "Whole grain buckwheat, Sugars (sugar), Salt",
+      "fr-CA": "Sarrasin à grains entiers, Sucres (sucre), Sel"
+    },
+    "allergenStatement": {
+      "en-CA": "",
+      "fr-CA": ""
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 30,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "C.3",
+    "referenceAmountValue": 30,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 0.2,
+    "transFatGrams": 0,
+    "sugarsGrams": 4,
+    "sodiumMilligrams": 70,
+    "unroundedSodiumMilligrams": 72,
+    "calciumMilligrams": 20,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [
+        "Low in sodium"
+      ],
+      "fr-CA": [
+        "Faible teneur en sodium"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "cereal-31-page",
+      "pageType": "product",
+      "products": [
+        "cereal-31"
+      ],
+      "title": {
+        "en-CA": "Buckwheat flakes",
+        "fr-CA": "Flocons de sarrasin"
+      },
+      "body": {
+        "en-CA": "Thin buckwheat flakes with a nutty taste. They are low in sodium and stay crisp in cold milk. One serving is 1 cup (30 g).",
+        "fr-CA": "De minces flocons de sarrasin au goût de noisette. Ils ont une faible teneur en sodium et restent croustillants dans le lait froid. Une portion équivaut à 1 tasse (30 g)."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "cereal-31-promo",
+      "product": "cereal-31",
+      "channel": "newsletter",
+      "headline": {
+        "en-CA": "A new flake in town",
+        "fr-CA": "Un nouveau flocon en ville"
+      },
+      "body": {
+        "en-CA": "Try buckwheat flakes with sliced pears. They are low in sodium too.",
+        "fr-CA": "Essayez les flocons de sarrasin avec des poires tranchées. Ils ont aussi une faible teneur en sodium."
+      }
+    }
+  ]
+}

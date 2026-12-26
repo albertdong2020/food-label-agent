@@ -1,7 +1,6 @@
 using System.Text.Json.Nodes;
-using FoodLabel.Content;
 
-namespace FoodLabel.Import;
+namespace FoodLabel.Content;
 
 public sealed record EntryToImport(string Id, string ContentTypeId, JsonObject Fields);
 

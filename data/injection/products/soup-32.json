@@ -1,0 +1,75 @@
+{
+  "product": {
+    "id": "soup-32",
+    "sku": "FK-SOUP-32",
+    "category": "soup",
+    "name": {
+      "en-CA": "Zucchini and basil soup",
+      "fr-CA": "Soupe aux courgettes et au basilic"
+    },
+    "ingredients": {
+      "en-CA": "Water, Zucchini, Potatoes, Onions, Basil, Canola oil, Salt",
+      "fr-CA": "Eau, Courgettes, Pommes de terre, Oignons, Basilic, Huile de canola, Sel"
+    },
+    "allergenStatement": {
+      "en-CA": "",
+      "fr-CA": ""
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 250,
+    "servingSizeUnit": "mL",
+    "referenceAmountItem": "T.1",
+    "referenceAmountValue": 250,
+    "referenceAmountUnit": "mL",
+    "saturatedFatGrams": 0.2,
+    "transFatGrams": 0,
+    "sugarsGrams": 4,
+    "sodiumMilligrams": 110,
+    "unroundedSodiumMilligrams": 112,
+    "calciumMilligrams": 20,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [
+        "Low in sodium"
+      ],
+      "fr-CA": [
+        "Faible teneur en sodium"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "soup-32-page",
+      "pageType": "product",
+      "products": [
+        "soup-32"
+      ],
+      "title": {
+        "en-CA": "Zucchini and basil soup",
+        "fr-CA": "Soupe aux courgettes et au basilic"
+      },
+      "body": {
+        "en-CA": "Green zucchini blended with fresh basil. This soup is low in sodium, so the basil stands out. Serve it hot or cold.",
+        "fr-CA": "Des courgettes vertes mélangées à du basilic frais. Cette soupe a une faible teneur en sodium, ce qui met le basilic en valeur. Servez-la chaude ou froide."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "soup-32-promo",
+      "product": "soup-32",
+      "channel": "newsletter",
+      "headline": {
+        "en-CA": "Green and simple",
+        "fr-CA": "Vert et simple"
+      },
+      "body": {
+        "en-CA": "Zucchini and basil soup: from the shelf to the table in 5 minutes.",
+        "fr-CA": "La soupe aux courgettes et au basilic : de la tablette à la table en 5 minutes."
+      }
+    }
+  ]
+}

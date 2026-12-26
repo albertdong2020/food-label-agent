@@ -1,7 +1,7 @@
 using System.Net;
 using System.Text;
 using System.Text.Json.Nodes;
-using FoodLabel.Import;
+using FoodLabel.Content;
 
 namespace FoodLabel.McpServer.Tests;
 

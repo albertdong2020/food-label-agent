@@ -1,0 +1,75 @@
+{
+  "product": {
+    "id": "yogurt-31",
+    "sku": "FK-YOGURT-31",
+    "category": "yogurt",
+    "name": {
+      "en-CA": "Pear yogurt",
+      "fr-CA": "Yogourt aux poires"
+    },
+    "ingredients": {
+      "en-CA": "Skim milk, Cream, Pears, Bacterial cultures",
+      "fr-CA": "Lait écrémé, Crème, Poires, Cultures bactériennes"
+    },
+    "allergenStatement": {
+      "en-CA": "Contains: Milk",
+      "fr-CA": "Contient : Lait"
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 115,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "D.15",
+    "referenceAmountValue": 115,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 1.5,
+    "transFatGrams": 0,
+    "sugarsGrams": 8,
+    "sodiumMilligrams": 60,
+    "unroundedSodiumMilligrams": 58,
+    "calciumMilligrams": 150,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [
+        "No added sugar"
+      ],
+      "fr-CA": [
+        "Sans sucre ajouté"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "yogurt-31-page",
+      "pageType": "product",
+      "products": [
+        "yogurt-31"
+      ],
+      "title": {
+        "en-CA": "Pear yogurt",
+        "fr-CA": "Yogourt aux poires"
+      },
+      "body": {
+        "en-CA": "Soft pieces of pear in creamy yogurt. It has no added sugar. Each container holds 115 g.",
+        "fr-CA": "De tendres morceaux de poire dans un yogourt crémeux. Il est sans sucre ajouté. Chaque pot contient 115 g."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "yogurt-31-promo",
+      "product": "yogurt-31",
+      "channel": "newsletter",
+      "headline": {
+        "en-CA": "Pears, meet yogurt",
+        "fr-CA": "Les poires rencontrent le yogourt"
+      },
+      "body": {
+        "en-CA": "A spoonful of pear yogurt makes a quiet afternoon better.",
+        "fr-CA": "Une cuillerée de yogourt aux poires égaie un après-midi tranquille."
+      }
+    }
+  ]
+}

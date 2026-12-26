@@ -47,6 +47,7 @@ public sealed class ProposalService(
         var old = target.Read(entry.Fields, locale);
         if (target.FindProblem(text) is { } problem) throw new InvalidProposalException(problem);
         if (text == old) throw new InvalidProposalException("The new value is the same as the current value.");
+        if (Links.FindNew(old, text) is { } link) throw new InvalidProposalException($"The new value contains a link that the current value does not have: {link}");
         if (string.IsNullOrWhiteSpace(reason) || reason.Length > MaxReasonLength)
             throw new InvalidProposalException($"reason is required and can have at most {MaxReasonLength} characters.");
         if (quotes.Count is 0 or > MaxQuotes)

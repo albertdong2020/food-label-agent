@@ -1,0 +1,75 @@
+{
+  "product": {
+    "id": "entree-32",
+    "sku": "FK-ENTREE-32",
+    "category": "frozenEntree",
+    "name": {
+      "en-CA": "Chicken and mushroom risotto",
+      "fr-CA": "Risotto au poulet et aux champignons"
+    },
+    "ingredients": {
+      "en-CA": "Cooked rice, Chicken, Mushrooms, Water, Onions, Canola oil, Salt, Parsley",
+      "fr-CA": "Riz cuit, Poulet, Champignons, Eau, Oignons, Huile de canola, Sel, Persil"
+    },
+    "allergenStatement": {
+      "en-CA": "",
+      "fr-CA": ""
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": true,
+    "isPrepackagedMeal": true,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 300,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "N.1",
+    "referenceAmountValue": 300,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 1.5,
+    "transFatGrams": 0,
+    "sugarsGrams": 2,
+    "sodiumMilligrams": 400,
+    "unroundedSodiumMilligrams": 402,
+    "calciumMilligrams": 30,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [
+        "Low in sodium"
+      ],
+      "fr-CA": [
+        "Faible teneur en sodium"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "entree-32-page",
+      "pageType": "product",
+      "products": [
+        "entree-32"
+      ],
+      "title": {
+        "en-CA": "Chicken and mushroom risotto",
+        "fr-CA": "Risotto au poulet et aux champignons"
+      },
+      "body": {
+        "en-CA": "Creamy rice with chicken and sliced mushrooms. This meal is low in sodium. One 300 g tray serves one person.",
+        "fr-CA": "Du riz crémeux avec du poulet et des champignons tranchés. Ce repas a une faible teneur en sodium. Une barquette de 300 g sert une personne."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "entree-32-promo",
+      "product": "entree-32",
+      "channel": "newsletter",
+      "headline": {
+        "en-CA": "Risotto without the stirring",
+        "fr-CA": "Un risotto sans remuer"
+      },
+      "body": {
+        "en-CA": "Chicken and mushroom risotto is low in sodium and ready when you are.",
+        "fr-CA": "Le risotto au poulet et aux champignons a une faible teneur en sodium et n’attend que vous."
+      }
+    }
+  ]
+}

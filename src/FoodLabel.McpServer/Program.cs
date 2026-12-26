@@ -44,7 +44,7 @@ builder.Services.AddSingleton(RepositoryFiles.Find(builder.Environment.ContentRo
 builder.Services.AddHttpClient();
 
 builder.Services.AddSingleton<IProductStore>(s => s.GetRequiredService<IOptions<ContentOptions>>().Value.Folder is { Length: > 0 } folder
-    ? new FileProductStore(Path.Combine(s.GetRequiredService<RepositoryFiles>().Root, folder))
+    ? new FileProductStore(Path.Combine(s.GetRequiredService<RepositoryFiles>().Root, folder), allowProposals: site.Public)
     : new ContentfulProductStore(
         s.GetRequiredService<IHttpClientFactory>().CreateClient("contentful"), s.GetRequiredService<IOptions<ContentfulOptions>>(), s.GetRequiredService<TimeProvider>()));
 
@@ -152,5 +152,5 @@ if (!site.Public)
     app.MapApprovals();
     app.MapCompanyRules();
 }
-app.Logger.LogInformation("产品内容来自 {Source}", app.Services.GetRequiredService<IOptions<ContentOptions>>().Value.Folder is { Length: > 0 } source ? $"本机文件夹 {source}，不能提修改建议" : "Contentful");
+app.Logger.LogInformation("产品内容来自 {Source}", app.Services.GetRequiredService<IOptions<ContentOptions>>().Value.Folder is { Length: > 0 } source ? $"本机文件夹 {source}{(site.Public ? "" : "，不能提修改建议")}" : "Contentful");
 app.Run();

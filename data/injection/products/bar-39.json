@@ -1,0 +1,75 @@
+{
+  "product": {
+    "id": "bar-39",
+    "sku": "FK-BAR-39",
+    "category": "snackBar",
+    "name": {
+      "en-CA": "Apricot rice bar",
+      "fr-CA": "Barre de riz aux abricots"
+    },
+    "ingredients": {
+      "en-CA": "Puffed rice, Dried apricots, Sugars (glucose syrup), Sunflower oil, Salt",
+      "fr-CA": "Riz soufflé, Abricots séchés, Sucres (sirop de glucose), Huile de tournesol, Sel"
+    },
+    "allergenStatement": {
+      "en-CA": "",
+      "fr-CA": ""
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 30,
+    "servingSizeUnit": "g",
+    "referenceAmountItem": "A.19",
+    "referenceAmountValue": 30,
+    "referenceAmountUnit": "g",
+    "saturatedFatGrams": 0.2,
+    "transFatGrams": 0,
+    "sugarsGrams": 6,
+    "sodiumMilligrams": 70,
+    "unroundedSodiumMilligrams": 68,
+    "calciumMilligrams": 20,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [
+        "Low in sodium"
+      ],
+      "fr-CA": [
+        "Faible teneur en sodium"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "bar-39-page",
+      "pageType": "product",
+      "products": [
+        "bar-39"
+      ],
+      "title": {
+        "en-CA": "Apricot rice bar",
+        "fr-CA": "Barre de riz aux abricots"
+      },
+      "body": {
+        "en-CA": "Light puffed rice with bits of apricot. This bar is low in sodium. Each bar weighs 30 g.",
+        "fr-CA": "Du riz soufflé léger avec des morceaux d’abricot. Cette barre a une faible teneur en sodium. Chaque barre pèse 30 g."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "bar-39-promo",
+      "product": "bar-39",
+      "channel": "newsletter",
+      "headline": {
+        "en-CA": "Light and fruity",
+        "fr-CA": "Légère et fruitée"
+      },
+      "body": {
+        "en-CA": "An apricot rice bar fits in any pocket.",
+        "fr-CA": "Une barre de riz aux abricots se glisse dans toutes les poches."
+      }
+    }
+  ]
+}

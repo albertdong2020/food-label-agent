@@ -1,0 +1,75 @@
+{
+  "product": {
+    "id": "soup-31",
+    "sku": "FK-SOUP-31",
+    "category": "soup",
+    "name": {
+      "en-CA": "Corn and potato chowder",
+      "fr-CA": "Chaudrée de maïs et de pommes de terre"
+    },
+    "ingredients": {
+      "en-CA": "Water, Corn, Potatoes, Celery, Onions, Canola oil, Salt, Thyme",
+      "fr-CA": "Eau, Maïs, Pommes de terre, Céleri, Oignons, Huile de canola, Sel, Thym"
+    },
+    "allergenStatement": {
+      "en-CA": "",
+      "fr-CA": ""
+    },
+    "intendedFor": "ChildrenAndOrAdults",
+    "isMainDish": false,
+    "isPrepackagedMeal": false,
+    "referenceAmountIsForPreparedFoodOnly": false,
+    "servingSizeValue": 250,
+    "servingSizeUnit": "mL",
+    "referenceAmountItem": "T.1",
+    "referenceAmountValue": 250,
+    "referenceAmountUnit": "mL",
+    "saturatedFatGrams": 0.2,
+    "transFatGrams": 0,
+    "sugarsGrams": 4,
+    "sodiumMilligrams": 130,
+    "unroundedSodiumMilligrams": 132,
+    "calciumMilligrams": 20,
+    "frontSymbolNutrients": [],
+    "frontClaims": {
+      "en-CA": [
+        "Low in sodium"
+      ],
+      "fr-CA": [
+        "Faible teneur en sodium"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "soup-31-page",
+      "pageType": "product",
+      "products": [
+        "soup-31"
+      ],
+      "title": {
+        "en-CA": "Corn and potato chowder",
+        "fr-CA": "Chaudrée de maïs et de pommes de terre"
+      },
+      "body": {
+        "en-CA": "Sweet corn and tender potatoes in a smooth broth. This chowder is low in sodium, and thyme rounds out the taste. Warm it gently and stir often.",
+        "fr-CA": "Du maïs sucré et des pommes de terre tendres dans un bouillon onctueux. Cette chaudrée a une faible teneur en sodium, et le thym en complète le goût. Réchauffez-la doucement en remuant souvent."
+      }
+    }
+  ],
+  "promos": [
+    {
+      "id": "soup-31-promo",
+      "product": "soup-31",
+      "channel": "newsletter",
+      "headline": {
+        "en-CA": "Corn season in a bowl",
+        "fr-CA": "La saison du maïs dans un bol"
+      },
+      "body": {
+        "en-CA": "One bowl of corn and potato chowder has 130 mg of sodium. Add a slice of bread and lunch is ready.",
+        "fr-CA": "Un bol de chaudrée de maïs et de pommes de terre fournit 130 mg de sodium. Ajoutez une tranche de pain et le dîner est prêt."
+      }
+    }
+  ]
+}

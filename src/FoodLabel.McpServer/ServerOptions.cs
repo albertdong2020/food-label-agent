@@ -77,7 +77,7 @@ public sealed class AzureOpenAIOptions
     public string EmbeddingDeployment { get; set; } = "embed-small";
 }
 
-/// <summary>仓库里的文件。只有原文、向量缓存、配料清单和示例通知；data/expected、data/notices 有评分用的答案，server 不能读。</summary>
+/// <summary>仓库里的文件。只有原文、向量缓存、产品、配料清单和示例通知；data/expected、data/notices 有评分用的答案，server 不能读。</summary>
 public sealed class RepositoryFiles(string root)
 {
     public string Root { get; } = root;
@@ -91,6 +91,9 @@ public sealed class RepositoryFiles(string root)
 
     /// <summary>给访客选的示例通知。</summary>
     public string SampleNotices { get; } = Path.Combine(root, "data", "sample-notices.json");
+
+    /// <summary>导入 Contentful 时用的产品。线上读不到 Contentful 时用它。</summary>
+    public string Products { get; } = Path.Combine(root, "data", "products");
 
     public string Proposals { get; } = Path.Combine(root, ".proposals");
 

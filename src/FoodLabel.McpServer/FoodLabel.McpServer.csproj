@@ -20,4 +20,12 @@
     <ProjectReference Include="..\FoodLabel.Rules\FoodLabel.Rules.csproj" />
   </ItemGroup>
 
+  <!-- 发布时带上程序要读的文件，位置和仓库里相同（见 RepositoryFiles）。向量不在仓库里，所以只能从 Albert 的电脑发布。 -->
+  <ItemGroup>
+    <None Include="..\..\docs\sources\2026-12-24\*" Link="docs\sources\2026-12-24\%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\eval\retrieval\cache\text-embedding-3-small.bin" Link="eval\retrieval\cache\text-embedding-3-small.bin" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\data\products\*.json" Link="data\products\%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\data\ingredients.json;..\..\data\sample-notices.json" Link="data\%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

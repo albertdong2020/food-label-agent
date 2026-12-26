@@ -45,6 +45,7 @@ public sealed class AgentServiceTests : IAsyncLifetime
     public async Task A_visitor_runs_soup_08_and_decides_about_every_suggestion()
     {
         await StartAgentAsync();
+        Assert.NotNull((await JsonAsync(await SendAsync(HttpMethod.Get, "/api/health")))["agentStartedAt"]);
         var before = Tokens.Remaining;
         var run = await StartRunAsync();
         var waiting = await WaitForAsync(run, "Waiting");

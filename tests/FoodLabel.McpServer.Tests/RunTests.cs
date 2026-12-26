@@ -290,6 +290,7 @@ public sealed class RunTests : BrowserTests
     [InlineData("error", "because of an error")]
     [InlineData("failed", "because of an error")]
     [InlineData("limit", "limit for one run")]
+    [InlineData("filtered", "content filter")]
     [InlineData("timeout", "took too long")]
     public async Task A_run_that_stops_half_way_cancels_its_suggestions_and_frees_its_place(string how, string reason)
     {
@@ -301,7 +302,7 @@ public sealed class RunTests : BrowserTests
             await propose(task, step, stop);
             if (how == "timeout") await Task.Delay(Timeout.Infinite, CancellationToken.None); // 不理会取消
             if (how == "error") throw new HttpRequestException("connection lost");
-            return new AgentOutcome(how == "limit" ? AgentResult.LimitReached : AgentResult.Failed, null);
+            return new AgentOutcome(how switch { "limit" => AgentResult.LimitReached, "filtered" => AgentResult.Filtered, _ => AgentResult.Failed }, null);
         };
 
         // 同时只能运行 2 次，IP 也限 3 次：做满 3 次，确认位置每次都让出来了。

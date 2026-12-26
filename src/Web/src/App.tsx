@@ -229,6 +229,7 @@ export function App() {
       </div>
 
       <main id="main" className="wrap">
+        {catalog?.isBackup && !recording && <p role="status" className="banner">The content system cannot be reached right now, so you see a saved copy of the products.</p>}
         {loadProblem && (
           <div className="step stack">
             <p role="alert" className="message">{loadProblem}</p>

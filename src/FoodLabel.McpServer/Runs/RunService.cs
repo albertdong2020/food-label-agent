@@ -103,6 +103,7 @@ public sealed class RunService(IAgent agent, UsageLimiter limiter, TimeProvider 
                     AgentResult.Finished => (RunStatus.Finished, null),
                     AgentResult.LimitReached => (RunStatus.Failed, "The agent reached the limit for one run, so it was stopped."),
                     AgentResult.TimedOut => (RunStatus.Failed, tooLong),
+                    AgentResult.Filtered => (RunStatus.Failed, "The content filter of the AI service refused a text in this run. That can happen with ordinary sentences too. If you gave a reason, try other words."),
                     AgentResult.Unavailable => (RunStatus.Failed, "The agent is not available right now."),
                     AgentResult.ProgressLost => (RunStatus.Lost, "The agent was restarted and lost its progress."),
                     _ => (status, problem)

@@ -4,6 +4,7 @@ using System.Text.Json.Nodes;
 using FoodLabel.McpServer.Visitors;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace FoodLabel.McpServer.Tests;
 
@@ -31,6 +32,60 @@ public sealed class PageTests : BrowserTests
         Assert.All(ids, id => Assert.False(string.IsNullOrWhiteSpace((string?)names[id])));
         Assert.Equal("Recipe: Vegetable soup with rice", (string)names["soup-08-recipe"]!);
         Assert.DoesNotContain(names, n => ((string)n.Value!).StartsWith("Promotion")); // 有新的渠道时要加名称
+    }
+
+    /// <summary>线上读不到 Contentful：用带上的一份并说明，照样能运行；恢复以后换回来。</summary>
+    [Theory]
+    [InlineData("status")]
+    [InlineData("connection")]
+    [InlineData("timeout")]
+    [InlineData("not json")]
+    public async Task Visitors_get_a_saved_copy_when_Contentful_cannot_be_reached(string how)
+    {
+        await using var server = new McpServerFixture { PublicPorts = (0, 5190) };
+        server.Contentful.Broken = () => how switch
+        {
+            "status" => new HttpResponseMessage(HttpStatusCode.TooManyRequests),
+            "connection" => throw new HttpRequestException("no connection"),
+            "timeout" => throw new TaskCanceledException("too slow"),
+            _ => new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("<html>") }
+        };
+        var store = server.Services.GetRequiredService<IProductStore>();
+        var backup = await store.GetCatalogAsync(CancellationToken.None);
+        Assert.True(backup.IsBackup);
+        Assert.Equal(1, server.Contentful.Requests);
+        await store.GetCatalogAsync(CancellationToken.None);
+        Assert.Equal(1, server.Contentful.Requests); // 一分钟内不再去等
+
+        server.Contentful.Broken = null;
+        server.Time.Ahead += TimeSpan.FromMinutes(2);
+        var real = await store.GetCatalogAsync(CancellationToken.None);
+        Assert.False(real.IsBackup);
+        // 两份内容相同，否则备用的那份会给出别的结果。
+        Assert.Equal(real.Entries.Keys.Order(), backup.Entries.Keys.Order());
+        Assert.All(real.Entries.Values, e => Assert.True(JsonNode.DeepEquals(e.Fields, backup.Entries[e.Id].Fields), e.Id));
+
+        // 读到过，就用上次读到的，不说是备用的。
+        server.Contentful.Broken = () => throw new HttpRequestException("no connection");
+        server.Time.Ahead += TimeSpan.FromMinutes(6);
+        Assert.Same(real, await store.GetCatalogAsync(CancellationToken.None));
+    }
+
+    /// <summary>本机的建议会写进真正的 Contentful，所以不能用旧的内容。</summary>
+    [Fact]
+    public async Task Without_the_public_settings_there_is_no_saved_copy()
+    {
+        Server.Contentful.Broken = () => throw new HttpRequestException("no connection");
+        await Assert.ThrowsAsync<HttpRequestException>(() => Server.Services.GetRequiredService<IProductStore>().GetCatalogAsync(CancellationToken.None));
+    }
+
+    [Fact]
+    public async Task Health_says_when_the_agent_cannot_be_reached()
+    {
+        using var server = Server.WithWebHostBuilder(b => b.UseSetting("Agent:Url", "http://127.0.0.1:1"));
+        var health = await JsonAsync(await server.CreateClient().GetAsync("/api/health"));
+        Assert.NotNull(health["startedAt"]);
+        Assert.Null(health["agentStartedAt"]);
     }
 
     /// <summary>跑 eval 时读本机文件夹，提不了建议。要在开始前就说明，不能花了 token 才失败。</summary>

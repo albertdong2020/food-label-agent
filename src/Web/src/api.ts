@@ -7,7 +7,7 @@ export type Amounts = Partial<Record<
 export interface Product { id: string; sku: string; name: string; serving: string; current: Amounts; ingredients: string[] | null }
 export interface Ingredient { id: string; english: string; french: string }
 export interface SampleNotice { id: string; title: string; text: string }
-export interface Catalog { products: Product[]; ingredients: Ingredient[]; notices: SampleNotice[]; entries: Record<string, string> }
+export interface Catalog { products: Product[]; ingredients: Ingredient[]; notices: SampleNotice[]; entries: Record<string, string>; isBackup?: boolean }
 
 export interface NoticeValue { nutrient: Nutrient; value: number | null; unrounded: number | null; quote: string; problem: string | null; note: string | null }
 export interface NoticeIngredient { id: string | null; english: string | null; french: string | null; quote: string; problem: string | null }

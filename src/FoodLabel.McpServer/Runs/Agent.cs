@@ -11,6 +11,8 @@ public enum AgentResult
     LimitReached,
     TimedOut,
     ProgressLost,
+    /// <summary>Azure 的内容过滤拦下了一段文字。正常的话也可能被拦，见 docs/decisions.md 第 68 条。</summary>
+    Filtered,
     /// <summary>连不上 agent，什么都没有开始。</summary>
     Unavailable,
     Failed

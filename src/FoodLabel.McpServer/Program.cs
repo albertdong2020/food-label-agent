@@ -46,7 +46,10 @@ builder.Services.AddHttpClient();
 builder.Services.AddSingleton<IProductStore>(s => s.GetRequiredService<IOptions<ContentOptions>>().Value.Folder is { Length: > 0 } folder
     ? new FileProductStore(Path.Combine(s.GetRequiredService<RepositoryFiles>().Root, folder), allowProposals: site.Public)
     : new ContentfulProductStore(
-        s.GetRequiredService<IHttpClientFactory>().CreateClient("contentful"), s.GetRequiredService<IOptions<ContentfulOptions>>(), s.GetRequiredService<TimeProvider>()));
+        s.GetRequiredService<IHttpClientFactory>().CreateClient("contentful"), s.GetRequiredService<IOptions<ContentfulOptions>>(), s.GetRequiredService<TimeProvider>(),
+        s.GetRequiredService<ILogger<ContentfulProductStore>>(),
+        site.Public ? new FileProductStore(s.GetRequiredService<RepositoryFiles>().Products, allowProposals: true) : null));
+builder.Services.AddHttpClient("contentful", c => c.Timeout = TimeSpan.FromSeconds(15)); // 页面在等
 
 // 每位访客一份，全部在内存里，没有能写 Contentful 的 client。
 builder.Services.AddHttpContextAccessor();
@@ -147,6 +150,7 @@ app.MapMcp("/mcp");
 // 下面都是给人用的，不是 MCP 工具，agent 在工具列表里看不到。
 app.MapVisitors();
 app.MapCatalog();
+app.MapHealth();
 if (!site.Public)
 {
     app.MapApprovals();

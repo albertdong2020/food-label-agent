@@ -10,8 +10,9 @@ namespace FoodLabel.McpServer;
 public sealed record PublishedEntry(string Id, string ContentType, int Revision, JsonObject Fields);
 
 /// <param name="Entries">同样的内容，但保留 Contentful 的格式，提出修改建议时使用。</param>
+/// <param name="IsBackup">true：Contentful 读不到，这是随程序带上的一份。页面要说明。</param>
 public sealed record ProductCatalog(
-    IReadOnlyList<Product> Products, IReadOnlyList<Page> Pages, IReadOnlyList<PromoCopy> Promos, IReadOnlyDictionary<string, PublishedEntry> Entries);
+    IReadOnlyList<Product> Products, IReadOnlyList<Page> Pages, IReadOnlyList<PromoCopy> Promos, IReadOnlyDictionary<string, PublishedEntry> Entries, bool IsBackup = false);
 
 public interface IProductStore
 {
@@ -22,10 +23,12 @@ public interface IProductStore
 /// 从 Contentful 的 Content Delivery API 读已发布的内容。
 /// 免费版每月只有 10 万次调用，用完就停，所以整批读取并缓存几分钟。
 /// </summary>
-public sealed class ContentfulProductStore(HttpClient http, IOptions<ContentfulOptions> options, TimeProvider time) : IProductStore
+/// <param name="backup">Contentful 读不到时用的一份。只给线上的访客用：Albert 的建议要写真正的 Contentful，不能用旧的内容。</param>
+public sealed class ContentfulProductStore(
+    HttpClient http, IOptions<ContentfulOptions> options, TimeProvider time, ILogger<ContentfulProductStore> logger, IProductStore? backup = null) : IProductStore
 {
     private const int PageSize = 200;
-    private static readonly TimeSpan CacheTime = TimeSpan.FromMinutes(5);
+    private static readonly TimeSpan CacheTime = TimeSpan.FromMinutes(5), RetryAfter = TimeSpan.FromMinutes(1);
 
     private readonly SemaphoreSlim _lock = new(1, 1);
     private (ProductCatalog Catalog, DateTimeOffset Expires)? _cached;
@@ -37,7 +40,19 @@ public sealed class ContentfulProductStore(HttpClient http, IOptions<ContentfulO
         {
             if (_cached is { } cached && time.GetUtcNow() < cached.Expires) return cached.Catalog;
 
-            var entries = await LoadEntriesAsync(cancellationToken);
+            List<JsonObject> entries;
+            try
+            {
+                entries = await LoadEntriesAsync(cancellationToken);
+            }
+            catch (Exception ex) when (backup is not null && !cancellationToken.IsCancellationRequested && ex is HttpRequestException or TaskCanceledException or JsonException)
+            {
+                // 先用上次读到的，没有才用带上的那份。一分钟后再试，不是每个请求都去等。
+                logger.LogError(ex, "读不到 Contentful，改用{Source}", _cached is null ? "随程序带上的内容" : "上次读到的内容");
+                var old = _cached?.Catalog ?? await backup.GetCatalogAsync(cancellationToken) with { IsBackup = true };
+                _cached = (old, time.GetUtcNow() + RetryAfter);
+                return old;
+            }
             var catalog = new ProductCatalog(
                 Read<Product>(entries, ContentModel.Product), Read<Page>(entries, ContentModel.Page), Read<PromoCopy>(entries, ContentModel.PromoCopy),
                 entries.Select(ToPublishedEntry).ToDictionary(e => e.Id));

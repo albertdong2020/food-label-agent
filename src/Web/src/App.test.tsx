@@ -183,6 +183,12 @@ it('explains a run that failed and can start it again', async () => {
   expect(called('POST /api/runs')[0]!.body).toMatchObject({ add: ['whey'] });
 });
 
+it('says when the products are a saved copy', async () => {
+  serve({ 'GET /api/catalog': () => [200, { ...catalog, isBackup: true }] });
+  render(<App />);
+  expect(await screen.findByText(/you see a saved copy of the products/)).toBeTruthy();
+});
+
 it('shows in a recording what the agent did not check', () => {
   render(<Recorded recording={{ recorded: '2026-12-26', notice: 'Notice', form: { ...form, notHandled: ['A new broth.'] }, run: waitingRun, details: [], proposals: [proposal('a')], entries: catalog.entries }} />);
   expect(screen.getByText('A new broth.')).toBeTruthy();

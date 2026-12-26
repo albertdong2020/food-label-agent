@@ -26,7 +26,12 @@ export function PrivacyNote() {
           after two hours. Your browser also keeps the change you confirmed until you close the tab, so that you can run it again.
         </p>
         <h2>Your IP address</h2>
-        <p>The server uses your IP address to limit how often one visitor can start the agent.</p>
+        <p>The server uses your IP address to limit how often one visitor can start the agent. It keeps the address in memory for about ten minutes and does not write it to its own logs.</p>
+        <h2>Hosting and logs</h2>
+        <p>
+          The site runs on Microsoft Azure, which handles your IP address to deliver the pages. The server keeps technical logs for up to seven days:
+          when runs start and stop, for which product, and what went wrong. An error report may contain a short piece of the text that caused it.
+        </p>
         <h2>Questions</h2>
         <p>Please <a href={linkedIn} target="_blank" rel="noopener noreferrer">message me on LinkedIn</a>.</p>
         <p className="note">Last updated December 26, 2026.</p>

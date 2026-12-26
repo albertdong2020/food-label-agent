@@ -12,8 +12,9 @@ public sealed record SampleNotice(string Id, string Title, string Text);
 public sealed record CatalogProduct(string Id, string Sku, string Name, string Serving, FormulaChange Current, IReadOnlyList<string>? Ingredients);
 
 /// <param name="Entries">条目的编号 → 给人看的名称。</param>
+/// <param name="IsBackup">Contentful 读不到，这是保存的一份。</param>
 public sealed record PageCatalog(
-    IReadOnlyList<CatalogProduct> Products, IReadOnlyList<Ingredient> Ingredients, IReadOnlyList<SampleNotice> Notices, IReadOnlyDictionary<string, string> Entries);
+    IReadOnlyList<CatalogProduct> Products, IReadOnlyList<Ingredient> Ingredients, IReadOnlyList<SampleNotice> Notices, IReadOnlyDictionary<string, string> Entries, bool IsBackup);
 
 /// <summary>页面要用的公开资料，只读，不用访客凭证。</summary>
 public static class CatalogEndpoint
@@ -30,7 +31,7 @@ public static class CatalogEndpoint
             try
             {
                 var catalog = await store.GetCatalogAsync(http.RequestAborted);
-                return Results.Ok(new PageCatalog(catalog.Products.OrderBy(p => p.Name.English, StringComparer.Ordinal).Select(ToCatalog).ToList(), ingredients.All, notices, Names(catalog)));
+                return Results.Ok(new PageCatalog(catalog.Products.OrderBy(p => p.Name.English, StringComparer.Ordinal).Select(ToCatalog).ToList(), ingredients.All, notices, Names(catalog), catalog.IsBackup));
             }
             catch (Exception ex) when (ex is not OperationCanceledException || !http.RequestAborted.IsCancellationRequested)
             {

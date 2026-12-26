@@ -2,4 +2,3 @@
 *
 !agent/requirements.txt
 !agent/food_label_agent/*.py
-!probe/agent/main.py

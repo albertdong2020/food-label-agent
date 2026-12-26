@@ -14,6 +14,7 @@ import logging
 import os
 import time
 import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -21,6 +22,7 @@ import uvicorn
 from azure.identity.aio import DefaultAzureCredential, get_bearer_token_provider
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 from langgraph.types import Command
+from openai import BadRequestError
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from starlette.applications import Starlette
 from starlette.responses import JSONResponse, StreamingResponse
@@ -33,6 +35,7 @@ from .tools import McpTools
 
 log = logging.getLogger("food_label_agent.service")
 DATA = Path(__file__).parent.parent / ".data" / "service.db"
+STARTED_AT = datetime.now(timezone.utc).isoformat()
 KEEP_SECONDS = 2 * 60 * 60  # 和 .NET 保留访客的时间相同
 
 # 页面上显示的说明，访客会看到，所以用英语。左边是 answers.py 里的回答类型，或者工具的名称。
@@ -89,6 +92,11 @@ class Notice(Input):
     limit: Limit
 
 
+def is_filtered(error):
+    """Azure 的内容过滤拦下了。正常的话也可能被拦，所以要单独说明。"""
+    return isinstance(error, BadRequestError) and (error.code == "content_filter" or "content management policy" in str(error))
+
+
 class RecordingTools:
     """照常调用工具，另外报告一步。"""
 
@@ -119,9 +127,11 @@ class Runner:
                 result, report = await self._run_graph(task, run_id, budget, on_step)
         except BudgetExceeded:
             result = "LimitReached"
-        except Exception:
+        except Exception as error:
             if timeout.expired():
                 result = "TimedOut"
+            elif is_filtered(error):
+                result = "Filtered"
             else:
                 log.exception("运行 %s 出错", run_id)
         finally:  # 被取消时也会走到这里
@@ -198,7 +208,7 @@ async def wrong_request(request, error):
 
 
 async def health(request):
-    return JSONResponse({"ok": True})
+    return JSONResponse({"startedAt": STARTED_AT})
 
 
 def create_app(open_client, tools_for, deployment="gpt-large", data=DATA):

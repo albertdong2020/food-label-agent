@@ -11,10 +11,13 @@ public sealed class FakeDeliveryApi : HttpMessageHandler
     private readonly IReadOnlyList<EntryToImport> _entries = EntrySource.Load(Path.Combine(McpServerFixture.Root, "data", "products"));
 
     public int Requests;
+    /// <summary>怎么坏掉。null 就是正常。</summary>
+    public Func<HttpResponseMessage>? Broken { get; set; }
 
     protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
         Interlocked.Increment(ref Requests);
+        if (Broken is { } broken) return Task.FromResult(broken());
         if (request.Headers.Authorization?.ToString() != "Bearer secret-delivery-token")
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.Unauthorized));
 

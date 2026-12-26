@@ -11,6 +11,7 @@ import uuid
 import httpx
 import pytest
 import uvicorn
+from openai import BadRequestError
 
 from food_label_agent import answers, service
 from food_label_agent.change import load_change
@@ -142,6 +143,17 @@ async def test_errors_are_not_shown(tmp_path):
         site.tools.call = refuse  # .NET 已经不承认这次运行
         _, end = await site.post()
         assert (end["result"], end["tokens"]) == ("Failed", 0)
+
+
+@pytest.mark.parametrize("code, message, result", [
+    ("content_filter", "x", "Filtered"), (None, "The response was filtered due to Azure OpenAI's content management policy.", "Filtered"), ("bad_schema", "x", "Failed")])
+async def test_a_blocked_text_is_reported_as_such(tmp_path, code, message, result):
+    def blocked(data):
+        raise BadRequestError(message, response=httpx.Response(400, request=httpx.Request("POST", "http://x")), body={"code": code})
+
+    async with running(Site(tmp_path, FakeModel(Claims=blocked, Mentions=answers.Mentions(mentions=[]), Statements=answers.Statements(statements=[])))) as site:
+        _, end = await site.post()
+        assert (end["result"], end["report"]) == (result, None)
 
 
 @pytest.mark.parametrize("wrong", [

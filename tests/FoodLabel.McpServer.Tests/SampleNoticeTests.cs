@@ -23,8 +23,8 @@ public class SampleNoticeTests
     {
         Assert.Equal(["sodium-up", "new-ingredient", "nothing-affected"], Samples.Keys);
         Assert.All(Samples.Values, s => Assert.InRange(s.Text.Length, 100, Tools.NoticeTools.MaxLength));
-        var used = Load<JsonNode>("data/notices/tuning.json").Concat(Load<JsonNode>("data/notices/validation.json")).Concat(Load<JsonNode>("data/notices/round2-tuning.json")).Select(n => (string?)n["answer"]!["product"]).ToList();
-        Assert.Equal(29, used.OfType<string>().Count()); // 真的读到了
+        var used = Load<JsonNode>("data/notices/tuning.json").Concat(Load<JsonNode>("data/notices/validation.json")).Concat(Load<JsonNode>("data/notices/round2-tuning.json")).Concat(Load<JsonNode>("data/notices/round2-validation.json")).Select(n => (string?)n["answer"]!["product"]).ToList();
+        Assert.Equal(39, used.OfType<string>().Count()); // 真的读到了
         Assert.DoesNotContain(Products.Where(p => used.Contains(p.Id)), p => Samples.Values.Any(s => s.Text.Contains(p.Name.English) || s.Text.Contains(p.Sku)));
     }
 

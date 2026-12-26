@@ -17,8 +17,8 @@ public partial class NoticeDataTests
     private sealed record Ingredient(string Id, string English, string French, string Source);
 
     private static readonly IReadOnlyList<Notice> Tuning = Load<Notice>("data/notices/tuning.json"), Validation = Load<Notice>("data/notices/validation.json"),
-        Tuning2 = Load<Notice>("data/notices/round2-tuning.json"); // 第二轮，见第 61 条
-    private static readonly IReadOnlyList<Notice> All = [.. Tuning, .. Validation, .. Tuning2];
+        Tuning2 = Load<Notice>("data/notices/round2-tuning.json"), Validation2 = Load<Notice>("data/notices/round2-validation.json"); // 第二轮，见第 61 和 64 条
+    private static readonly IReadOnlyList<Notice> All = [.. Tuning, .. Validation, .. Tuning2, .. Validation2];
     private static readonly IReadOnlyList<Ingredient> Ingredients = Load<Ingredient>("data/ingredients.json");
 
     [Fact]
@@ -36,10 +36,15 @@ public partial class NoticeDataTests
         };
         Assert.Equal(planned.OrderBy(p => p.Key), Validation.CountBy(n => n.Situation).OrderBy(p => p.Key));
         Assert.Equal(26, Validation.Sum(ClearItems));
+        Assert.Equal((12, 3), (Validation2.Count, Validation2.Count(n => n.Language == "fr")));
+        Assert.Equal(planned.OrderBy(p => p.Key), Validation2.CountBy(n => n.Situation).OrderBy(p => p.Key));
+        Assert.Equal((29, 7), (Validation2.Sum(ClearItems), Validation2.Sum(n => n.Answer.Flagged.Count + n.Answer.NotHandled.Count)));
+        // 第 61 条事先留出来的产品，每个用一次。
+        Assert.Equal(["bar-02", "bar-08", "cereal-03", "cereal-05", "entree-04", "entree-05", "soup-05", "soup-06", "yogurt-04", "yogurt-06"], Validation2.Select(n => n.Answer.Product).OfType<string>().Order());
         Assert.Equal(All.Count, All.DistinctBy(n => n.Id).Count());
         Assert.All(All, n => Assert.InRange(n.Text.Length, 100, 1500));
         // 两组不用同一个产品，看着调整组改代码时，不会碰到验证组的。
-        Assert.Empty(Tuning.Concat(Tuning2).Select(n => n.Answer.Product).OfType<string>().Intersect(Validation.Select(n => n.Answer.Product).OfType<string>()));
+        Assert.Empty(Tuning.Concat(Tuning2).Select(n => n.Answer.Product).OfType<string>().Intersect(Validation.Concat(Validation2).Select(n => n.Answer.Product).OfType<string>()));
     }
 
     [Fact]

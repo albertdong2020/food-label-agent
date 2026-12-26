@@ -16,7 +16,7 @@ from food_label_agent.answers import NoticeReading
 from food_label_agent.notice import read_notice
 
 EMPTY = NoticeReading(notice=False, products=[], values=[], ingredients=[], others=[])
-ALL = load("tuning") + load("validation") + load("round2-tuning")
+ALL = load("tuning") + load("validation") + load("round2-tuning") + load("round2-validation")
 
 
 async def test_the_text_is_data_and_code_checks_the_answer():
@@ -144,9 +144,12 @@ async def test_the_second_round_has_its_own_results(folder):
     (folder / "validation-gpt-large.json").write_text("{}", encoding="utf-8")  # 第一轮跑过，不影响第二轮
     await run.main(Namespace(round=2, validation=False, label="", model="gpt-large"))
     assert len(json.loads((folder / "round2-tuning-gpt-large.json").read_text(encoding="utf-8"))["runs"]) == 18
-    if not (run.NOTICES / "round2-validation.json").exists():
-        with pytest.raises(SystemExit, match="还没有"):
-            await run.main(Namespace(round=2, validation=True, label="", model="gpt-large"))
+    options = Namespace(round=2, validation=True, label="", model="gpt-large")
+    await run.main(options)
+    saved = json.loads((folder / "round2-validation-gpt-large.json").read_text(encoding="utf-8"))
+    assert len(saved["runs"]) == 12 and all(set(r) == {"tokens"} for r in saved["runs"])
+    with pytest.raises(SystemExit, match="不能再跑"):
+        await run.main(options)
 
 
 async def test_results_are_kept(folder):
@@ -158,7 +161,8 @@ async def test_results_are_kept(folder):
 
 
 def test_validation_notices_never_appear_in_other_tests():
-    ids = [n["answer"]["product"] for n in load("validation") if n["answer"]["product"]]
-    first_lines = [n["text"].splitlines()[0] for n in load("validation")]
+    validation = load("validation") + load("round2-validation")
+    ids = [n["answer"]["product"] for n in validation if n["answer"]["product"]]
+    first_lines = [n["text"].splitlines()[0] for n in validation]
     checker = (ROOT / "tests" / "FoodLabel.McpServer.Tests" / "NoticeCheckerTests.cs").read_text(encoding="utf-8")
     assert "validation" not in checker and not any(i in checker for i in ids) and not any(line in checker for line in first_lines)

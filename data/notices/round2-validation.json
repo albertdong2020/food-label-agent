@@ -1,0 +1,235 @@
+[
+  {
+    "id": "w1",
+    "language": "en",
+    "situation": "numbers",
+    "text": "Subject: Cookies and cream yogurt - final numbers\n\nHi Label team,\n\nTrials are done and the lighter base goes into production in May. Final figures for the Cookies and cream yogurt:\n\nPer 115 g serving | Before | After\nSaturated fat | 2.5 g | 2 g\nSugars | 18 g | 15 g\nSodium | 85 mg | 80 mg\n\nSame cookie crumbs, same cultures.\n\nThanks,\nDairy R&D",
+    "answer": {
+      "isNotice": true,
+      "product": "yogurt-04",
+      "changes": {
+        "saturatedFatGrams": 2,
+        "sugarsGrams": 15,
+        "sodiumMilligrams": 80,
+        "unroundedSodiumMilligrams": 80
+      },
+      "add": [],
+      "remove": [],
+      "flagged": [],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "w2",
+    "language": "fr",
+    "situation": "numbers",
+    "text": "Objet : Soupe aux betteraves et au gingembre, nouvelles valeurs\n\nBonjour à tous,\n\nVoici les résultats pour la Soupe aux betteraves et au gingembre. Par portion de 250 mL, la teneur en sodium sera de 243 mg, contre 296 mg actuellement. Les sucres descendent de 17 g à 14 g.\n\nLes ingrédients sont les mêmes qu'avant.\n\nMerci de préparer la nouvelle étiquette.\n\nL'équipe des soupes",
+    "answer": {
+      "isNotice": true,
+      "product": "soup-06",
+      "changes": {
+        "sugarsGrams": 14,
+        "sodiumMilligrams": 240,
+        "unroundedSodiumMilligrams": 243
+      },
+      "add": [],
+      "remove": [],
+      "flagged": [],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "w3",
+    "language": "en",
+    "situation": "ingredients",
+    "text": "Subject: FK-BAR-02 recipe update\n\nHello,\n\nAfter the last consumer panel we are dropping the cinnamon from the Raisin oat bar. To give it more crunch, almonds go into the mix instead.\n\nThe rounded nutrition values come out the same, so the table can stay as it is.\n\nRegards,\nSnack development",
+    "answer": {
+      "isNotice": true,
+      "product": "bar-02",
+      "changes": {},
+      "add": [
+        "almonds"
+      ],
+      "remove": [
+        "Cinnamon"
+      ],
+      "flagged": [],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "w4",
+    "language": "fr",
+    "situation": "ingredients",
+    "text": "Objet : Changements au Cari de légumes à la noix de coco et riz\n\nBonjour,\n\nNotre fournisseur ne peut plus livrer les pois verts, alors nous les retirons du Cari de légumes à la noix de coco et riz. Des graines de sésame seront ajoutées sur le dessus, ainsi que de la coriandre.\n\nAucun changement au tableau de la valeur nutritive.\n\nBonne journée,\nPlats surgelés",
+    "answer": {
+      "isNotice": true,
+      "product": "entree-05",
+      "changes": {},
+      "add": [
+        "sesame-seeds"
+      ],
+      "remove": [
+        "Green peas"
+      ],
+      "flagged": [
+        "add"
+      ],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "w5",
+    "language": "en",
+    "situation": "both",
+    "text": "Subject: Bean and cheese burrito, version 4\n\nHi everyone,\n\nVersion 4 of the Bean and cheese burrito is approved. We no longer put onions in the filling and we season it with garlic instead.\n\nWith the new seasoning, one 200 g serving has 412 mg of sodium. The current recipe has 478 mg.\n\nPlease let me know when the artwork is ready.\n\nCheers,\nFrozen meals",
+    "answer": {
+      "isNotice": true,
+      "product": "entree-04",
+      "changes": {
+        "sodiumMilligrams": 410,
+        "unroundedSodiumMilligrams": 412
+      },
+      "add": [
+        "garlic"
+      ],
+      "remove": [
+        "Onions"
+      ],
+      "flagged": [],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "w6",
+    "language": "en",
+    "situation": "both",
+    "text": "Subject: Tomato and carrot soup changes for the fall\n\nHi,\n\nThree things for the Tomato and carrot soup (FK-SOUP-05):\n\n- Parsley replaces basil.\n- Sodium per serving: 270 mg (was 320 mg).\n- Marketing would like to add the word \"Vegan\" to the front of the can.\n\nFirst production is planned for September 14.\n\nBest,\nSoup team",
+    "answer": {
+      "isNotice": true,
+      "product": "soup-05",
+      "changes": {
+        "sodiumMilligrams": 270,
+        "unroundedSodiumMilligrams": 270
+      },
+      "add": [
+        "parsley"
+      ],
+      "remove": [
+        "Basil"
+      ],
+      "flagged": [],
+      "notHandled": [
+        "\"Vegan\""
+      ]
+    }
+  },
+  {
+    "id": "w7",
+    "language": "en",
+    "situation": "per100g",
+    "text": "Subject: Ancient grain flakes - results from the outside lab\n\nGood morning,\n\nWe received the report for the reformulated Ancient grain flakes.\n\nSodium: 390 mg per 100 g before, 310 mg per 100 g now.\nSugars: 5 g per 32 g serving before, 4 g per 32 g serving now.\n\nThe full report is on the shared drive.\n\nThank you,\nQuality",
+    "answer": {
+      "isNotice": true,
+      "product": "cereal-05",
+      "changes": {
+        "sugarsGrams": 4
+      },
+      "add": [],
+      "remove": [],
+      "flagged": [
+        "sodium"
+      ],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "w8",
+    "language": "en",
+    "situation": "otherNumbers",
+    "text": "Subject: Plain yogurt, more calcium\n\nHello,\n\nWe ran batch 118 of the Plain yogurt with a little more skim milk powder. The pH was 4.3 and all 72 cups passed the texture test. It adds about 2 cents to the cost of a cup.\n\nCalcium increases from 200 mg to 220 mg per 115 g serving. The other values round to the same numbers as today.\n\nCan we have the new label by June 30?\n\nThanks,\nDairy R&D",
+    "answer": {
+      "isNotice": true,
+      "product": "yogurt-06",
+      "changes": {
+        "calciumMilligrams": 220
+      },
+      "add": [],
+      "remove": [],
+      "flagged": [],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "w9",
+    "language": "en",
+    "situation": "noProduct",
+    "text": "Subject: Burrito label\n\nHi,\n\nThe cheese supplier for the burrito is changing, and the new cheddar is a bit leaner. That brings saturated fat down from 3 g to 2.5 g per serving. Everything else on the label is still right.\n\nCould you update it before the next print run?\n\nThanks,\nPurchasing",
+    "answer": {
+      "isNotice": true,
+      "product": null,
+      "changes": {
+        "saturatedFatGrams": 2.5
+      },
+      "add": [],
+      "remove": [],
+      "flagged": [
+        "product"
+      ],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "w10",
+    "language": "en",
+    "situation": "conflict",
+    "text": "Subject: Lemon-filled oat bar - sodium down to 55 mg\n\nHi all,\n\nGood progress on the Lemon-filled oat bar. All amounts below are per 40 g serving.\n\nSugars go from 14 g to 12 g because the filling is less sweet. Sodium goes from 70 mg to 60 mg.\n\nThe ingredients do not change.\n\nRegards,\nSnack development",
+    "answer": {
+      "isNotice": true,
+      "product": "bar-08",
+      "changes": {
+        "sugarsGrams": 12
+      },
+      "add": [],
+      "remove": [],
+      "flagged": [
+        "sodium"
+      ],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "w11",
+    "language": "fr",
+    "situation": "servingSize",
+    "text": "Objet : Croustilles de riz grillées, format de la portion\n\nBonjour,\n\nÀ compter de juillet, la portion des Croustilles de riz grillées sera de 32 g plutôt que de 28 g. Le sodium passera donc de 240 mg à 270 mg par portion.\n\nLa recette reste identique.\n\nCordialement,\nAffaires réglementaires",
+    "answer": {
+      "isNotice": true,
+      "product": "cereal-03",
+      "changes": {},
+      "add": [],
+      "remove": [],
+      "flagged": [
+        "sodium"
+      ],
+      "notHandled": [
+        "32 g plutôt que de 28 g"
+      ]
+    }
+  },
+  {
+    "id": "w12",
+    "language": "en",
+    "situation": "notNotice",
+    "text": "Subject: Question from a customer\n\nHi,\n\nA customer wrote to us about the Plain yogurt. She read on the cup that it has 75 mg of sodium and 5 g of sugars per serving, and she would like to know if the sugars come only from the milk.\n\nCan someone from nutrition help me with an answer by Friday?\n\nThanks,\nCustomer service",
+    "answer": {
+      "isNotice": false,
+      "product": null,
+      "changes": {},
+      "add": [],
+      "remove": [],
+      "flagged": [],
+      "notHandled": []
+    }
+  }
+]

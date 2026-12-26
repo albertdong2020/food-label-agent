@@ -35,7 +35,7 @@ export function Review({ run, proposals, entries, actions, busy = false, problem
 
   return (
     <section className="step stack" aria-labelledby="review">
-      <h2 id="review" tabIndex={-1}>4. Review the suggestions</h2>
+      <h2 id="review" tabIndex={-1}>4. Review the drafts</h2>
       {places.length === 0
         ? <p>The agent found nothing that this change makes wrong. Nothing has to be approved.</p>
         : (
@@ -49,14 +49,14 @@ export function Review({ run, proposals, entries, actions, busy = false, problem
 
       {actions && run.status === 'Waiting' && (
         <div className="next">
-          <p role="status"><strong>{decided} of {latest.length} decided.</strong>{decided < latest.length && ' Approve or reject every suggestion to go on.'}</p>
+          <p role="status"><strong>{decided} of {latest.length} decided.</strong>{decided < latest.length && ' Approve or reject every draft to go on.'}</p>
           <button type="button" className="button primary" disabled={busy || decided < latest.length} onClick={actions.goOn}>
             {rewrites > 0 ? 'Rewrite with my reasons' : 'Finish'}
           </button>
           {problem && <p role="alert" className="message">{problem}</p>}
         </div>
       )}
-      {run.status === 'Finished' && places.length > 0 && <Result drafts={latest} entries={entries} />}
+      {run.status === 'Finished' && places.length > 0 && <Result drafts={latest} entries={entries} contentUrl={contentUrl} />}
 
       {existing.length > 0 && (
         <details>
@@ -77,14 +77,14 @@ export function Review({ run, proposals, entries, actions, busy = false, problem
   );
 }
 
-function Result({ drafts, entries }: { drafts: Proposal[]; entries: Catalog['entries'] }) {
+function Result({ drafts, entries, contentUrl }: { drafts: Proposal[]; entries: Catalog['entries']; contentUrl: string | null }) {
   const approved = drafts.filter((d) => d.status === 'Approved');
   return (
     <div className="next">
       <h3>Finished</h3>
       {approved.length === 0 ? <p>No text was changed.</p> : (
         <>
-          <p>{approved.length === 1 ? '1 text is' : `${approved.length} texts are`} changed and saved as a draft, to be published together with the new recipe:</p>
+          <p>{approved.length === 1 ? '1 text is' : `${approved.length} texts are`} {contentUrl ? 'saved as a draft in Contentful, to be published together with the new recipe:' : 'changed in a private copy. A company would publish them together with the new recipe:'}</p>
           <ul className="dots">
             {approved.map((d) => {
               const { title, detail } = placeName({ entry: d.entryId, field: d.field, locale: d.locale }, entries);

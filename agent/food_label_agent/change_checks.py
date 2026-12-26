@@ -49,6 +49,9 @@ def merge_mentions(content, candidates, mentions):
 
 # ---- 标志：E1、E7 ----
 
+SYMBOL_NAMES = {"SaturatedFat": "saturated fat", "Sugars": "sugars", "Sodium": "sodium"}
+
+
 def symbol_state(rules):
     """{营养素: "error" 或 "needs_human"}，没有问题的不列。"""
     state = {n: "needs_human" for n in rules["symbolNeedsHumanReview"]}
@@ -68,7 +71,13 @@ def check_symbol(change):
         n, exemption = nutrients[nutrient], exemptions.get(nutrient)
         why = f"{nutrient}: {previous[nutrient]['percentDailyValue']}% before the change, now {n['explanation']}"
         why += f"; {exemption['explanation']}" if exemption else ""
-        text = f"The front-of-package symbol does not list {why}" if decision == "error" else why
+        if decision == "error":
+            # 给访客看的，所以写成完整的话。数字都来自 .NET 的规则代码。
+            text = (f"The package needs a \"High in {SYMBOL_NAMES[nutrient]}\" symbol: {n['percentDailyValue']}% of the daily value "
+                    f"({previous[nutrient]['percentDailyValue']}% before the change). The symbol is required from {after['thresholdPercent']}%.")
+            text += f" {exemption['explanation']}." if exemption else ""
+        else:
+            text = why
         rules = n["rules"] + (exemption["rules"] if exemption else [])
         issues.append(caused(issue("E1", product, "frontSymbolNutrients", None, decision, text, citations=citations_for(after, rules)),
                              EXISTING if old.get(nutrient) == decision else CHANGE))

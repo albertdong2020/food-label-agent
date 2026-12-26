@@ -128,6 +128,7 @@ else {
     $page = Send GET "$Site/"
     Add-Result '页面能打开，安全设置在' ($page.Status -eq 200 -and $page.Headers.Contains('Content-Security-Policy')) "返回 $($page.Status)"
     Add-Result '隐私说明能打开' ((Send GET "$Site/privacy/").Status -eq 200) ''
+    Add-Result '"How it works" 能打开' ((Send GET "$Site/how-it-works/").Status -eq 200) ''
     Add-Result '产品页能打开' ((Send GET "$Site/products/soup-08/").Status -eq 200 -and (Send GET "$Site/api/products/soup-08").Status -eq 200) ''
     $catalog = (Send GET "$Site/api/catalog").Json
     Add-Result '产品来自 Contentful' ($catalog -and -not $catalog.isBackup) "$(@($catalog.products).Count) 个产品$(if ($catalog.isBackup) { '，是随程序带上的那份' })"

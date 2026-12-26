@@ -37,6 +37,7 @@ log = logging.getLogger("food_label_agent.service")
 DATA = Path(__file__).parent.parent / ".data" / "service.db"
 STARTED_AT = datetime.now(timezone.utc).isoformat()
 KEEP_SECONDS = 2 * 60 * 60  # 和 .NET 保留访客的时间相同
+CLEAN_SECONDS = 10 * 60  # 多久清理一次。隐私说明写了"约两小时"，所以没有人用时也要清理
 
 # 页面上显示的说明，访客会看到，所以用英语。左边是 answers.py 里的回答类型，或者工具的名称。
 MODEL_STEPS = {
@@ -55,7 +56,7 @@ CODE_STEPS = {
     "find_mentions": "Listed unlinked pages that might mention this product",
     "search_regulations": "Searched the official sources",
     "get_company_rules": "Read the confirmed company rules",
-    "propose_change": "Checked a suggestion and sent it for approval",
+    "propose_change": "Checked a draft and sent it for approval",
     "get_proposal": "Read your decision",
     "propose_company_rule": "Suggested a company rule",
     "get_source_versions": "Read the dates of the official sources",
@@ -176,8 +177,17 @@ class Runner:
 
     async def _remove_old(self):
         for run_id in [r for r, at in self._waiting.items() if time.monotonic() - at > KEEP_SECONDS]:
-            del self._waiting[run_id]
+            self._waiting.pop(run_id, None)  # 定时清理和新的运行可能同时走到这里
             await self._saver.adelete_thread(run_id)
+
+    async def clean_forever(self):
+        """每隔一段时间删掉过期的进度。出错只记下来，下次再试。"""
+        while True:
+            await asyncio.sleep(CLEAN_SECONDS)
+            try:
+                await self._remove_old()
+            except Exception:
+                log.exception("清理过期的进度时出错")
 
 
 async def stream(runner, task):
@@ -219,7 +229,11 @@ def create_app(open_client, tools_for, deployment="gpt-large", data=DATA):
         Path(data).parent.mkdir(parents=True, exist_ok=True)
         async with open_client() as client, AsyncSqliteSaver.from_conn_string(str(data)) as checkpointer:
             app.state.runner = Runner(client, deployment, tools_for, checkpointer)
-            yield
+            cleaning = asyncio.create_task(app.state.runner.clean_forever())
+            try:
+                yield
+            finally:
+                cleaning.cancel()  # 数据库关闭之前先停下
 
     return Starlette(routes=[Route("/runs", start, methods=["POST"]), Route("/notices", read, methods=["POST"]), Route("/health", health)],
                      exception_handlers={ValidationError: wrong_request}, lifespan=lifespan)

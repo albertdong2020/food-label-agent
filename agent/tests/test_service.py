@@ -112,6 +112,17 @@ async def test_old_progress_is_removed(tmp_path, monkeypatch):
         assert await site.threads() == set()
 
 
+async def test_old_progress_is_removed_when_nobody_uses_the_site(tmp_path, monkeypatch):
+    monkeypatch.setattr(service, "CLEAN_SECONDS", 0.05)
+    async with running(Site(tmp_path)) as site:
+        await site.post()
+        await asyncio.sleep(0.3)
+        assert await site.threads() == {site.id}  # 还没有过期的不能删
+        monkeypatch.setattr(service, "KEEP_SECONDS", -1)
+        await asyncio.sleep(0.3)
+        assert await site.threads() == set()
+
+
 @pytest.mark.parametrize("limit", [{"calls": 2}, {"tokens": 200}])
 async def test_stops_at_the_limit(tmp_path, limit):
     async with running(Site(tmp_path)) as site:

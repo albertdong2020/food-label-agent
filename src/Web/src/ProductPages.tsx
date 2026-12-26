@@ -42,7 +42,7 @@ function Frame({ error, isBackup, children }: { error?: string; isBackup?: boole
   );
 }
 
-const Fictional = () => <p className="note">The products are fictional. Some texts contain mistakes, or instructions to an AI, on purpose: they are there to test the agent.</p>;
+const Fictional = () => <p className="note">The products are fictional. Some labels and texts contain mistakes on purpose, such as a claim that does not fit the nutrition symbol, or instructions to an AI. They are there to test the agent.</p>;
 
 export function ProductList() {
   const { data, error } = useLoaded(getCatalog);
@@ -82,6 +82,7 @@ export function ProductPage({ id }: { id: string }) {
         <div className="step">
           <div className="stack">
             <a href="/products/">All products</a>
+            <Fictional />
             <div className="actions">
               <div className="choices" role="group" aria-label="Language">
                 <button type="button" className="choice" aria-pressed={locale === 'en-CA'} onClick={() => setLocale('en-CA')}>English</button>
@@ -101,7 +102,6 @@ export function ProductPage({ id }: { id: string }) {
             )}
           </div>
           <Content shown={yours ?? data.published} published={data.published} locale={locale} />
-          <Fictional />
         </div>
       )}
     </Frame>

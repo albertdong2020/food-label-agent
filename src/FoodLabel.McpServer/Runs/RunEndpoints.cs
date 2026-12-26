@@ -46,7 +46,7 @@ public static class RunEndpoints
             if (product is null) return NotFound("This product does not exist.");
             // 读本机文件夹时（只给 eval 用）提不了建议。先说明，免得花了 token 才失败。
             if (!catalog.Entries.ContainsKey(product.Id))
-                return VisitorEndpoints.Problem("The server reads its products from a local folder (Content:Folder), so suggestions cannot be saved. Start it without that setting.", StatusCodes.Status503ServiceUnavailable);
+                return VisitorEndpoints.Problem("The server reads its products from a local folder (Content:Folder), so drafts cannot be saved. Start it without that setting.", StatusCodes.Status503ServiceUnavailable);
             if (add.Count + remove.Count > 0)
             {
                 var (list, problem) = ingredients.Apply(product, add, remove);

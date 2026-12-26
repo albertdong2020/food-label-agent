@@ -238,7 +238,7 @@ export function App() {
             <button type="button" className="button accent" onClick={tryIt}>Try it with a notice</button>
             {loadRecordedRun && <button type="button" className="button on-dark" onClick={() => void showRecording()}>See a recorded run</button>}
           </div>
-          <p className="small-print">The products are fictional. {contentUrl ? 'You are the owner, so what you approve is written to Contentful.' : 'Nothing you do here changes real content.'}</p>
+          <p className="small-print">A personal project by Albert Dong. The products are fictional. {contentUrl ? 'You are the owner, so what you approve is written to Contentful.' : 'Nothing you do here changes real content.'}</p>
         </div>
       </div>
 

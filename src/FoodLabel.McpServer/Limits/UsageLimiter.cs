@@ -104,7 +104,7 @@ public sealed class UsageLimiter(DailyTokens tokens, TimeProvider time)
             if (tokens.TryTake(limit.Reserved, kind == WorkKind.Continue ? 0 : KeepForWaiting) is not { } day)
                 return new(null, kind == WorkKind.Continue
                     ? "Today's budget for the demo is used up, so the agent cannot rewrite this draft. You can still approve or reject."
-                    : "Today's budget for the demo is used up. You can still look at the recorded example. The budget resets at midnight UTC.",
+                    : "Today's budget for the demo is used up. You can still look at the recorded run. The budget resets at midnight UTC.",
                     UntilMidnight());
             started = true;
             return new(new Work(limit, actual => tokens.Settle(day, limit.Reserved, actual), Release));

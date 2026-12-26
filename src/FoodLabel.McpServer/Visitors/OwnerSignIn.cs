@@ -80,6 +80,6 @@ public static class OwnerSignIn
     public static async Task CancelOldAsync(this OwnerSessions owner)
     {
         foreach (var proposal in owner.Workspace.Proposals.All.Where(p => p.Status == ProposalStatus.Pending))
-            await owner.Workspace.Proposals.CancelAsync(proposal.Id, "Cancelled: the site was restarted before this suggestion was decided.");
+            await owner.Workspace.Proposals.CancelAsync(proposal.Id, "Cancelled: the site was restarted before this draft was decided.");
     }
 }

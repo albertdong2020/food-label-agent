@@ -17,7 +17,7 @@ public static class DecisionResults
         }
         catch (Exception ex) when (ex is ContentfulException or HttpRequestException or TaskCanceledException)
         {
-            return Failed("The connection to Contentful failed. Check the status of this proposal: Pending or Approved means nothing was written this time; Applying or Undoing means it is uncertain, so look in Contentful");
+            return Failed("The connection to Contentful failed. Check the status of this draft: Pending or Approved means nothing was written this time; Applying or Undoing means it is uncertain, so look in Contentful");
         }
     }
 

@@ -13,7 +13,7 @@ export function PrivacyNote() {
         <p>
           The notice you write, and any reason you give for rejecting a draft, are sent to Azure OpenAI, a Microsoft service
           that may process them outside Canada. I do not save the text of the notice. What the agent quotes from it is shown on your
-          page. Your runs, drafts and reasons stay in the memory of the server and are deleted after about two hours.
+          page. Your runs, drafts and reasons stay in the memory and temporary storage of the server and are deleted after about two hours.
         </p>
         <p>
           Microsoft checks the use of its AI service for abuse and may store some text for a time to do so. Microsoft says that

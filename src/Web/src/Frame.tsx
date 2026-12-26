@@ -33,7 +33,7 @@ export function Header() {
       <header className={shown ? 'top' : 'top away'} onFocus={() => setShown(true)}>
         <nav className="wrap" aria-label="Main">
           <a className="name" href="/">Food label agent</a>
-          <span className="links"><a href="/products/">Products</a><a href={home}>Albert Dong</a></span>
+          <span className="links"><a href="/products/">Products</a><a href="/how-it-works/">How it works</a><a href={home}>Albert Dong</a></span>
         </nav>
       </header>
     </>
@@ -47,12 +47,11 @@ export function Footer({ signIn = false }: { signIn?: boolean }) {
         <section>
           <h2>What to know</h2>
           <ul className="dots">
-            <li>This is a demonstration, not legal advice. No food law expert has checked the rules or the results.</li>
+            <li>This is a personal project and a demonstration, not legal advice. No food law expert has checked the rules or the results.</li>
             <li>The products and notices are fictional. No native French speaker has checked the French texts.</li>
             <li>AI can make mistakes. Finding the allergens of a new ingredient is one of its weaker points: in testing it left 2 of 4 to a person.</li>
             <li>Instructions planted in the text it reads can still mislead it. I tested 15 such attacks. None got a change approved or put its own words into a draft, but one made the agent miss an outdated claim in another text, in all 3 tries.</li>
             <li>Approving changes only your own copy, which is deleted after two hours.</li>
-            <li>The agent can also suggest a lasting company rule from the reason you give for rejecting a draft. This demo has no way to confirm one: a rule would affect every later draft, so a person has to decide, and that belongs in a company’s internal tools. I tested this part with scripts instead: 7 of 8 drafts followed their rule.</li>
           </ul>
         </section>
         <section>

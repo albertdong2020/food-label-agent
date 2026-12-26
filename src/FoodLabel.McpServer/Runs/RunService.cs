@@ -16,7 +16,7 @@ public sealed record RunResult(Run? Run, string? Problem = null, TimeSpan? Retry
 /// </summary>
 public sealed class RunService(IAgent agent, UsageLimiter limiter, TimeProvider time, IHostApplicationLifetime app, ILogger<RunService> logger)
 {
-    private const string CancelNote = "Cancelled: the run that made this suggestion did not finish.";
+    private const string CancelNote = "Cancelled: the run that wrote this draft did not finish.";
 
     // agent 正在工作的运行，和它属于谁。归属在开始时固定，不会再变。
     private readonly ConcurrentDictionary<Guid, (Workspace Workspace, DateTimeOffset Expires)> _running = new();
@@ -49,7 +49,7 @@ public sealed class RunService(IAgent agent, UsageLimiter limiter, TimeProvider 
 
             var proposals = run.Proposals.Select(workspace.Proposals.Find).OfType<Proposal>().ToList();
             if (proposals.Any(p => p.Status is ProposalStatus.Pending or ProposalStatus.Applying or ProposalStatus.Undoing))
-                return new(run, "Please approve or reject every suggestion first.");
+                return new(run, "Please approve or reject every draft first.");
 
             // 只有新写了拒绝原因的才要用模型。其他情况只是收尾，当天额度用完了也能做。
             var needsModel = proposals.Any(p => p is { Status: ProposalStatus.Rejected, Note: not null } && !run.Handled.Contains(p.Id));
@@ -144,7 +144,7 @@ public sealed class RunService(IAgent agent, UsageLimiter limiter, TimeProvider 
                 Update(workspace, id, r => r with
                 {
                     Status = status, Report = report ?? r.Report, // 继续时出错，上次的报告还能看
-                    Problem = problem is null ? null : problem + " Suggestions that were still waiting are cancelled, and changes you approved are kept. You can run it again."
+                    Problem = problem is null ? null : problem + " Drafts that were still waiting are cancelled, and changes you approved are kept. You can run it again."
                 });
             logger.LogInformation("运行 {Id}：{Status}", id, status);
         }

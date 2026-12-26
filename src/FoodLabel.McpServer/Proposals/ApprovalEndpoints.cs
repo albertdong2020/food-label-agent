@@ -17,7 +17,7 @@ public static class ApprovalEndpoints
         var group = app.MapGroup("/approvals").RequireApprovalKey();
 
         group.MapGet("/", (MainWorkspace main) => main.Workspace.Proposals.All);
-        group.MapGet("/{id:guid}", (Guid id, MainWorkspace main) => DecisionResults.ToResult(new Decision(main.Workspace.Proposals.Find(id), main.Workspace.Proposals.Find(id) is null ? "This proposal does not exist" : null)));
+        group.MapGet("/{id:guid}", (Guid id, MainWorkspace main) => DecisionResults.ToResult(new Decision(main.Workspace.Proposals.Find(id), main.Workspace.Proposals.Find(id) is null ? "This draft does not exist" : null)));
         group.MapPost("/{id:guid}/approve", (Guid id, MainWorkspace main) => DecisionResults.RunAsync(() => main.Workspace.Proposals.ApproveAsync(id)));
         group.MapPost("/{id:guid}/reject", (Guid id, Rejection? body, MainWorkspace main) => DecisionResults.RunAsync(() => main.Workspace.Proposals.RejectAsync(id, body?.Reason)));
         group.MapPost("/{id:guid}/undo", (Guid id, MainWorkspace main) => DecisionResults.RunAsync(() => main.Workspace.Proposals.UndoAsync(id)));

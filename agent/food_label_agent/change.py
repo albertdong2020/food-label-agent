@@ -60,7 +60,7 @@ def make_report(state):
         "issues": checks.unique(state["issues"]),
         "fixes": state["fixes"],
         "not_checked": result["after"]["rules"]["notChecked"] + [
-            "Whether the English and French texts agree: the product review checks this",
+            "Whether the English and French texts agree: not part of this check",
             "Mentions that use neither the product name nor its category: code cannot list them",
             "Whether a removed ingredient is still named in the allergen statement",
         ],

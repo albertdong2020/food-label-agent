@@ -84,7 +84,7 @@ it('does not run before a person confirms, and asks again after an edit', async 
 
   await userEvent.click(screen.getByLabelText('I checked every item'));
   await userEvent.click(button('Run the agent'));
-  await screen.findByRole('heading', { name: '4. Review the suggestions' });
+  await screen.findByRole('heading', { name: '4. Review the drafts' });
   expect(called('POST /api/runs')[0]!.body).toMatchObject({ product: 'soup-08', changes: { sodiumMilligrams: 380 }, confirmed: true });
 });
 
@@ -123,7 +123,7 @@ it('goes back to the same change that already waits, and says so', async () => {
 it('shows HTML as text and links only to the official sites', async () => {
   resumed(waitingRun, [proposal('a')]);
   const { container } = render(<App />);
-  await screen.findByRole('heading', { name: '4. Review the suggestions' });
+  await screen.findByRole('heading', { name: '4. Review the drafts' });
   expect(container.querySelector('.card img, .card a')).toBeNull();
   expect(screen.getByText(`Too much sodium ${attack}`)).toBeTruthy();
   expect(container.querySelector('.comparison')!.textContent).toContain(attack);
@@ -135,7 +135,7 @@ it('can be approved and undone with the keyboard only', async () => {
   const answer = (status: Proposal['status']) => (): Answer => { current = { ...current, status }; return [200, current]; };
   resumed(waitingRun, [current], { 'POST /api/proposals/a/approve': answer('Approved'), 'POST /api/proposals/a/undo': answer('Undone') });
   render(<App />);
-  await screen.findByRole('heading', { name: '4. Review the suggestions' });
+  await screen.findByRole('heading', { name: '4. Review the drafts' });
   expect(within(screen.getByRole('article', { name: /^Label of/ })).queryByRole('button')).toBeNull(); // a person has to do this one
   expect(button('Finish').disabled).toBe(true);
   const press = async (name: string) => {
@@ -179,7 +179,7 @@ it('explains a run that failed and can start it again', async () => {
   render(<App />);
   expect((await screen.findByRole('alert')).textContent).toContain('lost its progress');
   await userEvent.click(button('Run it again'));
-  await screen.findByRole('heading', { name: '4. Review the suggestions' });
+  await screen.findByRole('heading', { name: '4. Review the drafts' });
   expect(called('POST /api/runs')[0]!.body).toMatchObject({ add: ['whey'] });
 });
 

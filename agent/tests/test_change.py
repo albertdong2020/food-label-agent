@@ -253,3 +253,9 @@ async def test_report_separates_causes_and_shows_official_dates(capsys):
 def test_validation_cases_never_appear_in_agent_tests():
     names = {p.stem for p in (ROOT / "data" / "changes" / "validation" / "cases").glob("*.json")}
     assert not names & {p.stem for p in (FIXTURES / "changes").glob("*.json")}
+
+
+def test_a_missing_symbol_is_explained_in_plain_words():
+    change = tools_for("soup-08-sodium").data["check_change"]
+    text = next(i["explanation"] for i in change_checks.check_symbol(change) if i["type"] == "E1")
+    assert text == 'The package needs a "High in sodium" symbol: 17% of the daily value (5% before the change). The symbol is required from 15%.'

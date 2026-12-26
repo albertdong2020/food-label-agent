@@ -104,7 +104,7 @@ public sealed class ProposalService(
         await _lock.WaitAsync();
         try
         {
-            if (proposals.Find(id) is not { } proposal) return new Decision(null, "This proposal does not exist");
+            if (proposals.Find(id) is not { } proposal) return new Decision(null, "This draft does not exist");
             if (proposal.Status != required) return new Decision(proposal, $"The status is {proposal.Status}. This is only possible when it is {required}");
             return await action(proposal);
         }
@@ -151,7 +151,7 @@ public sealed class ProposalService(
     {
         var sys = entry["sys"]!;
         if ((string?)sys["contentType"]!["sys"]!["id"] != proposal.ContentType) return "The content type does not match";
-        if ((int?)sys["publishedCounter"] != proposal.PublishedRevision) return "This entry was published again after the proposal was made";
+        if ((int?)sys["publishedCounter"] != proposal.PublishedRevision) return "This entry was published again after the draft was written";
         if (!ContentfulClient.IsPublished(entry) && Version(entry) != LastSavedVersion(proposal.EntryId)) return "This entry has an unpublished draft from someone else";
 
         var field = EditableField.For(proposal.ContentType).Single(f => f.Definition.Id == proposal.Field);

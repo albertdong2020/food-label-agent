@@ -28,7 +28,7 @@ $app = if ($PackageOnly) { $PackageOnly } else { Join-Path $work 'app' }
 $zip = Join-Path $work 'app.zip'
 try {
     dotnet publish (Join-Path $root 'src/FoodLabel.McpServer') -c Release -o $app; Assert-Ok 'dotnet publish'
-    foreach ($file in 'wwwroot/index.html', 'wwwroot/products/index.html', 'docs/sources/2026-12-24/manifest.csv', 'eval/retrieval/cache/text-embedding-3-small.bin', 'data/products/soup-08.json', 'data/ingredients.json', 'data/sample-notices.json') {
+    foreach ($file in 'wwwroot/index.html', 'wwwroot/products/index.html', 'wwwroot/how-it-works/index.html', 'docs/sources/2026-12-24/manifest.csv', 'eval/retrieval/cache/text-embedding-3-small.bin', 'data/products/soup-08.json', 'data/ingredients.json', 'data/sample-notices.json') {
         if (-not (Test-Path (Join-Path $app $file))) { throw "发布的文件里缺少 $file" }
     }
     # 只该有上面那几样资料。答案和注入题目不能上线。

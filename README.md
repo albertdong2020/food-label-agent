@@ -2,7 +2,7 @@
 
 When a recipe changes, which labels, web pages and promotions become wrong? This agent finds them, quotes the Canadian rule behind each problem, and drafts corrections. A person approves or rejects every one.
 
-**Try it: [albertdong-food-label.azurewebsites.net](https://albertdong-food-label.azurewebsites.net)**. You can also open the recorded run there, which needs no AI budget. The [product pages](https://albertdong-food-label.azurewebsites.net/products/) show the content it works on, and what your approved changes look like.
+**Try it: [albertdong-food-label.azurewebsites.net](https://albertdong-food-label.azurewebsites.net)**. You can also open the recorded run there, which needs no AI budget. The [product pages](https://albertdong-food-label.azurewebsites.net/products/) show the content it works on, and what your approved changes look like. [How it works](https://albertdong-food-label.azurewebsites.net/how-it-works/) explains the design, the tests and the safety in more detail.
 
 I built this to show how I design, test and deploy an AI agent. The products are fictional, no food law expert has checked it, and it is not legal advice.
 
@@ -12,7 +12,7 @@ A notice says that the sodium of a vegetable soup goes from 120 mg to 380 mg per
 
 1. The model reads the notice into a form, with the words it relied on. You check the form and confirm it.
 2. The agent looks through everything published about the soup, in English and French, and finds 5 problems: the package now needs a "high in" symbol, and texts in several places still say it is low in sodium.
-3. It drafts 4 corrections, each with a quote from the official text. The symbol is left to a person.
+3. It writes 4 drafts, each with a quote from the official text. The symbol is left to a person.
 4. You approve, reject with a reason, or undo. A reason leads to one new draft.
 
 ## How it works
@@ -61,7 +61,7 @@ I set the targets before each test and ran each final test once, on cases kept a
 | Test | Result | Target met? |
 |---|---|---|
 | Recipe changes: 12 changes, 76 affected places | All 76 found, no false alarms. 74 judged correctly; 2 allergen cases were left to a person | Yes |
-| Review of 16 products with 29 planted errors | All 29 found, no false alarms | Yes |
+| Review of 16 products with planted errors in 29 places | All 29 found, no false alarms | Yes |
 | Reading notices, first round: 12 notices | 23 of 26 clear items read correctly, and 1 mistake was not flagged | **No** |
 | Reading notices, second round: improved, 12 new notices | 28 of 29 read correctly, no unflagged mistake | Yes |
 | Following a company writing rule: 8 texts | 7 of 8 | **No**, the target was 8 |

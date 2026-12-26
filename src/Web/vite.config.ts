@@ -16,7 +16,7 @@ export default defineConfig({
   build: {
     outDir: '../FoodLabel.McpServer/wwwroot', // the server serves the built pages from here
     emptyOutDir: true,
-    rolldownOptions: { input: ['index.html', 'privacy/index.html', 'products/index.html'] }, // separate pages, no router
+    rolldownOptions: { input: ['index.html', 'privacy/index.html', 'products/index.html', 'how-it-works/index.html'] }, // separate pages, no router
     assetsInlineLimit: 0, // the content security policy only allows files of this site
   },
   test: { environment: 'jsdom', globals: true },

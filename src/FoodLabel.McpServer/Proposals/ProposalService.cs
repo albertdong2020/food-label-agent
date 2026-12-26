@@ -80,6 +80,10 @@ public sealed class ProposalService(
     public Task<Decision> RejectAsync(Guid id, string? reason = null) => DecideAsync(id, ProposalStatus.Pending, proposal =>
         Task.FromResult(new Decision(Save(proposal, ProposalStatus.Rejected, string.IsNullOrWhiteSpace(reason) ? null : reason.Trim()))));
 
+    /// <summary>提出它的那次运行没有完成，作废。已经处理过的不动。</summary>
+    public Task<Decision> CancelAsync(Guid id, string note) => DecideAsync(id, ProposalStatus.Pending, proposal =>
+        Task.FromResult(new Decision(Save(proposal, ProposalStatus.Outdated, note))));
+
     /// <summary>把草稿恢复成原来的文字。发布以后不能用这个撤销，要重新提建议。</summary>
     public Task<Decision> UndoAsync(Guid id) => DecideAsync(id, ProposalStatus.Approved, async proposal =>
     {

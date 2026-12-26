@@ -9,7 +9,7 @@ public enum ProposalStatus
     /// <summary>已批准，已存为草稿，没有发布。</summary>
     Approved,
     Rejected,
-    /// <summary>内容已经被改过，这条建议作废，要重新提。</summary>
+    /// <summary>作废：内容已经被改过，或者提出它的那次运行没有完成。要重新提。</summary>
     Outdated,
     /// <summary>正在撤销。含义和 Applying 类似。</summary>
     Undoing,

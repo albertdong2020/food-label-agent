@@ -24,7 +24,7 @@ public sealed class ProposalTools(CurrentWorkspace workspace)
     {
         try
         {
-            return await workspace.Get().Proposals.ProposeAsync(entryId, field, locale, newValue, reason, quotes, cancellationToken);
+            return await workspace.ProposeAsync(p => p.ProposeAsync(entryId, field, locale, newValue, reason, quotes, cancellationToken));
         }
         catch (InvalidProposalException ex)
         {

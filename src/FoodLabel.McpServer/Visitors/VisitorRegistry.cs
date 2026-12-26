@@ -4,7 +4,7 @@ using System.Text;
 
 namespace FoodLabel.McpServer.Visitors;
 
-/// <param name="Id">编号，会告诉 agent。只知道编号不能批准任何东西。</param>
+/// <param name="Id">编号，在 cookie 里。只知道编号不能批准任何东西。agent 用的是运行的编号，见 RunService。</param>
 /// <param name="CredentialHash">批准凭证的 hash。凭证本身只在访客浏览器的 cookie 里，server 不留原文，也从不交给 agent。</param>
 /// <param name="CsrfToken">防伪 token。别的网站能让浏览器发请求，但读不到它。</param>
 public sealed record Visitor(Guid Id, byte[] CredentialHash, string CsrfToken, DateTimeOffset ExpiresAt, Workspace Workspace);
@@ -35,7 +35,7 @@ public sealed class VisitorRegistry(Func<Workspace> newWorkspace, TimeProvider t
         }
     }
 
-    /// <summary>只用编号找，给 agent 的工具用。不能用来批准。</summary>
+    /// <summary>只用编号找，不核对凭证，所以不能用来批准。</summary>
     public Visitor? Find(Guid id) => _all.TryGetValue(id, out var visitor) && visitor.ExpiresAt > time.GetUtcNow() ? visitor : null;
 
     /// <summary>核对 cookie 里的编号和凭证，两样都对才返回。</summary>

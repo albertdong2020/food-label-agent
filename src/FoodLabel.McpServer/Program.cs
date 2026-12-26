@@ -8,6 +8,7 @@ using FoodLabel.McpServer;
 using FoodLabel.McpServer.CompanyRules;
 using FoodLabel.McpServer.Limits;
 using FoodLabel.McpServer.Proposals;
+using FoodLabel.McpServer.Runs;
 using FoodLabel.McpServer.Tools;
 using FoodLabel.McpServer.Visitors;
 using FoodLabel.Retrieval;
@@ -59,6 +60,8 @@ builder.Services.AddSingleton(s =>
         options.DailyTokens, s.GetRequiredService<TimeProvider>(), s.GetRequiredService<ILogger<DailyTokens>>());
 });
 builder.Services.AddSingleton<UsageLimiter>();
+builder.Services.AddSingleton<IAgent, UnavailableAgent>();
+builder.Services.AddSingleton<RunService>();
 
 // Albert 的那一份。整个程序只有这里建立能写入的 client，线上不建立。
 if (!site.Public)
@@ -76,7 +79,7 @@ static Workspace NewWorkspace(IServiceProvider s, IEntryStore entries, MemoryRec
     var time = s.GetRequiredService<TimeProvider>();
     var service = new ProposalService(entries, proposals, s.GetRequiredService<IProductStore>(), s.GetRequiredService<RegulationLibrary>(),
         s.GetRequiredService<SourceVersions>(), time, s.GetRequiredService<ILogger<ProposalService>>());
-    return new Workspace(service, new CompanyRuleService(rules, service, time, s.GetRequiredService<ILogger<CompanyRuleService>>()));
+    return new Workspace(service, new CompanyRuleService(rules, service, time, s.GetRequiredService<ILogger<CompanyRuleService>>()), new MemoryRecords<Run>());
 }
 
 static string ProposalFolder(IServiceProvider s) =>

@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using FoodLabel.McpServer.Limits;
 using FoodLabel.McpServer.Proposals;
+using FoodLabel.McpServer.Runs;
 
 namespace FoodLabel.McpServer.Visitors;
 
@@ -25,7 +26,7 @@ public static class VisitorEndpoints
             if (visitors.Authenticate(http.Request.Cookies[CookieName]) is { } existing) return Results.Ok(ToSession(existing));
             if (limiter.TryAddVisitor(http.Connection.RemoteIpAddress) is { } wait)
             {
-                http.Response.Headers.RetryAfter = ((int)Math.Ceiling(wait.TotalSeconds)).ToString();
+                SetRetryAfter(http, wait);
                 return Problem("Too many sessions were started from your network. Please try again in a few minutes.", StatusCodes.Status429TooManyRequests);
             }
             if (visitors.Create() is not var (visitor, cookie))
@@ -40,6 +41,8 @@ public static class VisitorEndpoints
 
         var own = api.MapGroup("").AddEndpointFilter(RequireCredential);
         own.MapGet("/visitor", (HttpContext http) => ToSession(Visitor(http)));
+
+        own.MapRuns();
 
         var proposals = own.MapGroup("/proposals");
         proposals.MapGet("/", (HttpContext http) => Visitor(http).Workspace.Proposals.All);
@@ -76,12 +79,15 @@ public static class VisitorEndpoints
         return await next(context);
     }
 
-    private static Visitor Visitor(HttpContext http) => (Visitor)http.Items[typeof(Visitor)]!;
+    internal static Visitor Visitor(HttpContext http) => (Visitor)http.Items[typeof(Visitor)]!;
 
     private static VisitorSession ToSession(Visitor visitor) => new(visitor.CsrfToken, visitor.ExpiresAt);
 
     private static bool IsSame(string given, string expected) =>
         CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(given), Encoding.UTF8.GetBytes(expected));
 
-    private static IResult Problem(string problem, int status) => Results.Json(new { problem }, statusCode: status);
+    internal static void SetRetryAfter(HttpContext http, TimeSpan wait) =>
+        http.Response.Headers.RetryAfter = ((int)Math.Ceiling(wait.TotalSeconds)).ToString();
+
+    internal static IResult Problem(string problem, int status) => Results.Json(new { problem }, statusCode: status);
 }

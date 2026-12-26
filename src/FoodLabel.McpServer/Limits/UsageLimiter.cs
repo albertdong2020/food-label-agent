@@ -2,7 +2,8 @@ using System.Net;
 
 namespace FoodLabel.McpServer.Limits;
 
-public enum WorkKind { ReadNotice, Run, Continue }
+/// <summary>Finish：人都处理完了，没有要重写的，agent 只做收尾，不用模型。</summary>
+public enum WorkKind { ReadNotice, Run, Continue, Finish }
 
 /// <summary>一次工作的上限。次数和 token 会交给 Python 执行，时间由 .NET 和 Python 都检查。</summary>
 public sealed record WorkLimit(int MaxCalls, int MaxTokens, TimeSpan MaxTime)
@@ -15,6 +16,7 @@ public sealed record WorkLimit(int MaxCalls, int MaxTokens, TimeSpan MaxTime)
     {
         WorkKind.Run => new(20, 30_000, TimeSpan.FromSeconds(180)),
         WorkKind.Continue => new(10, 10_000, TimeSpan.FromSeconds(120)),
+        WorkKind.Finish => new(0, 0, TimeSpan.FromSeconds(60)),
         WorkKind.ReadNotice => new(1, 5_000, TimeSpan.FromSeconds(60)), // 暂定，7d 量过实际用量再改
         _ => throw new ArgumentOutOfRangeException(nameof(kind))
     };
@@ -90,6 +92,12 @@ public sealed class UsageLimiter(DailyTokens tokens, TimeProvider time)
         }
 
         var limit = WorkLimit.For(kind);
+        void Release()
+        {
+            if (takesSlot) Interlocked.Decrement(ref _running);
+        }
+        if (limit.Reserved == 0) return new(new Work(limit, _ => { }, Release)); // 不花 token，额度用完也能做
+
         var started = false;
         try
         {
@@ -99,11 +107,11 @@ public sealed class UsageLimiter(DailyTokens tokens, TimeProvider time)
                     : "Today's budget for the demo is used up. You can still look at the recorded example. The budget resets at midnight UTC.",
                     UntilMidnight());
             started = true;
-            return new(new Work(limit, actual => tokens.Settle(day, limit.Reserved, actual), () => { if (takesSlot) Interlocked.Decrement(ref _running); }));
+            return new(new Work(limit, actual => tokens.Settle(day, limit.Reserved, actual), Release));
         }
         finally
         {
-            if (!started && takesSlot) Interlocked.Decrement(ref _running);
+            if (!started) Release();
         }
     }
 

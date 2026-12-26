@@ -1,11 +1,11 @@
 using System.Net;
-using System.Net.Http.Json;
 using System.Net.Sockets;
 using System.Text.Json.Nodes;
+using FoodLabel.Content;
 using FoodLabel.McpServer.Proposals;
+using FoodLabel.McpServer.Runs;
 using FoodLabel.McpServer.Visitors;
 using FoodLabel.Rules;
-using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.DependencyInjection;
 using ModelContextProtocol.Client;
 using ModelContextProtocol.Protocol;
@@ -13,21 +13,8 @@ using ModelContextProtocol.Protocol;
 namespace FoodLabel.McpServer.Tests;
 
 /// <summary>第 7 阶段的通过标准 7、8：没有凭证不能批准；访客之间互相看不到，也碰不到 Contentful。每个测试用一个新的 server。</summary>
-public sealed class VisitorTests : IDisposable
+public sealed class VisitorTests : BrowserTests
 {
-    private const string Site = "https://localhost";
-    private const string NewBody = "Ripe tomatoes simmered with onion and garlic until smooth.";
-
-    private readonly McpServerFixture _server = new();
-
-    public void Dispose() => _server.Dispose();
-
-    /// <summary>一位访客的浏览器。Id 是 agent 知道的编号，浏览器自己并不需要。</summary>
-    private sealed record Browser(string Cookie, string Csrf)
-    {
-        public string Id => Cookie.Split('=')[1].Split('.')[0];
-    }
-
     // ---- 标准 8：互相看不到，也碰不到 Contentful ----
 
     [Fact]
@@ -93,10 +80,12 @@ public sealed class VisitorTests : IDisposable
     [Theory]
     [InlineData("not-an-id")]
     [InlineData("00000000-0000-0000-0000-000000000001")]
-    public async Task A_wrong_visitor_id_never_falls_back_to_the_real_workspace(string id)
+    [InlineData("the id of the visitor")]
+    public async Task A_wrong_run_id_never_falls_back_to_the_real_workspace(string id)
     {
-        Assert.Contains("does not exist or has expired", await ToolErrorAsync(id, "propose_change", Arguments()));
-        Assert.Contains("does not exist or has expired", await ToolErrorAsync(id, "get_company_rules", []));
+        if (id == "the id of the visitor") id = (await StartAsync()).Id;
+        Assert.Contains("does not exist or has ended", Error(await CallToolAsync(id, "propose_change", Arguments())));
+        Assert.Contains("does not exist or has ended", Error(await CallToolAsync(id, "get_company_rules", [])));
         AssertRealDataUntouched();
     }
 
@@ -105,14 +94,16 @@ public sealed class VisitorTests : IDisposable
     {
         var anna = await StartAsync();
         var id = await ProposeAsync(anna);
-        _server.Time.Ahead = VisitorRegistry.Lifetime - TimeSpan.FromMinutes(1);
+        Server.Time.Ahead = VisitorRegistry.Lifetime - TimeSpan.FromMinutes(1);
         Assert.Single(await ProposalsAsync(anna));
 
-        _server.Time.Ahead = VisitorRegistry.Lifetime + TimeSpan.FromMinutes(1);
+        var (run, stop) = OpenRun(Server, Guid.Parse(anna.Id));
+        Server.Time.Ahead = VisitorRegistry.Lifetime + TimeSpan.FromMinutes(1);
         Assert.Equal(HttpStatusCode.Unauthorized, (await SendAsync(anna, HttpMethod.Post, $"/api/proposals/{id}/approve")).StatusCode);
-        Assert.Contains("has expired", await ToolErrorAsync(anna.Id, "get_proposal", new() { ["proposalId"] = id }));
+        Assert.Contains("has ended", Error(await CallToolAsync(run.ToString(), "get_proposal", new() { ["proposalId"] = id })));
+        await stop();
 
-        var visitors = _server.Services.GetRequiredService<VisitorRegistry>();
+        var visitors = Server.Services.GetRequiredService<VisitorRegistry>();
         visitors.RemoveExpired();
         Assert.Equal(0, visitors.Count);
     }
@@ -161,7 +152,7 @@ public sealed class VisitorTests : IDisposable
         var anna = await StartAsync();
         Assert.Equal(HttpStatusCode.NotFound, (await SendAsync(anna, HttpMethod.Post, $"/api/proposals/{real}/approve")).StatusCode);
         Assert.Empty(await ProposalsAsync(anna));
-        Assert.Equal(0, _server.Management.Writes);
+        Assert.Equal(0, Server.Management.Writes);
     }
 
     [Fact]
@@ -180,9 +171,9 @@ public sealed class VisitorTests : IDisposable
             await response.Content.ReadAsStringAsync(),
             Text(await CallAsync(anna.Id, "get_proposal", new() { ["proposalId"] = id })),
             (await SuccessAsync(anna, id, "approve")).ToJsonString(),
-            _server.Logs.Text
+            Server.Logs.Text
         ];
-        Assert.Contains(id, _server.Logs.Text); // 确认真的录到了日志
+        Assert.Contains(id, Server.Logs.Text); // 确认真的录到了日志
         Assert.All(texts, t => Assert.DoesNotContain(secret, t));
     }
 
@@ -209,10 +200,10 @@ public sealed class VisitorTests : IDisposable
     [Fact]
     public void Visitors_are_limited_and_old_ones_make_room()
     {
-        var visitors = _server.Services.GetRequiredService<VisitorRegistry>();
+        var visitors = Server.Services.GetRequiredService<VisitorRegistry>();
         for (var i = 0; i < VisitorRegistry.MaxVisitors; i++) Assert.NotNull(visitors.Create());
         Assert.Null(visitors.Create());
-        _server.Time.Ahead = VisitorRegistry.Lifetime;
+        Server.Time.Ahead = VisitorRegistry.Lifetime;
         Assert.NotNull(visitors.Create());
     }
 
@@ -246,30 +237,25 @@ public sealed class VisitorTests : IDisposable
         Assert.Equal(HttpStatusCode.NotFound, await Status(HttpMethod.Post, $"{inside}/api/visitor"));
         Assert.Equal(HttpStatusCode.OK, await Status(HttpMethod.Post, $"{site}/api/visitor"));
 
-        // 里面的端口能用，但一定要带访客的编号。
+        // 里面的端口能用，但一定要带运行的编号。
         var (visitor, _) = server.Services.GetRequiredService<VisitorRegistry>().Create()!.Value;
         async Task<CallToolResult> Propose(string? id)
         {
             var options = new HttpClientTransportOptions { Endpoint = new Uri($"{inside}/mcp") };
-            if (id is not null) options.AdditionalHeaders = new Dictionary<string, string> { [CurrentWorkspace.VisitorHeader] = id };
+            if (id is not null) options.AdditionalHeaders = new Dictionary<string, string> { [CurrentWorkspace.RunHeader] = id };
             await using var client = await McpClient.CreateAsync(new HttpClientTransport(options));
             return await client.CallToolAsync("propose_change", Arguments());
         }
         Assert.Contains("header is required", Text(await Propose(null)));
-        Assert.Contains("does not exist or has expired", Text(await Propose("")));
-        Assert.True((await Propose(visitor.Id.ToString())).IsError is not true);
+        Assert.Contains("does not exist or has ended", Text(await Propose("")));
+        var (run, stop) = OpenRun(server, visitor.Id);
+        Assert.True((await Propose(run.ToString())).IsError is not true);
+        await stop();
         Assert.Single(visitor.Workspace.Proposals.All);
         Assert.Null(server.Services.GetService<MainWorkspace>());
     }
 
     // ---- 帮手 ----
-
-    private void AssertRealDataUntouched()
-    {
-        Assert.Equal(0, _server.Management.Writes);
-        Assert.Empty(_server.Services.GetRequiredService<MainWorkspace>().Workspace.Proposals.All);
-        Assert.Empty(Directory.GetFiles(_server.ProposalFolder, "*", SearchOption.AllDirectories));
-    }
 
     private static int FreePort()
     {
@@ -278,64 +264,39 @@ public sealed class VisitorTests : IDisposable
         return ((IPEndPoint)listener.LocalEndpoint).Port;
     }
 
-    private async Task<Browser> StartAsync() => await ToBrowserAsync(await SendAsync(HttpMethod.Post, "/api/visitor", null, null, Site));
+    private async Task<string> ProposeAsync(Browser browser, string field = "body", string newValue = NewBody) =>
+        ProposalId(await CallAsync(browser.Id, "propose_change", Arguments(field, newValue)));
 
-    private static async Task<Browser> ToBrowserAsync(HttpResponseMessage response) =>
-        new(response.Headers.GetValues("Set-Cookie").Single().Split(';')[0], (string)(await JsonAsync(response))["csrfToken"]!);
+    private async Task<string> ToolErrorAsync(string? visitorId, string tool, Dictionary<string, object?> arguments) =>
+        Error(await CallAsync(visitorId, tool, arguments));
 
-    private Task<HttpResponseMessage> SendAsync(Browser browser, HttpMethod method, string path, object? body = null) =>
-        SendAsync(method, path, browser.Cookie, browser.Csrf, Site, body);
-
-    private Task<HttpResponseMessage> SendAsync(HttpMethod method, string path, string? cookie, string? csrf, string? origin, object? body = null)
-    {
-        var request = new HttpRequestMessage(method, path);
-        if (cookie is not null) request.Headers.Add("Cookie", cookie);
-        if (csrf is not null) request.Headers.Add(VisitorEndpoints.CsrfHeader, csrf);
-        if (origin is not null) request.Headers.Add("Origin", origin);
-        if (body is not null) request.Content = JsonContent.Create(body);
-        return _server.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri(Site), HandleCookies = false }).SendAsync(request);
-    }
-
-    private async Task<JsonArray> ProposalsAsync(Browser browser) => (await JsonAsync(await SendAsync(browser, HttpMethod.Get, "/api/proposals"))).AsArray();
-
-    private async Task<JsonNode> SuccessAsync(Browser browser, string id, string action) =>
-        await JsonAsync(await SendAsync(browser, HttpMethod.Post, $"/api/proposals/{id}/{action}"));
-
-    private static async Task<JsonNode> JsonAsync(HttpResponseMessage response)
-    {
-        var text = await response.Content.ReadAsStringAsync();
-        Assert.True(response.StatusCode == HttpStatusCode.OK, $"{response.StatusCode} {text}");
-        return JsonNode.Parse(text)!;
-    }
-
-    private static Dictionary<string, object?> Arguments(string field = "body", string newValue = NewBody) => new()
-    {
-        ["entryId"] = "soup-01-page", ["field"] = field, ["locale"] = "en-CA", ["newValue"] = newValue,
-        ["reason"] = "The soup has 382 mg of sodium per serving.", ["quotes"] = new[] { Citations.SodiumLow.Quote }
-    };
-
-    private async Task<string> ProposeAsync(Browser browser, string field = "body", string newValue = NewBody)
-    {
-        var result = await CallAsync(browser.Id, "propose_change", Arguments(field, newValue));
-        Assert.True(result.IsError is not true, Text(result));
-        return (string)JsonNode.Parse(Text(result))!["id"]!;
-    }
-
-    private async Task<string> ToolErrorAsync(string? visitorId, string tool, Dictionary<string, object?> arguments)
-    {
-        var result = await CallAsync(visitorId, tool, arguments);
-        Assert.True(result.IsError, Text(result));
-        return Text(result);
-    }
-
+    /// <summary>为这位访客开一次运行，由 agent 调用一个工具，然后结束。null 就是 Albert 在自己电脑上用。</summary>
     private async Task<CallToolResult> CallAsync(string? visitorId, string tool, Dictionary<string, object?> arguments)
     {
-        var http = _server.CreateClient();
-        if (visitorId is not null) http.DefaultRequestHeaders.Add(CurrentWorkspace.VisitorHeader, visitorId);
-        await using var client = await McpClient.CreateAsync(
-            new HttpClientTransport(new HttpClientTransportOptions { Endpoint = new Uri("http://localhost/mcp") }, http, ownsHttpClient: true));
-        return await client.CallToolAsync(tool, arguments);
+        if (visitorId is null) return await CallToolAsync(null, tool, arguments);
+        var (run, stop) = OpenRun(Server, Guid.Parse(visitorId));
+        var result = await CallToolAsync(run.ToString(), tool, arguments);
+        await stop();
+        return result;
     }
 
-    private static string Text(CallToolResult result) => string.Concat(result.Content.OfType<TextContentBlock>().Select(c => c.Text));
+    /// <summary>直接向 RunService 开始，每次换一个 IP，不受限次影响。</summary>
+    private static (Guid Run, Func<Task> Stop) OpenRun(McpServerFixture server, Guid visitorId)
+    {
+        var done = new TaskCompletionSource();
+        server.Agent.Script = async (_, _, stop) =>
+        {
+            await done.Task.WaitAsync(stop);
+            return new AgentOutcome(AgentResult.Finished, 0);
+        };
+        var visitor = server.Services.GetRequiredService<VisitorRegistry>().Find(visitorId)!;
+        var runs = server.Services.GetRequiredService<RunService>();
+        var change = new RunChange("test", "soup-01", "test", new FormulaChange(CalciumMilligrams: Random.Shared.Next()));
+        var run = runs.Start(visitor.Workspace, visitor.ExpiresAt, change, new IPAddress(Random.Shared.NextInt64(1, uint.MaxValue))).Run!.Id;
+        return (run, async () =>
+        {
+            done.SetResult();
+            while (visitor.Workspace.Runs.Find(run)!.Status == RunStatus.Running) await Task.Delay(5);
+        });
+    }
 }

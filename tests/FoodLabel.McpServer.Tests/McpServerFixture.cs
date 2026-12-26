@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using FoodLabel.Content;
 using FoodLabel.McpServer.Proposals;
+using FoodLabel.McpServer.Runs;
 using FoodLabel.Retrieval;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -25,6 +26,7 @@ public sealed class McpServerFixture : WebApplicationFactory<Program>
     public FakeDeliveryApi Contentful { get; } = new();
     public FakeManagementApi Management { get; } = new();
     public LogRecorder Logs { get; } = new();
+    public FakeAgent Agent { get; } = new();
     /// <summary>线上的设置：没有批准密钥，也没有能写 Contentful 的 token。</summary>
     public (int Port, int McpPort)? PublicPorts { get; init; }
     public TestTime Time { get; } = new();
@@ -49,6 +51,7 @@ public sealed class McpServerFixture : WebApplicationFactory<Program>
         builder.ConfigureTestServices(services =>
         {
             services.AddSingleton<TimeProvider>(Time);
+            services.AddSingleton<IAgent>(Agent);
             services.AddHttpClient("contentful").ConfigurePrimaryHttpMessageHandler(() => Contentful);
             services.AddHttpClient("contentful-management").ConfigurePrimaryHttpMessageHandler(() => Management);
             services.AddSingleton<IPassageSearch>(new KeywordSearch(PassageBuilder.LoadFolder(Path.Combine(Root, "docs", "sources", "2026-12-24"), 1200)));
@@ -78,7 +81,11 @@ public sealed class McpServerFixture : WebApplicationFactory<Program>
 public sealed class TestTime : TimeProvider
 {
     public TimeSpan Ahead { get; set; }
+    /// <summary>定时器快多少倍。测超时的时候不用真的等 3 分钟。</summary>
+    public int Speed { get; set; } = 1;
     public override DateTimeOffset GetUtcNow() => base.GetUtcNow() + Ahead;
+    public override ITimer CreateTimer(TimerCallback callback, object? state, TimeSpan dueTime, TimeSpan period) =>
+        base.CreateTimer(callback, state, dueTime > TimeSpan.Zero ? dueTime / Speed : dueTime, period);
 }
 
 public sealed class LogRecorder : ILoggerProvider, ILogger

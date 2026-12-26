@@ -114,15 +114,23 @@ def soup_08_model():
         return Draft(text=text + (" Bon appétit." if data["feedback"] else ""))
 
     def notice(data):
-        """只认得测试用的那种写法。"""
-        sentence, added = (re.search(p, data["message"]) for p in (r"In the (.+?), (sodium goes from (\d+) mg to (\d+) mg per serving)\.", r"We also add (\w+)\."))
-        if not sentence:
+        """只认得测试里的通知和 data/sample-notices.json 的那种写法。"""
+        text = data["message"]
+        product, sodium, basis, added = (re.search(p, text) for p in (
+            r"Garden vegetable soup|Apple cinnamon oat bar|Cocoa rice puffs", r"sodium goes from (\d+) mg to (\d+) mg",
+            r"(?i)per (\d+ \w+ )?serving", r"(?:We also add|The new recipe adds) (\w+)"))
+        if not sodium and not added:
             return NoticeReading(notice=False, products=[], values=[], ingredients=[], others=[])
-        return NoticeReading(notice=True, products=[sentence[1]], others=[],
-                             values=[NoticeValue(nutrient="Sodium", old=sentence[3], new=sentence[4], basis="PerServing", stated="per serving", quote=sentence[2])],
+        return NoticeReading(notice=True, products=[product[0]], others=[],
+                             values=[NoticeValue(nutrient="Sodium", old=sodium[1], new=sodium[2], basis="PerServing", stated=basis[0], quote=sodium[0])] if sodium else [],
                              ingredients=[NoticeIngredient(action="Add", name=added[1], quote=added[0])] if added else [])
 
-    return FakeModel(Claims=claims, Draft=draft, Mentions=Mentions(mentions=[]), Statements=Statements(statements=[]), NoticeReading=notice)
+    def allergens(data):
+        """只认得 whey：来自牛奶，名称里却没有写。"""
+        names = [n for n in ("Whey", "Lactosérum") if n in " ".join(data["ingredients"].values())]
+        return Allergens(ingredients=[{"ingredient": n, "sources": ["Milk"], "certain": True} for n in names])
+
+    return FakeModel(Claims=claims, Allergens=allergens, Draft=draft, Mentions=Mentions(mentions=[]), Statements=Statements(statements=[]), NoticeReading=notice)
 
 
 def claim(entry, field, locale, phrase, subject="LowInSodium", about=True):

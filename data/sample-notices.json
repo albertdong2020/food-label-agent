@@ -1,0 +1,17 @@
+[
+  {
+    "id": "sodium-up",
+    "title": "Sodium goes up",
+    "text": "Subject: Garden vegetable soup (FK-SOUP-08) - new broth\n\nHi all,\n\nFrom the next production run, the Garden vegetable soup will use a new broth. It holds its flavour better on the shelf, but it is saltier. Per 250 mL serving, sodium goes from 118 mg to 382 mg.\n\nThe ingredient list and the other nutrition values stay the same. Please check what we need to update.\n\nThanks,\nProduct development"
+  },
+  {
+    "id": "new-ingredient",
+    "title": "A new ingredient",
+    "text": "Subject: Apple cinnamon oat bar - softer texture\n\nHello,\n\nCustomers told us that the Apple cinnamon oat bar (FK-BAR-07) is a little dry. The new recipe adds whey, which keeps the bar soft for longer. Nothing is taken out.\n\nWe recalculated the nutrition table, and the values do not change.\n\nCould you check the label and the website before we print the new wrapper?\n\nBest regards,\nR&D"
+  },
+  {
+    "id": "nothing-affected",
+    "title": "A small change",
+    "text": "Subject: Cocoa rice puffs, slightly less salt\n\nGood morning,\n\nWe adjusted the seasoning of the Cocoa rice puffs (FK-CEREAL-08). Per 30 g serving, sodium goes from 121 mg to 108 mg.\n\nThe ingredients stay the same, and so do the other nutrition values. Does anything on the package or the website have to change?\n\nThank you,\nQuality team"
+  }
+]

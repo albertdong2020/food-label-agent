@@ -103,6 +103,28 @@ public sealed class AgentServiceTests : IAsyncLifetime
         Assert.Contains(waiting["steps"]!.AsArray(), s => ((string)s!["text"]!).Contains("allergens"));
     }
 
+    /// <summary>给访客的 3 封示例通知，照表单原样确认：钠升高、标签没写的过敏原、什么都不受影响。</summary>
+    [Theory]
+    [InlineData("sodium-up", "Sodium 120 → 380 mg", "E1 E2", 5, 4)]
+    [InlineData("new-ingredient", "Added: Whey", "E4", 2, 2)]
+    [InlineData("nothing-affected", "Sodium 120 → 110 mg", "", 0, 0)]
+    public async Task Sample_notices_give_the_promised_result(string id, string reason, string kinds, int issues, int proposals)
+    {
+        await StartAgentAsync();
+        var form = await JsonAsync(await SendAsync(HttpMethod.Post, "/api/notices", new { text = SampleNoticeTests.Samples[id].Text }));
+        var sodium = form["values"]!.AsArray().SingleOrDefault();
+        var changes = sodium is null ? null : new { sodiumMilligrams = (decimal)sodium["value"]!, unroundedSodiumMilligrams = (decimal)sodium["unrounded"]! };
+        var body = new { product = (string)form["product"]!["id"]!, changes, add = form["add"]!.AsArray().Select(a => (string)a!["id"]!), confirmed = true };
+        var run = (string)(await JsonAsync(await SendAsync(HttpMethod.Post, "/api/runs", body), HttpStatusCode.Accepted))["id"]!;
+
+        var done = await WaitForAsync(run, proposals > 0 ? "Waiting" : "Finished");
+        Assert.Equal(reason, (string)done["change"]!["reason"]!);
+        var found = done["report"]!["issues"]!.AsArray();
+        Assert.Equal((issues, kinds), (found.Count, string.Join(' ', found.Select(i => (string)i!["type"]!).Distinct().Order())));
+        Assert.All(found, i => Assert.Equal("change", (string)i!["cause"]!));
+        Assert.Equal(proposals, Ids(done).Count);
+    }
+
     /// <summary>标准 25：等批准时重启 Python。线上重启后，容器自己的磁盘会清空。</summary>
     [Fact]
     public async Task After_a_restart_of_the_agent_the_page_is_told_and_can_run_again()

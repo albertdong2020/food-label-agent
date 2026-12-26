@@ -58,7 +58,7 @@ public abstract class BrowserTests : IDisposable
         Assert.Equal(0, Server.Management.Writes);
         Assert.Empty(Server.Services.GetRequiredService<MainWorkspace>().Workspace.Proposals.All);
         // usage 里只有当天的 token 用量。
-        Assert.Empty(Directory.GetFiles(Server.ProposalFolder, "*", SearchOption.AllDirectories).Where(f => Path.GetFileName(Path.GetDirectoryName(f)) != "usage"));
+        Assert.DoesNotContain(Directory.GetFiles(Server.ProposalFolder, "*", SearchOption.AllDirectories), f => Path.GetFileName(Path.GetDirectoryName(f)) != "usage");
     }
 
     protected async Task<Browser> StartAsync() => await ToBrowserAsync(await SendAsync(HttpMethod.Post, "/api/visitor", null, null, Site));

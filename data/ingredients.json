@@ -1,0 +1,62 @@
+[
+  {
+    "id": "corn-starch",
+    "english": "Corn starch",
+    "french": "Fécule de maïs",
+    "source": "fop-guide"
+  },
+  {
+    "id": "lemon-juice",
+    "english": "Lemon juice",
+    "french": "Jus de citron",
+    "source": "reference-amounts"
+  },
+  {
+    "id": "parsley",
+    "english": "Parsley",
+    "french": "Persil",
+    "source": "reference-amounts"
+  },
+  {
+    "id": "garlic",
+    "english": "Garlic",
+    "french": "Ail",
+    "source": "reference-amounts"
+  },
+  {
+    "id": "whey",
+    "english": "Whey",
+    "french": "Lactosérum",
+    "source": "fop-guide"
+  },
+  {
+    "id": "almonds",
+    "english": "Almonds",
+    "french": "Amandes",
+    "source": "fdr-allergens"
+  },
+  {
+    "id": "peanuts",
+    "english": "Peanuts",
+    "french": "Arachides",
+    "source": "fdr-allergens"
+  },
+  {
+    "id": "sesame-seeds",
+    "english": "Sesame seeds",
+    "french": "Graines de sésame",
+    "source": "fdr-allergens"
+  },
+  {
+    "id": "mustard-seeds",
+    "english": "Mustard seeds",
+    "french": "Graines de moutarde",
+    "source": "fdr-allergens"
+  },
+  {
+    "id": "anchovies",
+    "english": "Anchovies",
+    "french": "Anchois",
+    "source": "reference-amounts"
+  }
+]

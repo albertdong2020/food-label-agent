@@ -1,0 +1,118 @@
+[
+  {
+    "id": "t1",
+    "language": "en",
+    "situation": "numbers",
+    "text": "Subject: FK-CEREAL-01 - reformulation approved\n\nHi all,\n\nThe new recipe for the Whole wheat flakes was signed off this morning. We cut both the salt and the sugar. Per 35 g serving:\n\n- Sodium: 210 mg now, 165 mg after the change\n- Sugars: 8 g now, 6.4 g after the change\n\nEverything else in the nutrition table stays the same. Please update the packaging and the web pages.\n\nThanks,\nR&D",
+    "answer": {
+      "isNotice": true,
+      "product": "cereal-01",
+      "changes": {
+        "sodiumMilligrams": 170,
+        "unroundedSodiumMilligrams": 165,
+        "sugarsGrams": 6
+      },
+      "add": [],
+      "remove": [],
+      "flagged": [],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "t2",
+    "language": "en",
+    "situation": "ingredients",
+    "text": "Subject: Date and seed bar, recipe change\n\nHello,\n\nTwo things for the Date and seed bar. The pumpkin seeds are coming out, because the supplier can no longer guarantee the volume. In their place we will use hazelnuts. We are also adding whey for texture.\n\nThe nutrition values were recalculated and do not change.\n\nRegards,\nProduct development",
+    "answer": {
+      "isNotice": true,
+      "product": "bar-04",
+      "changes": {},
+      "add": [
+        "whey"
+      ],
+      "remove": [
+        "Pumpkin seeds"
+      ],
+      "flagged": [
+        "add"
+      ],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "t3",
+    "language": "fr",
+    "situation": "both",
+    "text": "Objet : Soupe à l'oignon, nouvelle recette\n\nBonjour,\n\nÀ partir du printemps, la Soupe à l'oignon sera vendue sans croûtons. Nous ajoutons aussi du persil.\n\nPar portion de 250 mL, le sodium passe de 860 mg à 690 mg. Les autres valeurs du tableau de la valeur nutritive ne changent pas.\n\nMerci,\nRecherche et développement",
+    "answer": {
+      "isNotice": true,
+      "product": "soup-04",
+      "changes": {
+        "sodiumMilligrams": 690,
+        "unroundedSodiumMilligrams": 690
+      },
+      "add": [
+        "parsley"
+      ],
+      "remove": [
+        "Croutons (wheat flour, water, yeast, salt)"
+      ],
+      "flagged": [],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "t4",
+    "language": "en",
+    "situation": "per100g",
+    "text": "Subject: Beef lasagna - lab results for the new sauce\n\nHi team,\n\nThe lab sent the figures for the Beef lasagna with the new sauce (sample 2207, tested on March 3).\n\nSodium went from 240 mg to 215 mg per 100 g. Calcium went from 200 mg to 180 mg.\n\nCan you prepare the label change?\n\nThanks,\nQuality",
+    "answer": {
+      "isNotice": true,
+      "product": "entree-01",
+      "changes": {},
+      "add": [],
+      "remove": [],
+      "flagged": [
+        "sodium",
+        "calcium"
+      ],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "t5",
+    "language": "en",
+    "situation": "conflict",
+    "text": "Subject: Beef and vegetable stew changes\n\nGood morning,\n\nHere are the changes for the Beef and vegetable stew (FK-ENTREE-03), all per serving:\n\n1. Saturated fat goes from 3 g to 2.5 g, as we use leaner beef.\n2. Sodium goes from 850 mg to 700 mg.\n3. The shelf life in the freezer is extended from 9 months to 12 months.\n\nPlease confirm once the new label is ready.\n\nBest,\nR&D",
+    "answer": {
+      "isNotice": true,
+      "product": "entree-03",
+      "changes": {
+        "saturatedFatGrams": 2.5
+      },
+      "add": [],
+      "remove": [],
+      "flagged": [
+        "sodium"
+      ],
+      "notHandled": [
+        "12 months"
+      ]
+    }
+  },
+  {
+    "id": "t6",
+    "language": "fr",
+    "situation": "notNotice",
+    "text": "Objet : Photos pour le site Web\n\nBonjour,\n\nLa séance de photos pour les yogourts aura lieu jeudi à 14 h. Il nous faut 6 pots de Yogourt aux fraises et 4 pots de Yogourt nature, sans étiquette de prix.\n\nPouvez-vous aussi réserver la petite cuisine pour 3 heures?\n\nMerci beaucoup,\nMarketing",
+    "answer": {
+      "isNotice": false,
+      "product": null,
+      "changes": {},
+      "add": [],
+      "remove": [],
+      "flagged": [],
+      "notHandled": []
+    }
+  }
+]

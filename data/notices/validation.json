@@ -1,0 +1,224 @@
+[
+  {
+    "id": "v1",
+    "language": "en",
+    "situation": "numbers",
+    "text": "Subject: Recipe update for Cinnamon wheat crisps\n\nHi everyone,\n\nAfter the last taste panel we are changing the seasoning of the Cinnamon wheat crisps. The ingredient list stays exactly as it is, only the amounts move.\n\nFor one 30 g serving, sodium goes up from 210 mg to 248 mg and sugars go up from 9 g to 11 g. No change to fat or calcium.\n\nThe first production run is planned for week 14.\n\nThanks,\nProduct development",
+    "answer": {
+      "isNotice": true,
+      "product": "cereal-06",
+      "changes": {
+        "sodiumMilligrams": 250,
+        "unroundedSodiumMilligrams": 248,
+        "sugarsGrams": 11
+      },
+      "add": [],
+      "remove": [],
+      "flagged": [],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "v2",
+    "language": "fr",
+    "situation": "numbers",
+    "text": "Objet : Soupe au brocoli et au cheddar (FK-SOUP-02)\n\nBonjour à tous,\n\nNous utilisons maintenant moins de crème et moins de sel dans la Soupe au brocoli et au cheddar. Voici les nouvelles valeurs par portion :\n\n- Lipides saturés : 4,5 g au lieu de 6 g\n- Sodium : 540 mg au lieu de 690 mg\n- Calcium : 120 mg au lieu de 150 mg\n\nLa liste des ingrédients ne change pas.\n\nCordialement,\nRecherche et développement",
+    "answer": {
+      "isNotice": true,
+      "product": "soup-02",
+      "changes": {
+        "sodiumMilligrams": 540,
+        "unroundedSodiumMilligrams": 540,
+        "saturatedFatGrams": 4.5,
+        "calciumMilligrams": 120
+      },
+      "add": [],
+      "remove": [],
+      "flagged": [],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "v3",
+    "language": "en",
+    "situation": "ingredients",
+    "text": "Subject: Edamame rice bowl - new topping\n\nHello,\n\nGood news, the topping for the Edamame rice bowl was approved. We will add sesame seeds on top of the rice. The quantity is small, so the lab confirmed that none of the rounded values in the nutrition table move.\n\nNothing is removed from the recipe.\n\nKind regards,\nCulinary team",
+    "answer": {
+      "isNotice": true,
+      "product": "entree-08",
+      "changes": {},
+      "add": [
+        "sesame-seeds"
+      ],
+      "remove": [],
+      "flagged": [],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "v4",
+    "language": "en",
+    "situation": "ingredients",
+    "text": "Subject: FK-SOUP-03, butter replaced\n\nHi,\n\nFor the Chicken and couscous soup we are replacing the butter with corn starch. The soup keeps the same thickness and the customers in the test did not notice a difference.\n\nThe nutrition table does not need an update for this one.\n\nThank you,\nR&D",
+    "answer": {
+      "isNotice": true,
+      "product": "soup-03",
+      "changes": {},
+      "add": [
+        "corn-starch"
+      ],
+      "remove": [
+        "Butter (milk)"
+      ],
+      "flagged": [],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "v5",
+    "language": "fr",
+    "situation": "both",
+    "text": "Objet : Barre d'avoine aux canneberges, version avec amandes\n\nBonjour,\n\nLa nouvelle version de la Barre d'avoine aux canneberges est prête. Nous y ajoutons des amandes et nous réduisons un peu le sirop.\n\nValeurs pour une portion de 30 g :\nLipides saturés : 0,5 g avant, 1 g après\nSucres : 8 g avant, 7 g après\n\nAucun ingrédient n'est retiré.\n\nMerci de mettre à jour l'emballage,\nDéveloppement de produits",
+    "answer": {
+      "isNotice": true,
+      "product": "bar-06",
+      "changes": {
+        "saturatedFatGrams": 1,
+        "sugarsGrams": 7
+      },
+      "add": [
+        "almonds"
+      ],
+      "remove": [],
+      "flagged": [],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "v6",
+    "language": "en",
+    "situation": "both",
+    "text": "Subject: Red lentil soup, spring recipe\n\nHi all,\n\nPlease note the following for the Red lentil soup.\n\nWe drop the turmeric and add lemon juice at the end of cooking. To balance the taste we also use a little more salt: the calculated sodium moves from 333 mg to 412 mg per serving, which means 410 mg on the label.\n\nAll other values are unchanged.\n\nBest regards,\nRecipe team",
+    "answer": {
+      "isNotice": true,
+      "product": "soup-07",
+      "changes": {
+        "sodiumMilligrams": 410,
+        "unroundedSodiumMilligrams": 412
+      },
+      "add": [
+        "lemon-juice"
+      ],
+      "remove": [
+        "Turmeric"
+      ],
+      "flagged": [],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "v7",
+    "language": "en",
+    "situation": "per100g",
+    "text": "Subject: Pork and potato bake - new spice mix\n\nHello,\n\nThe new spice mix for the Pork and potato bake is ready for production. According to our calculation, sodium rises from 204 mg to 232 mg per 100 g of product. The other nutrients are the same as before.\n\nCould you check what this means for the label?\n\nThanks,\nTechnical services",
+    "answer": {
+      "isNotice": true,
+      "product": "entree-06",
+      "changes": {},
+      "add": [],
+      "remove": [],
+      "flagged": [
+        "sodium"
+      ],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "v8",
+    "language": "en",
+    "situation": "otherNumbers",
+    "text": "Subject: Ticket 1380: Vanilla yogurt, less sugar\n\nHi,\n\nStarting on February 12, 2027, with lot 4471, we use less sugar in the Vanilla yogurt. Sugars go down from 19 g to 16 g per serving. The 4-pack and the 12-pack are both affected.\n\nThe Lemon yogurt (FK-YOGURT-03) is not part of this change and stays at 14 g of sugars per serving. Its price goes up by 5% in April, but that is a separate project.\n\nCall me at extension 205 if you have questions.\n\nR&D",
+    "answer": {
+      "isNotice": true,
+      "product": "yogurt-02",
+      "changes": {
+        "sugarsGrams": 16
+      },
+      "add": [],
+      "remove": [],
+      "flagged": [],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "v9",
+    "language": "en",
+    "situation": "noProduct",
+    "text": "Subject: Oat bar - more salt\n\nHi team,\n\nQuick heads-up. We are adding a pinch more salt to the oat bar. Sodium goes from 60 mg to 85 mg per serving. No other changes.\n\nCan you look at the label and the website?\n\nCheers,\nProduction",
+    "answer": {
+      "isNotice": true,
+      "product": null,
+      "changes": {
+        "sodiumMilligrams": 85,
+        "unroundedSodiumMilligrams": 85
+      },
+      "add": [],
+      "remove": [],
+      "flagged": [
+        "product"
+      ],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "v10",
+    "language": "fr",
+    "situation": "conflict",
+    "text": "Objet : Anneaux d'avoine grillés : sodium de 80 mg à 110 mg\n\nBonjour,\n\nLa recette des Anneaux d'avoine grillés change légèrement, car nous remplaçons notre sel par un sel plus fin.\n\nLe sodium passera de 80 mg à 120 mg par portion. Les sucres et les lipides restent les mêmes.\n\nMerci de préparer la nouvelle étiquette.\n\nAssurance qualité",
+    "answer": {
+      "isNotice": true,
+      "product": "cereal-07",
+      "changes": {},
+      "add": [],
+      "remove": [],
+      "flagged": [
+        "sodium"
+      ],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "v11",
+    "language": "en",
+    "situation": "servingSize",
+    "text": "Subject: Mango yogurt goes into the bigger cup\n\nHello everyone,\n\nFrom May, the Mango yogurt will be sold in the larger cup. The recipe itself does not change, but the serving size on the label goes from 115 g to 150 g. As a result, sugars go from 15 g to 20 g per serving.\n\nPlease update the artwork.\n\nThanks,\nPackaging",
+    "answer": {
+      "isNotice": true,
+      "product": "yogurt-08",
+      "changes": {},
+      "add": [],
+      "remove": [],
+      "flagged": [
+        "sugars"
+      ],
+      "notHandled": [
+        "150 g"
+      ]
+    }
+  },
+  {
+    "id": "v12",
+    "language": "en",
+    "situation": "notNotice",
+    "text": "Subject: Taste panel on Tuesday\n\nHi all,\n\nWe need 8 people for the taste panel on Tuesday at 10:30. You will try the Tomato soup and the Garden vegetable soup from two different suppliers and score the saltiness from 1 to 10. It takes about 25 minutes.\n\nPlease note that the price of salt went up by 12% this quarter, so finance would like to join as well.\n\nSee you there,\nSensory lab",
+    "answer": {
+      "isNotice": false,
+      "product": null,
+      "changes": {},
+      "add": [],
+      "remove": [],
+      "flagged": [],
+      "notHandled": []
+    }
+  }
+]

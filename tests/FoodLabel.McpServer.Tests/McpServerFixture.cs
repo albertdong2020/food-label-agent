@@ -31,6 +31,8 @@ public sealed class McpServerFixture : WebApplicationFactory<Program>
     public string? AgentUrl { get; init; }
     /// <summary>线上的设置：没有批准密钥，也没有能写 Contentful 的 token。</summary>
     public (int Port, int McpPort)? PublicPorts { get; init; }
+    /// <summary>App Service 会打开 .NET 自带的开关，由它先处理 X-Forwarded-For。</summary>
+    public bool PlatformReadsAddress { get; init; }
     public TestTime Time { get; } = new();
     public string ProposalFolder { get; init; } = Directory.CreateTempSubdirectory("proposals-").FullName;
 
@@ -43,6 +45,7 @@ public sealed class McpServerFixture : WebApplicationFactory<Program>
         if (PublicPorts is var (port, mcpPort))
         {
             builder.UseSetting("Site:Public", "true");
+            builder.UseSetting("FORWARDEDHEADERS_ENABLED", PlatformReadsAddress ? "true" : "false");
             builder.UseSetting("Limits:Folder", Path.Combine(ProposalFolder, "usage"));
             builder.UseSetting("Site:Port", port.ToString());
             builder.UseSetting("Site:McpPort", mcpPort.ToString());

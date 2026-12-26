@@ -182,10 +182,12 @@ public sealed class LimitTests : IDisposable
 
     // ---- 线上：真的打开端口 ----
 
-    [Fact]
-    public async Task The_public_site_counts_the_real_address_and_ignores_invented_ones()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task The_public_site_counts_the_real_address_and_ignores_invented_ones(bool platformReadsAddress)
     {
-        using var server = new McpServerFixture { PublicPorts = (FreePort(), FreePort()) };
+        using var server = new McpServerFixture { PublicPorts = (FreePort(), FreePort()), PlatformReadsAddress = platformReadsAddress };
         server.UseKestrel();
         server.StartServer();
         using var http = new HttpClient(new HttpClientHandler { UseCookies = false });

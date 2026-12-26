@@ -132,10 +132,14 @@ var app = builder.Build();
 if (site.Public)
 {
     // 限次要用访客真正的 IP。App Service 把它加在 X-Forwarded-For 的最后，前面的都可能是对方编的，所以只取最后一个。
-    var forwarded = new ForwardedHeadersOptions { ForwardedHeaders = ForwardedHeaders.XForwardedFor, ForwardLimit = 1 };
-    forwarded.KnownIPNetworks.Clear();
-    forwarded.KnownProxies.Clear();
-    app.UseForwardedHeaders(forwarded);
+    // App Service 会打开 .NET 自带的开关，做的是同一件事。那时不能再做一次，否则取到的是倒数第二个，也就是对方编的。
+    if (!app.Configuration.GetValue<bool>("FORWARDEDHEADERS_ENABLED"))
+    {
+        var forwarded = new ForwardedHeadersOptions { ForwardedHeaders = ForwardedHeaders.XForwardedFor, ForwardLimit = 1 };
+        forwarded.KnownIPNetworks.Clear();
+        forwarded.KnownProxies.Clear();
+        app.UseForwardedHeaders(forwarded);
+    }
 
     // 按连接实际用的端口判断。不看 Host 请求头，因为那是对方写的。
     app.Use((context, next) =>

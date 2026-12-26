@@ -3,6 +3,7 @@
 
     python -m evals.notices                调整组 6 封
     python -m evals.notices --validation   验证组 12 封，只能跑一次，只显示汇总
+    加 --round 2 用第二轮的题，见 docs/decisions.md 第 61 条
 
 评的是代码核对以后、表单上的结果。评分办法见 docs/decisions.md 第 56 条。
 """
@@ -96,9 +97,11 @@ async def main(args):
     endpoint = os.environ.get("AZURE_OPENAI_ENDPOINT")
     if not endpoint:
         sys.exit("请先设置环境变量 AZURE_OPENAI_ENDPOINT")
-    group = "validation" if args.validation else "tuning"
+    group = ("" if args.round == 1 else f"round{args.round}-") + ("validation" if args.validation else "tuning")
+    if not (NOTICES / f"{group}.json").exists():
+        sys.exit(f"还没有 {group}.json")
     path = RESULTS / f"{group}-{args.model}{args.label and '-' + args.label}.json"
-    if args.validation and list(RESULTS.glob("validation-*.json")):
+    if args.validation and list(RESULTS.glob(f"{group}-*.json")):
         sys.exit("验证组已经跑过一次，不能再跑")
     if path.exists():
         sys.exit(f"已经有 {path.name}。每次的结果都要留下，请用 --label 另起名字")
@@ -150,5 +153,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(prog="evals.notices")
     parser.add_argument("--model", default="gpt-large", help="Azure 里的部署名")
     parser.add_argument("--label", default="", help="给结果文件加个名字")
+    parser.add_argument("--round", type=int, choices=(1, 2), default=1, help="第几轮的题")
     parser.add_argument("--validation", action="store_true")
     asyncio.run(main(parser.parse_args()))

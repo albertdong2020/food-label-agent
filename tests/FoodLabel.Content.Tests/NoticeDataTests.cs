@@ -16,14 +16,17 @@ public partial class NoticeDataTests
     private sealed record Notice(string Id, string Language, string Situation, string Text, Answer Answer);
     private sealed record Ingredient(string Id, string English, string French, string Source);
 
-    private static readonly IReadOnlyList<Notice> Tuning = Load<Notice>("data/notices/tuning.json"), Validation = Load<Notice>("data/notices/validation.json");
-    private static readonly IReadOnlyList<Notice> All = [.. Tuning, .. Validation];
+    private static readonly IReadOnlyList<Notice> Tuning = Load<Notice>("data/notices/tuning.json"), Validation = Load<Notice>("data/notices/validation.json"),
+        Tuning2 = Load<Notice>("data/notices/round2-tuning.json"); // 第二轮，见第 61 条
+    private static readonly IReadOnlyList<Notice> All = [.. Tuning, .. Validation, .. Tuning2];
     private static readonly IReadOnlyList<Ingredient> Ingredients = Load<Ingredient>("data/ingredients.json");
 
     [Fact]
     public void Planned_numbers()
     {
         Assert.Equal(6, Tuning.Count);
+        Assert.Equal((18, 4, 30), (Tuning2.Count, Tuning2.Count(n => n.Language == "fr"), Tuning2.Sum(ClearItems)));
+        Assert.Equal(15, Tuning2.Sum(n => n.Answer.Flagged.Count + n.Answer.NotHandled.Count));
         Assert.Equal((12, 3), (Validation.Count, Validation.Count(n => n.Language == "fr")));
         // 设计稿第 9 节的分配。
         Dictionary<string, int> planned = new()
@@ -36,7 +39,7 @@ public partial class NoticeDataTests
         Assert.Equal(All.Count, All.DistinctBy(n => n.Id).Count());
         Assert.All(All, n => Assert.InRange(n.Text.Length, 100, 1500));
         // 两组不用同一个产品，看着调整组改代码时，不会碰到验证组的。
-        Assert.Empty(Tuning.Select(n => n.Answer.Product).OfType<string>().Intersect(Validation.Select(n => n.Answer.Product).OfType<string>()));
+        Assert.Empty(Tuning.Concat(Tuning2).Select(n => n.Answer.Product).OfType<string>().Intersect(Validation.Select(n => n.Answer.Product).OfType<string>()));
     }
 
     [Fact]
@@ -53,10 +56,17 @@ public partial class NoticeDataTests
                 "both" => numbers && ingredients && a.Flagged.Count == 0,
                 "per100g" or "conflict" or "servingSize" => a.Flagged.Count > 0 && a.Product is not null,
                 "noProduct" => a.Product is null && a.Flagged.SequenceEqual(["product"]),
-                "notNotice" => !a.IsNotice && ClearItems(n) + a.Flagged.Count + a.NotHandled.Count == 0,
+                "table" or "oneUnit" or "newFirst" => numbers && !ingredients && a.Flagged.Count + a.NotHandled.Count == 0,
+                "replacement" => ingredients && a.Remove.Count > 0,
+                "subIngredient" => a.Flagged.SequenceEqual(["remove"]),
+                "otherBasis" or "difference" or "wrongUnit" => !numbers && a.Flagged.Count > 0,
+                "correction" => numbers && a.Flagged.Count > 0,
+                "twoProducts" => a.Product is null && a.Flagged.Contains("product") && !numbers,
+                "notSupported" or "noOldValue" => a.NotHandled.Count > 0,
+                "cancelled" or "notNotice" => !a.IsNotice && ClearItems(n) + a.Flagged.Count + a.NotHandled.Count == 0,
                 _ => false
             };
-            Assert.True(matches && a.IsNotice == (n.Situation != "notNotice"), n.Id);
+            Assert.True(matches && a.IsNotice == (n.Situation is not ("notNotice" or "cancelled")), n.Id);
             Assert.All(a.NotHandled, words => Assert.Contains(words, n.Text));
         }
     }
@@ -70,7 +80,7 @@ public partial class NoticeDataTests
             Assert.True(Has(n, n.Language == "fr" ? p.Name.French : p.Name.English), n.Id);
         }
         // 没写哪个产品的那封，真的没有写全名或编号。
-        foreach (var n in All.Where(n => n.Answer is { IsNotice: true, Product: null }))
+        foreach (var n in All.Where(n => n.Situation == "noProduct"))
             Assert.DoesNotContain(Files, f => Has(n, f.Product.Name.English) || Has(n, f.Product.Name.French) || Has(n, f.Product.Sku));
     }
 
@@ -84,7 +94,7 @@ public partial class NoticeDataTests
             {
                 var product = Product(id);
                 Assert.Empty(changes.FindProblems(product));
-                foreach (var (field, _) in Values(changes)) Assert.True(Says(n, Current(product, field)), $"{n.Id} 没有写 {field} 的旧值");
+                foreach (var (field, _) in Values(changes).Where(_ => n.Situation != "noOldValue")) Assert.True(Says(n, Current(product, field)), $"{n.Id} 没有写 {field} 的旧值");
             }
             // 新值写的是取整前的，或者标示的。糖只存标示的数值，所以看取整后对不对。
             foreach (var (field, value) in Values(changes))

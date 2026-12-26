@@ -16,7 +16,7 @@ from food_label_agent.answers import NoticeReading
 from food_label_agent.notice import read_notice
 
 EMPTY = NoticeReading(notice=False, products=[], values=[], ingredients=[], others=[])
-ALL = load("tuning") + load("validation")
+ALL = load("tuning") + load("validation") + load("round2-tuning")
 
 
 async def test_the_text_is_data_and_code_checks_the_answer():
@@ -120,12 +120,12 @@ def folder(monkeypatch):
 
 
 async def test_validation_runs_once_and_hides_the_details(folder, capsys):
-    options = Namespace(validation=True, label="", model="gpt-large")
+    options = Namespace(round=1, validation=True, label="", model="gpt-large")
     await run.main(options)
     printed, saved = capsys.readouterr().out, (folder / "validation-gpt-large.json").read_text(encoding="utf-8")
     assert "26/26" in printed and "26/26" in saved
     assert all(set(r) == {"tokens"} for r in json.loads(saved)["runs"])
-    for again in (options, Namespace(validation=True, label="again", model="gpt-mini")):
+    for again in (options, Namespace(round=1, validation=True, label="again", model="gpt-mini")):
         with pytest.raises(SystemExit, match="不能再跑"):
             await run.main(again)
 
@@ -135,12 +135,22 @@ async def test_service_problems_do_not_use_up_the_validation_run(folder, monkeyp
         raise APIConnectionError(request=httpx.Request("POST", "https://example.test"))
     monkeypatch.setattr(run, "read_notice", broken)
     with pytest.raises(SystemExit, match="没有保存结果"):
-        await run.main(Namespace(validation=True, label="", model="gpt-large"))
+        await run.main(Namespace(round=1, validation=True, label="", model="gpt-large"))
     assert list(folder.glob("*.json")) == []
 
 
+async def test_the_second_round_has_its_own_results(folder):
+    folder.mkdir(parents=True)
+    (folder / "validation-gpt-large.json").write_text("{}", encoding="utf-8")  # 第一轮跑过，不影响第二轮
+    await run.main(Namespace(round=2, validation=False, label="", model="gpt-large"))
+    assert len(json.loads((folder / "round2-tuning-gpt-large.json").read_text(encoding="utf-8"))["runs"]) == 18
+    if not (run.NOTICES / "round2-validation.json").exists():
+        with pytest.raises(SystemExit, match="还没有"):
+            await run.main(Namespace(round=2, validation=True, label="", model="gpt-large"))
+
+
 async def test_results_are_kept(folder):
-    options = Namespace(validation=False, label="", model="gpt-large")
+    options = Namespace(round=1, validation=False, label="", model="gpt-large")
     await run.main(options)
     assert json.loads((folder / "tuning-gpt-large.json").read_text(encoding="utf-8"))["runs"][0]["form"]
     with pytest.raises(SystemExit, match="--label"):

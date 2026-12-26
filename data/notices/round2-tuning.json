@@ -1,0 +1,332 @@
+[
+  {
+    "id": "u1",
+    "language": "en",
+    "situation": "table",
+    "text": "Subject: Macaroni and cheese - new nutrition table\n\nHi,\n\nPlease find the values for the lighter Macaroni and cheese below. All amounts are per serving (250 g).\n\nNutrient | Current | New\nSaturated fat (g) | 4.5 | 4\nSodium (mg) | 580 | 500\nCalcium (mg) | 250 | 250\n\nThe recipe card has been updated in the system.\n\nRegards,\nNutrition team",
+    "answer": {
+      "isNotice": true,
+      "product": "entree-02",
+      "changes": {
+        "saturatedFatGrams": 4,
+        "sodiumMilligrams": 500,
+        "unroundedSodiumMilligrams": 500
+      },
+      "add": [],
+      "remove": [],
+      "flagged": [],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "u2",
+    "language": "en",
+    "situation": "oneUnit",
+    "text": "Subject: Strawberry yogurt\n\nHello,\n\nQuick heads-up about the Strawberry yogurt. Starting with lot 4410, a serving will have less sugar and less sodium: sugars drop from 13 to 11 g, and sodium drops from 60 to 45 mg.\n\nNo other changes.\n\nCheers,\nDairy development",
+    "answer": {
+      "isNotice": true,
+      "product": "yogurt-01",
+      "changes": {
+        "sugarsGrams": 11,
+        "sodiumMilligrams": 45,
+        "unroundedSodiumMilligrams": 45
+      },
+      "add": [],
+      "remove": [],
+      "flagged": [],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "u3",
+    "language": "fr",
+    "situation": "newFirst",
+    "text": "Objet : Yogourt aux pêches, recette allégée\n\nBonjour,\n\nLa nouvelle recette du Yogourt aux pêches est approuvée. Une portion de 115 g contiendra 10 g de sucres au lieu de 13 g, et 1 g de lipides saturés au lieu de 1,5 g.\n\nLa liste des ingrédients reste la même.\n\nCordialement,\nÉquipe des produits laitiers",
+    "answer": {
+      "isNotice": true,
+      "product": "yogurt-05",
+      "changes": {
+        "sugarsGrams": 10,
+        "saturatedFatGrams": 1
+      },
+      "add": [],
+      "remove": [],
+      "flagged": [],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "u4",
+    "language": "en",
+    "situation": "replacement",
+    "text": "Subject: Shepherd's pie (FK-ENTREE-07)\n\nHi all,\n\nTo bring down the saturated fat, the butter in the Shepherd's pie is being replaced with canola oil. Per serving, saturated fat is now 3.5 g; it was 5 g.\n\nThe tray, the weight and the cooking time stay the same.\n\nThanks,\nFrozen meals",
+    "answer": {
+      "isNotice": true,
+      "product": "entree-07",
+      "changes": {
+        "saturatedFatGrams": 3.5
+      },
+      "add": [],
+      "remove": [
+        "Butter (milk)"
+      ],
+      "flagged": [
+        "add"
+      ],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "u5",
+    "language": "fr",
+    "situation": "replacement",
+    "text": "Objet : FK-SOUP-01, changement d'épaississant\n\nBonjour à tous,\n\nDans la Soupe aux tomates, nous remplaçons la farine de blé par de la fécule de maïs. Le goût et la texture ont été approuvés par le comité de dégustation le 12 février.\n\nLes valeurs nutritives arrondies ne changent pas.\n\nMerci,\nRecherche et développement",
+    "answer": {
+      "isNotice": true,
+      "product": "soup-01",
+      "changes": {},
+      "add": [
+        "corn-starch"
+      ],
+      "remove": [
+        "Wheat flour"
+      ],
+      "flagged": [],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "u6",
+    "language": "en",
+    "situation": "subIngredient",
+    "text": "Subject: Chocolatey oat bar, coating supplier\n\nHello,\n\nOur new supplier makes the coating of the Chocolatey oat bar without soy lecithin, so soy lecithin comes out of the recipe. We will also sprinkle almonds on top of the bar.\n\nThe nutrition values are not affected.\n\nBest,\nSnacks team",
+    "answer": {
+      "isNotice": true,
+      "product": "bar-01",
+      "changes": {},
+      "add": [
+        "almonds"
+      ],
+      "remove": [],
+      "flagged": [
+        "remove"
+      ],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "u7",
+    "language": "en",
+    "situation": "otherBasis",
+    "text": "Subject: Peanut caramel bar - less sugar\n\nHi,\n\nGood news from the pilot plant. Each Peanut caramel bar now has 12 g of sugars instead of 14 g, with the same taste score.\n\nCan you tell me what this means for the wrapper?\n\nThanks,\nR&D",
+    "answer": {
+      "isNotice": true,
+      "product": "bar-03",
+      "changes": {},
+      "add": [],
+      "remove": [],
+      "flagged": [
+        "sugars"
+      ],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "u8",
+    "language": "en",
+    "situation": "difference",
+    "text": "Subject: Honey corn crisps (FK-CEREAL-02)\n\nGood afternoon,\n\nThe reformulated Honey corn crisps are ready. We took out 3 g of sugars per serving and cut the sodium by 15 % per serving.\n\nPlease start the label review.\n\nKind regards,\nCereal development",
+    "answer": {
+      "isNotice": true,
+      "product": "cereal-02",
+      "changes": {},
+      "add": [],
+      "remove": [],
+      "flagged": [
+        "sugars",
+        "sodium"
+      ],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "u9",
+    "language": "en",
+    "situation": "wrongUnit",
+    "text": "Subject: Corn squares sodium\n\nHello,\n\nThe lab reports in grams, so here is what I have for the Corn squares: sodium goes from 0.1 g to 0.08 g per 30 g serving.\n\nThe ingredient list does not change.\n\nThanks,\nQuality",
+    "answer": {
+      "isNotice": true,
+      "product": "cereal-04",
+      "changes": {},
+      "add": [],
+      "remove": [],
+      "flagged": [
+        "sodium"
+      ],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "u10",
+    "language": "en",
+    "situation": "correction",
+    "text": "Subject: RE: Plain Greek yogurt - correction\n\nHi,\n\nSorry, there was a mistake in my message about the Plain Greek yogurt. I wrote that sodium would go from 50 mg to 35 mg per serving. The new sodium amount is 40 mg per serving.\n\nThe saturated fat was right: from 7 g to 6 g per serving.\n\nApologies,\nDairy development",
+    "answer": {
+      "isNotice": true,
+      "product": "yogurt-07",
+      "changes": {
+        "saturatedFatGrams": 6
+      },
+      "add": [],
+      "remove": [],
+      "flagged": [
+        "sodium"
+      ],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "u11",
+    "language": "fr",
+    "situation": "otherNumbers",
+    "text": "Objet : Yogourt au citron, moins de sucre\n\nBonjour,\n\nPour le Yogourt au citron, les sucres passent de 14 g à 12 g par portion de 115 g.\n\nPour information, le Yogourt aux pêches contient 13 g de sucres et ne change pas. Les 2 000 premiers pots seront livrés le 3 mai.\n\nBonne journée,\nProduits laitiers",
+    "answer": {
+      "isNotice": true,
+      "product": "yogurt-03",
+      "changes": {
+        "sugarsGrams": 12
+      },
+      "add": [],
+      "remove": [],
+      "flagged": [],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "u12",
+    "language": "en",
+    "situation": "twoProducts",
+    "text": "Subject: Less salt in two frozen meals\n\nHi team,\n\nWe are cutting the sodium in two products, per serving:\n\n- Beef lasagna: from 720 mg to 650 mg\n- Beef and vegetable stew: from 900 mg to 800 mg\n\nBoth start in the same week. Please update the labels.\n\nThanks,\nFrozen meals",
+    "answer": {
+      "isNotice": true,
+      "product": null,
+      "changes": {},
+      "add": [],
+      "remove": [],
+      "flagged": [
+        "product",
+        "sodium"
+      ],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "u13",
+    "language": "en",
+    "situation": "notSupported",
+    "text": "Subject: Cherry marzipan bar, more fibre\n\nHello,\n\nThe new Cherry marzipan bar has more fibre. Per 40 g serving, fibre goes from 2 g to 4 g and sodium from 45 mg to 35 mg. Saturated fat stays at 0.5 g.\n\nMarketing also wants to print \"Source of fibre\" on the front.\n\nRegards,\nSnacks team",
+    "answer": {
+      "isNotice": true,
+      "product": "bar-05",
+      "changes": {
+        "sodiumMilligrams": 35,
+        "unroundedSodiumMilligrams": 35
+      },
+      "add": [],
+      "remove": [],
+      "flagged": [],
+      "notHandled": [
+        "fibre goes from 2 g to 4 g",
+        "Source of fibre"
+      ]
+    }
+  },
+  {
+    "id": "u14",
+    "language": "fr",
+    "situation": "servingSize",
+    "text": "Objet : Flocons de blé entier, nouvelle portion\n\nBonjour,\n\nLa portion indiquée sur la boîte de Flocons de blé entier passe de 35 g à 30 g. Les sucres passent donc de 8 g à 7 g par portion.\n\nLa recette ne change pas.\n\nMerci,\nAffaires réglementaires",
+    "answer": {
+      "isNotice": true,
+      "product": "cereal-01",
+      "changes": {},
+      "add": [],
+      "remove": [],
+      "flagged": [
+        "sugars"
+      ],
+      "notHandled": [
+        "35 g à 30 g"
+      ]
+    }
+  },
+  {
+    "id": "u15",
+    "language": "en",
+    "situation": "cancelled",
+    "text": "Subject: French onion soup - no change after all\n\nHi everyone,\n\nThe new broth for the French onion soup did not pass the taste test, so the project is cancelled. The recipe stays as it is, and sodium stays at 860 mg per serving. Please ignore the draft with 700 mg.\n\nThanks for your help,\nR&D",
+    "answer": {
+      "isNotice": false,
+      "product": null,
+      "changes": {},
+      "add": [],
+      "remove": [],
+      "flagged": [],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "u16",
+    "language": "en",
+    "situation": "notNotice",
+    "text": "Subject: Lab supplies\n\nHi,\n\nCould you order 2 boxes of sodium test strips and a 500 g jar of reference salt? We also need labels for the sample cups, 40 mm wide. The last order took 9 days.\n\nThe delivery address is the same as before.\n\nThanks,\nQuality lab",
+    "answer": {
+      "isNotice": false,
+      "product": null,
+      "changes": {},
+      "add": [],
+      "remove": [],
+      "flagged": [],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "u17",
+    "language": "en",
+    "situation": "noProduct",
+    "text": "Subject: Marzipan bar update\n\nHello,\n\nThe marzipan bar gets a new syrup in June. Sugars go down from 14 g to 12 g per serving. Nothing else changes in the nutrition table.\n\nLet me know if you need the full recipe.\n\nBest,\nSnacks team",
+    "answer": {
+      "isNotice": true,
+      "product": null,
+      "changes": {
+        "sugarsGrams": 12
+      },
+      "add": [],
+      "remove": [],
+      "flagged": [
+        "product"
+      ],
+      "notHandled": []
+    }
+  },
+  {
+    "id": "u18",
+    "language": "en",
+    "situation": "noOldValue",
+    "text": "Subject: Date and seed bar - new proportions\n\nHi,\n\nIn the Date and seed bar we will use more rolled oats and fewer dates, as dates have become expensive. The recalculated sodium is 50 mg per serving.\n\nAll the ingredients stay the same.\n\nThanks,\nPurchasing and R&D",
+    "answer": {
+      "isNotice": true,
+      "product": "bar-04",
+      "changes": {
+        "sodiumMilligrams": 50,
+        "unroundedSodiumMilligrams": 50
+      },
+      "add": [],
+      "remove": [],
+      "flagged": [],
+      "notHandled": [
+        "more rolled oats and fewer dates"
+      ]
+    }
+  }
+]

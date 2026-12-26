@@ -29,7 +29,7 @@ csrf = (await call('POST', '/api/visitor')).csrfToken;
 console.log(`Reading the notice "${notice.title}".`);
 const form = await call('POST', '/api/notices', { text: notice.text });
 const items = [...form.values, ...form.add, ...form.remove];
-if (!form.isNotice || !form.product?.id || form.notHandled.length > 0 || items.some((i) => i.problem)) {
+if (!form.isNotice || !form.product?.id || items.some((i) => i.problem)) {
   console.log(JSON.stringify(form, null, 2));
   stop('The form has items that need a person, so this notice is not a good example. Nothing was saved.');
 }
@@ -39,6 +39,10 @@ console.log(`\n${form.product.name}`);
 for (const v of form.values) console.log(`  ${v.nutrient}: ${v.value} (before rounding: ${v.unrounded ?? '-'})  "${v.quote}"`);
 for (const i of form.add) console.log(`  Add ${i.english}  "${i.quote}"`);
 for (const i of form.remove) console.log(`  Remove ${i.english}  "${i.quote}"`);
+if (form.notHandled.length > 0) {
+  console.log('  Not checked here (the page shows these sentences too):');
+  for (const words of form.notHandled) console.log(`    "${words}"`);
+}
 if ((await ask('Is this right? Start the run? (y/n) ')) !== 'y') stop('Nothing was started.');
 
 let run = await call('POST', '/api/runs', {

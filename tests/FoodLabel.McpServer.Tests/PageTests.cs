@@ -1,5 +1,9 @@
 using System.Net;
+using System.Net.Http.Json;
 using System.Text.Json.Nodes;
+using FoodLabel.McpServer.Visitors;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace FoodLabel.McpServer.Tests;
 
@@ -27,6 +31,20 @@ public sealed class PageTests : BrowserTests
         Assert.All(ids, id => Assert.False(string.IsNullOrWhiteSpace((string?)names[id])));
         Assert.Equal("Recipe: Vegetable soup with rice", (string)names["soup-08-recipe"]!);
         Assert.DoesNotContain(names, n => ((string)n.Value!).StartsWith("Promotion")); // 有新的渠道时要加名称
+    }
+
+    /// <summary>跑 eval 时读本机文件夹，提不了建议。要在开始前就说明，不能花了 token 才失败。</summary>
+    [Fact]
+    public async Task With_products_from_a_folder_a_run_is_refused_before_it_starts()
+    {
+        using var server = Server.WithWebHostBuilder(b => b.UseSetting("Content:Folder", "data/products"));
+        var http = server.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri(Site) });
+        http.DefaultRequestHeaders.Add("Origin", Site);
+        http.DefaultRequestHeaders.Add(VisitorEndpoints.CsrfHeader, (string)(await JsonAsync(await http.PostAsync("/api/visitor", null)))["csrfToken"]!);
+        var body = new { product = "soup-08", changes = new { sodiumMilligrams = 380, unroundedSodiumMilligrams = 382 }, confirmed = true };
+        var answer = await JsonAsync(await http.PostAsJsonAsync("/api/runs", body), HttpStatusCode.ServiceUnavailable);
+        Assert.Contains("Content:Folder", (string)answer["problem"]!);
+        Assert.Empty(Server.Agent.Tasks);
     }
 
     [Fact]

@@ -38,8 +38,12 @@ public static class RunEndpoints
             decimal?[] amounts = [changes.SaturatedFatGrams, changes.TransFatGrams, changes.SugarsGrams, changes.SodiumMilligrams, changes.UnroundedSodiumMilligrams, changes.CalciumMilligrams];
             if (amounts.Any(a => a > MaxAmount)) return Invalid("An amount is too large.");
 
-            var product = (await store.GetCatalogAsync(http.RequestAborted)).Products.FirstOrDefault(p => p.Id == request.Product);
+            var catalog = await store.GetCatalogAsync(http.RequestAborted);
+            var product = catalog.Products.FirstOrDefault(p => p.Id == request.Product);
             if (product is null) return NotFound("This product does not exist.");
+            // 读本机文件夹时（只给 eval 用）提不了建议。先说明，免得花了 token 才失败。
+            if (!catalog.Entries.ContainsKey(product.Id))
+                return VisitorEndpoints.Problem("The server reads its products from a local folder (Content:Folder), so suggestions cannot be saved. Start it without that setting.", StatusCodes.Status503ServiceUnavailable);
             if (add.Count + remove.Count > 0)
             {
                 var (list, problem) = ingredients.Apply(product, add, remove);

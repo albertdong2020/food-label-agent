@@ -1,6 +1,7 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from './App';
+import { Recorded } from './Recorded';
 import type { NoticeForm, Proposal, Run } from './api';
 
 const catalog = {
@@ -180,6 +181,12 @@ it('explains a run that failed and can start it again', async () => {
   await userEvent.click(button('Run it again'));
   await screen.findByRole('heading', { name: '4. Review the suggestions' });
   expect(called('POST /api/runs')[0]!.body).toMatchObject({ add: ['whey'] });
+});
+
+it('shows in a recording what the agent did not check', () => {
+  render(<Recorded recording={{ recorded: '2026-12-26', notice: 'Notice', form: { ...form, notHandled: ['A new broth.'] }, run: waitingRun, details: [], proposals: [proposal('a')], entries: catalog.entries }} />);
+  expect(screen.getByText('A new broth.')).toBeTruthy();
+  expect(screen.queryByRole('button')).toBeNull(); // it can only be read
 });
 
 it('says that the session is over instead of getting stuck', async () => {

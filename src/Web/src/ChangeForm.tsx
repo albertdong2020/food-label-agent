@@ -70,13 +70,7 @@ export function ChangeForm({ change, catalog, busy, problem, onChange, onRun }: 
         <button type="button" className="text-button" disabled={busy || !product?.ingredients} onClick={() => addIngredient('remove')}>Take out an ingredient</button>
       </div>
 
-      {change.notHandled.length > 0 && (
-        <div className="item open">
-          <h3>Not checked here</h3>
-          <p className="note">The notice also says this. The agent cannot check it, so a person has to.</p>
-          <ul className="quotes">{change.notHandled.map((words) => <li key={words}>{words}</li>)}</ul>
-        </div>
-      )}
+      {change.notHandled.length > 0 && <NotHandled sentences={change.notHandled} />}
 
       <label className="confirm">
         <input type="checkbox" checked={change.confirmed} disabled={busy || notReady !== null} onChange={(e) => onChange({ ...change, confirmed: e.target.checked })} />
@@ -88,6 +82,17 @@ export function ChangeForm({ change, catalog, busy, problem, onChange, onRun }: 
       </div>
       {problem && <p role="alert" className="message">{problem}</p>}
     </form>
+  );
+}
+
+/** Some of these are only background, but the model may not decide that alone. */
+export function NotHandled({ sentences }: { sentences: string[] }) {
+  return (
+    <div className="item open">
+      <h3>Not checked here</h3>
+      <p className="note">The notice also says this. The agent does not check it, so please read it yourself.</p>
+      <ul className="quotes">{sentences.map((words) => <li key={words}>{words}</li>)}</ul>
+    </div>
   );
 }
 

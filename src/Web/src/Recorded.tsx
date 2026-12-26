@@ -1,5 +1,6 @@
 import type { RecordedRun } from './recording';
 import { nutrients } from './change';
+import { NotHandled } from './ChangeForm';
 import { Review } from './Review';
 import { Steps } from './Steps';
 
@@ -19,6 +20,7 @@ export function Recorded({ recording }: { recording: RecordedRun }) {
         {form.values.map((v) => (
           <div key={v.nutrient} className="item"><h3>{nutrients[v.nutrient].name}</h3><blockquote>{v.quote}</blockquote>{v.note && <p className="note">{v.note}</p>}</div>
         ))}
+        {form.notHandled.length > 0 && <NotHandled sentences={form.notHandled} />}
       </section>
       <Steps run={run} loadStep={async (index) => recording.details[index] ?? {}} />
       <Review run={run} proposals={recording.proposals} entries={recording.entries} />

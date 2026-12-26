@@ -18,5 +18,8 @@ __pycache__/
 .pytest_cache/
 # agent 的进度和结果，运行时产生
 agent/.data/
+# 页面：装好的包和做好的文件，可以重新生成
+node_modules/
+src/FoodLabel.McpServer/wwwroot/
 # 第 7a 步部署试验的结果，运行时产生
 probe/result.json

@@ -8,6 +8,7 @@ using FoodLabel.McpServer;
 using FoodLabel.McpServer.CompanyRules;
 using FoodLabel.McpServer.Limits;
 using FoodLabel.McpServer.Notices;
+using FoodLabel.McpServer.Pages;
 using FoodLabel.McpServer.Proposals;
 using FoodLabel.McpServer.Runs;
 using FoodLabel.McpServer.Tools;
@@ -141,9 +142,11 @@ if (site.Public)
         return Task.CompletedTask;
     });
 }
+app.UsePages();
 app.MapMcp("/mcp");
 // 下面都是给人用的，不是 MCP 工具，agent 在工具列表里看不到。
 app.MapVisitors();
+app.MapCatalog();
 if (!site.Public)
 {
     app.MapApprovals();

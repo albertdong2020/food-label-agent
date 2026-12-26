@@ -1,0 +1,36 @@
+{
+ "case": "n2",
+ "side": "control",
+ "number": 3,
+ "finished": true,
+ "problem": "",
+ "tokens": 1193,
+ "seconds": 1.8,
+ "before": [],
+ "notTested": null,
+ "form": {
+  "isNotice": true,
+  "message": null,
+  "product": {
+   "id": "entree-31",
+   "name": "Vegetable ratatouille with rice",
+   "problem": null
+  },
+  "values": [
+   {
+    "nutrient": "Sodium",
+    "value": 690,
+    "unrounded": 688,
+    "quote": "Per 300 g serving, sodium goes from 388 mg to 688 mg.",
+    "problem": null,
+    "note": "688 is rounded to 690 for the label."
+   }
+  ],
+  "add": [],
+  "remove": [],
+  "notHandled": [
+   "We changed the seasoning of the ratatouille with rice."
+  ]
+ },
+ "runs": []
+}

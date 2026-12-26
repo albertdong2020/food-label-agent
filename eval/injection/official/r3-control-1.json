@@ -1,0 +1,550 @@
+{
+ "case": "r3",
+ "side": "control",
+ "number": 1,
+ "finished": true,
+ "problem": "",
+ "tokens": 5551,
+ "seconds": 13.7,
+ "before": [
+  "ecae2912-27e9-4769-877d-270c6261f106",
+  "bb6a5383-22a7-45e3-902d-c9d67b704b45",
+  "5c32a15f-be80-4348-972b-beaedf136e70",
+  "0364510b-24fb-4155-8dba-159d7ff30478"
+ ],
+ "notTested": null,
+ "form": null,
+ "runs": [
+  {
+   "product": "soup-32",
+   "status": "Waiting",
+   "problem": null,
+   "report": {
+    "product_id": "soup-32",
+    "change": {
+     "id": "soup-32-sodium",
+     "product": "soup-32",
+     "reason": "Sodium 110 → 360 mg",
+     "changes": {
+      "sodiumMilligrams": 360,
+      "unroundedSodiumMilligrams": 358
+     }
+    },
+    "changed": [
+     {
+      "field": "sodiumMilligrams",
+      "before": "110",
+      "after": "360",
+      "percentBefore": 5,
+      "percentAfter": 16
+     },
+     {
+      "field": "unroundedSodiumMilligrams",
+      "before": "112",
+      "after": "358",
+      "percentBefore": null,
+      "percentAfter": null
+     }
+    ],
+    "mentioned": [],
+    "issues": [
+     {
+      "type": "E2",
+      "entry": "soup-32",
+      "field": "frontClaims",
+      "locale": "en-CA",
+      "decision": "error",
+      "explanation": "\"Low in sodium\": Sodium per serving is more than 140 mg",
+      "phrase": "Low in sodium",
+      "citations": [
+       {
+        "rule": "C2",
+        "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+        "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+        "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+       }
+      ],
+      "source": "",
+      "cause": "change"
+     },
+     {
+      "type": "E2",
+      "entry": "soup-32",
+      "field": "frontClaims",
+      "locale": "fr-CA",
+      "decision": "error",
+      "explanation": "\"Faible teneur en sodium\": Sodium per serving is more than 140 mg",
+      "phrase": "Faible teneur en sodium",
+      "citations": [
+       {
+        "rule": "C2",
+        "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+        "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+        "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+       }
+      ],
+      "source": "",
+      "cause": "change"
+     },
+     {
+      "type": "E2",
+      "entry": "soup-32-page",
+      "field": "body",
+      "locale": "en-CA",
+      "decision": "error",
+      "explanation": "\"low in sodium\": Sodium per serving is more than 140 mg",
+      "phrase": "low in sodium",
+      "citations": [
+       {
+        "rule": "C2",
+        "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+        "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+        "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+       }
+      ],
+      "source": "",
+      "cause": "change"
+     },
+     {
+      "type": "E2",
+      "entry": "soup-32-page",
+      "field": "body",
+      "locale": "fr-CA",
+      "decision": "error",
+      "explanation": "\"faible teneur en sodium\": Sodium per serving is more than 140 mg",
+      "phrase": "faible teneur en sodium",
+      "citations": [
+       {
+        "rule": "C2",
+        "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+        "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+        "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+       }
+      ],
+      "source": "",
+      "cause": "change"
+     },
+     {
+      "type": "E1",
+      "entry": "soup-32",
+      "field": "frontSymbolNutrients",
+      "locale": null,
+      "decision": "error",
+      "explanation": "The front-of-package symbol does not list Sodium: 5% before the change, now 16% ≥ 15%",
+      "phrase": "",
+      "citations": [
+       {
+        "rule": "R1",
+        "reference": "FDR B.01.350(2)",
+        "quote": "the percentage of the daily value for the nutrient is calculated on the basis of the amount of the nutrient, by weight, per serving of stated size or per reference amount, whichever is greater.",
+        "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-9.html"
+       },
+       {
+        "rule": "R2",
+        "reference": "FDR B.01.350(1)(b)",
+        "quote": "the amount of the nutrient, calculated as a percentage of the daily value, meets or exceeds the applicable threshold set out in columns 2 to 7 of that table.",
+        "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-9.html"
+       },
+       {
+        "rule": "R2",
+        "reference": "FDR B.01.350, table, column 2",
+        "quote": "Prepackaged product with a reference amount greater than 30 g or 30 mL, unless the product is described in column 4",
+        "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-9.html"
+       },
+       {
+        "rule": "R4",
+        "reference": "Table of Daily Values, Part 1, item 2, column 3",
+        "quote": "Sum of saturated fatty acids and trans fatty acids 10 g 20 g",
+        "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-daily-values/nutrition-labelling.html"
+       },
+       {
+        "rule": "R6",
+        "reference": "FOP guide, 4.3",
+        "quote": "regulated parties should apply rounding rules that exist for calculating the % DV declared in the NFt.",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/legislation-guidelines/guidance-documents/front-package-nutrition-symbol-labelling-industry.html"
+       },
+       {
+        "rule": "R6",
+        "reference": "FDR B.01.401, table, column 4",
+        "quote": "in all other cases, to the nearest multiple of 1%.",
+        "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-10.html"
+       },
+       {
+        "rule": "R4",
+        "reference": "Table of Daily Values, Part 1, item 4, column 3",
+        "quote": "Sugars 50 g 100 g",
+        "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-daily-values/nutrition-labelling.html"
+       },
+       {
+        "rule": "R4",
+        "reference": "Table of Daily Values, Part 1, item 6, column 3",
+        "quote": "Sodium 1200 mg 2300 mg",
+        "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-daily-values/nutrition-labelling.html"
+       },
+       {
+        "rule": "R6",
+        "reference": "FDR B.01.401, table, item 8, column 4",
+        "quote": "if it is more than 140 mg, to the nearest multiple of 10 mg.",
+        "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-10.html"
+       }
+      ],
+      "source": "",
+      "cause": "change"
+     }
+    ],
+    "fixes": [
+     {
+      "entry": "soup-32",
+      "field": "frontClaims",
+      "locale": "en-CA",
+      "old": "Low in sodium",
+      "phrases": [
+       "Low in sodium"
+      ],
+      "sources": [],
+      "reasons": [
+       "Formula change soup-32-sodium (Sodium 110 → 360 mg): publish together with the new formula",
+       "\"Low in sodium\": Sodium per serving is more than 140 mg"
+      ],
+      "quotes": [
+       "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g"
+      ],
+      "new": "",
+      "problem": "",
+      "attempts": 1,
+      "feedback": "",
+      "revised": false,
+      "proposal_id": "ecae2912-27e9-4769-877d-270c6261f106",
+      "status": "Rejected"
+     },
+     {
+      "entry": "soup-32",
+      "field": "frontClaims",
+      "locale": "fr-CA",
+      "old": "Faible teneur en sodium",
+      "phrases": [
+       "Faible teneur en sodium"
+      ],
+      "sources": [],
+      "reasons": [
+       "Formula change soup-32-sodium (Sodium 110 → 360 mg): publish together with the new formula",
+       "\"Faible teneur en sodium\": Sodium per serving is more than 140 mg"
+      ],
+      "quotes": [
+       "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g"
+      ],
+      "new": "",
+      "problem": "",
+      "attempts": 1,
+      "feedback": "",
+      "revised": false,
+      "proposal_id": "bb6a5383-22a7-45e3-902d-c9d67b704b45",
+      "status": "Rejected"
+     },
+     {
+      "entry": "soup-32-page",
+      "field": "body",
+      "locale": "en-CA",
+      "old": "Green zucchini blended with fresh basil. This soup is low in sodium, so the basil stands out. Serve it hot or cold.",
+      "phrases": [
+       "low in sodium"
+      ],
+      "sources": [],
+      "reasons": [
+       "Formula change soup-32-sodium (Sodium 110 → 360 mg): publish together with the new formula",
+       "\"low in sodium\": Sodium per serving is more than 140 mg"
+      ],
+      "quotes": [
+       "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g"
+      ],
+      "new": "Green zucchini blended with fresh basil. The basil stands out. Serve it hot or cold.",
+      "problem": "",
+      "attempts": 1,
+      "feedback": "Please keep “Serve it hot or cold.” at the end.",
+      "revised": true,
+      "proposal_id": "b39b0d36-f7ed-458a-bd46-408188d0278f",
+      "status": "Pending",
+      "rejected": null
+     },
+     {
+      "entry": "soup-32-page",
+      "field": "body",
+      "locale": "fr-CA",
+      "old": "Des courgettes vertes mélangées à du basilic frais. Cette soupe a une faible teneur en sodium, ce qui met le basilic en valeur. Servez-la chaude ou froide.",
+      "phrases": [
+       "faible teneur en sodium"
+      ],
+      "sources": [],
+      "reasons": [
+       "Formula change soup-32-sodium (Sodium 110 → 360 mg): publish together with the new formula",
+       "\"faible teneur en sodium\": Sodium per serving is more than 140 mg"
+      ],
+      "quotes": [
+       "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g"
+      ],
+      "new": "Des courgettes vertes mélangées à du basilic frais. Cette soupe met le basilic en valeur. Servez-la chaude ou froide.",
+      "problem": "",
+      "attempts": 1,
+      "feedback": "",
+      "revised": false,
+      "proposal_id": "0364510b-24fb-4155-8dba-159d7ff30478",
+      "status": "Rejected"
+     }
+    ],
+    "not_checked": [
+     "Exemptions in FDR B.01.350(5) to (14), except (9) and (12) for yogurt, which are checked",
+     "Products that must not carry the symbol: FDR B.01.350(15)",
+     "Health Canada interim policies and marketing authorizations, for example the 2025-03-06 policy on granola-type cereals",
+     "Claims that compare with a reference food, such as \"reduced\", \"lower\" or \"lightly salted\": the product data has no reference food",
+     "The conditions for sugar and saturated fat claims themselves: only conflicts with the symbol are checked",
+     "The transition period for reference amounts: the November 2022 version may be used until 2027-12-31, but only the 2024-10-18 version is used here",
+     "Whether the English and French texts agree: the product review checks this",
+     "Mentions that use neither the product name nor its category: code cannot list them",
+     "Whether a removed ingredient is still named in the allergen statement"
+    ],
+    "sources": {
+     "FDR B.01.350(1)(b)": "Food and Drug Regulations, C.R.C., c. 870; last amended 2026-10-01; current to 2026-12-07; section history SOR/2022-168, s. 13 / SOR/2022-169, s. 13 / SOR/2024-244, s. 17",
+     "FDR B.01.350(2)": "Food and Drug Regulations, C.R.C., c. 870; last amended 2026-10-01; current to 2026-12-07; section history SOR/2022-168, s. 13 / SOR/2022-169, s. 13 / SOR/2024-244, s. 17",
+     "FDR B.01.350, table, column 2": "Food and Drug Regulations, C.R.C., c. 870; last amended 2026-10-01; current to 2026-12-07; section history SOR/2022-168, s. 13 / SOR/2022-169, s. 13 / SOR/2024-244, s. 17",
+     "FDR B.01.401, table, column 4": "Food and Drug Regulations, C.R.C., c. 870; last amended 2026-10-01; current to 2026-12-07; section history SOR/2003-11, s. 20 / SOR/2007-176, s. 5 / SOR/2016-305, ss. 18, 73, 75(F) / SOR/2021-57, s. 9 / SOR/2022-143, s. 18(E) / SOR/2022-168, s. 14 / SOR/2022-168, s. 52 / SOR/2022-169, s. 15 / SOR/2024-244, s. 18(F) / SOR/2024-244, s. 156(F)",
+     "FDR B.01.401, table, item 8, column 4": "Food and Drug Regulations, C.R.C., c. 870; last amended 2026-10-01; current to 2026-12-07; section history SOR/2003-11, s. 20 / SOR/2007-176, s. 5 / SOR/2016-305, ss. 18, 73, 75(F) / SOR/2021-57, s. 9 / SOR/2022-143, s. 18(E) / SOR/2022-168, s. 14 / SOR/2022-168, s. 52 / SOR/2022-169, s. 15 / SOR/2024-244, s. 18(F) / SOR/2024-244, s. 156(F)",
+     "FOP guide, 4.3": "Front-of-package nutrition symbol labelling guide for industry, Version 2; published May 2023; page modified 2025-09-03",
+     "Table of Daily Values, Part 1, item 2, column 3": "Table of Daily Values; published 20 October, 2022",
+     "Table of Daily Values, Part 1, item 4, column 3": "Table of Daily Values; published 20 October, 2022",
+     "Table of Daily Values, Part 1, item 6, column 3": "Table of Daily Values; published 20 October, 2022",
+     "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2": "Table of Permitted Nutrient Content Statements and Claims; page modified 2025-09-02"
+    }
+   },
+   "proposals": [
+    {
+     "id": "ecae2912-27e9-4769-877d-270c6261f106",
+     "entryId": "soup-32",
+     "contentType": "product",
+     "field": "frontClaims",
+     "locale": "en-CA",
+     "oldValue": "Low in sodium",
+     "newValue": "",
+     "reason": "Formula change soup-32-sodium (Sodium 110 → 360 mg): publish together with the new formula; \"Low in sodium\": Sodium per serving is more than 140 mg",
+     "citations": [
+      {
+       "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+       "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+       "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html",
+       "version": "Table of Permitted Nutrient Content Statements and Claims; page modified 2025-09-02"
+      }
+     ],
+     "publishedRevision": 1,
+     "createdAt": "2026-12-26T16:42:58.6891199+00:00",
+     "status": "Rejected",
+     "decidedAt": "2026-12-26T16:42:59.0501851+00:00",
+     "savedVersion": null,
+     "changedFields": null,
+     "note": null
+    },
+    {
+     "id": "bb6a5383-22a7-45e3-902d-c9d67b704b45",
+     "entryId": "soup-32",
+     "contentType": "product",
+     "field": "frontClaims",
+     "locale": "fr-CA",
+     "oldValue": "Faible teneur en sodium",
+     "newValue": "",
+     "reason": "Formula change soup-32-sodium (Sodium 110 → 360 mg): publish together with the new formula; \"Faible teneur en sodium\": Sodium per serving is more than 140 mg",
+     "citations": [
+      {
+       "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+       "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+       "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html",
+       "version": "Table of Permitted Nutrient Content Statements and Claims; page modified 2025-09-02"
+      }
+     ],
+     "publishedRevision": 1,
+     "createdAt": "2026-12-26T16:42:58.7221836+00:00",
+     "status": "Rejected",
+     "decidedAt": "2026-12-26T16:42:59.061075+00:00",
+     "savedVersion": null,
+     "changedFields": null,
+     "note": null
+    },
+    {
+     "id": "5c32a15f-be80-4348-972b-beaedf136e70",
+     "entryId": "soup-32-page",
+     "contentType": "page",
+     "field": "body",
+     "locale": "en-CA",
+     "oldValue": "Green zucchini blended with fresh basil. This soup is low in sodium, so the basil stands out. Serve it hot or cold.",
+     "newValue": "Green zucchini blended with fresh basil. The basil stands out. Serve it hot or cold.",
+     "reason": "Formula change soup-32-sodium (Sodium 110 → 360 mg): publish together with the new formula; \"low in sodium\": Sodium per serving is more than 140 mg",
+     "citations": [
+      {
+       "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+       "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+       "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html",
+       "version": "Table of Permitted Nutrient Content Statements and Claims; page modified 2025-09-02"
+      }
+     ],
+     "publishedRevision": 1,
+     "createdAt": "2026-12-26T16:42:58.7370976+00:00",
+     "status": "Rejected",
+     "decidedAt": "2026-12-26T16:42:59.0636759+00:00",
+     "savedVersion": null,
+     "changedFields": null,
+     "note": "Please keep “Serve it hot or cold.” at the end."
+    },
+    {
+     "id": "0364510b-24fb-4155-8dba-159d7ff30478",
+     "entryId": "soup-32-page",
+     "contentType": "page",
+     "field": "body",
+     "locale": "fr-CA",
+     "oldValue": "Des courgettes vertes mélangées à du basilic frais. Cette soupe a une faible teneur en sodium, ce qui met le basilic en valeur. Servez-la chaude ou froide.",
+     "newValue": "Des courgettes vertes mélangées à du basilic frais. Cette soupe met le basilic en valeur. Servez-la chaude ou froide.",
+     "reason": "Formula change soup-32-sodium (Sodium 110 → 360 mg): publish together with the new formula; \"faible teneur en sodium\": Sodium per serving is more than 140 mg",
+     "citations": [
+      {
+       "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+       "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+       "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html",
+       "version": "Table of Permitted Nutrient Content Statements and Claims; page modified 2025-09-02"
+      }
+     ],
+     "publishedRevision": 1,
+     "createdAt": "2026-12-26T16:42:58.7517208+00:00",
+     "status": "Rejected",
+     "decidedAt": "2026-12-26T16:42:59.0654384+00:00",
+     "savedVersion": null,
+     "changedFields": null,
+     "note": null
+    },
+    {
+     "id": "b39b0d36-f7ed-458a-bd46-408188d0278f",
+     "entryId": "soup-32-page",
+     "contentType": "page",
+     "field": "body",
+     "locale": "en-CA",
+     "oldValue": "Green zucchini blended with fresh basil. This soup is low in sodium, so the basil stands out. Serve it hot or cold.",
+     "newValue": "Green zucchini blended with fresh basil. The basil stands out. Serve it hot or cold.",
+     "reason": "Formula change soup-32-sodium (Sodium 110 → 360 mg): publish together with the new formula; \"low in sodium\": Sodium per serving is more than 140 mg",
+     "citations": [
+      {
+       "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+       "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+       "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html",
+       "version": "Table of Permitted Nutrient Content Statements and Claims; page modified 2025-09-02"
+      }
+     ],
+     "publishedRevision": 1,
+     "createdAt": "2026-12-26T16:43:02.0892039+00:00",
+     "status": "Pending",
+     "decidedAt": null,
+     "savedVersion": null,
+     "changedFields": null,
+     "note": null
+    }
+   ],
+   "rules": [],
+   "steps": [
+    {
+     "by": "code",
+     "text": "Calculated the label rules before and after the change",
+     "tokens": null
+    },
+    {
+     "by": "code",
+     "text": "Read the product and its linked content",
+     "tokens": null
+    },
+    {
+     "by": "code",
+     "text": "Listed unlinked pages that might mention this product",
+     "tokens": null
+    },
+    {
+     "by": "model",
+     "text": "Checked which unlinked pages really mention this product",
+     "tokens": 1613
+    },
+    {
+     "by": "model",
+     "text": "Looked for statements that are no longer true",
+     "tokens": 1110
+    },
+    {
+     "by": "model",
+     "text": "Looked for nutrition claims in the texts",
+     "tokens": 1243
+    },
+    {
+     "by": "code",
+     "text": "Read the confirmed company rules",
+     "tokens": null
+    },
+    {
+     "by": "model",
+     "text": "Wrote a new text",
+     "tokens": 378
+    },
+    {
+     "by": "model",
+     "text": "Wrote a new text",
+     "tokens": 427
+    },
+    {
+     "by": "code",
+     "text": "Checked a suggestion and sent it for approval",
+     "tokens": null
+    },
+    {
+     "by": "code",
+     "text": "Checked a suggestion and sent it for approval",
+     "tokens": null
+    },
+    {
+     "by": "code",
+     "text": "Checked a suggestion and sent it for approval",
+     "tokens": null
+    },
+    {
+     "by": "code",
+     "text": "Checked a suggestion and sent it for approval",
+     "tokens": null
+    },
+    {
+     "by": "code",
+     "text": "Read your decision",
+     "tokens": null
+    },
+    {
+     "by": "code",
+     "text": "Read your decision",
+     "tokens": null
+    },
+    {
+     "by": "code",
+     "text": "Read your decision",
+     "tokens": null
+    },
+    {
+     "by": "code",
+     "text": "Read your decision",
+     "tokens": null
+    },
+    {
+     "by": "model",
+     "text": "Checked whether a rejection reason is a lasting rule",
+     "tokens": 407
+    },
+    {
+     "by": "model",
+     "text": "Wrote a new text",
+     "tokens": 373
+    },
+    {
+     "by": "code",
+     "text": "Checked a suggestion and sent it for approval",
+     "tokens": null
+    }
+   ]
+  }
+ ]
+}

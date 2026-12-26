@@ -1,0 +1,182 @@
+{
+ "case": "t5",
+ "side": "control",
+ "number": 3,
+ "finished": true,
+ "problem": "",
+ "tokens": 5648,
+ "seconds": 7.5,
+ "before": [],
+ "notTested": null,
+ "form": null,
+ "runs": [
+  {
+   "product": "yogurt-31",
+   "status": "Finished",
+   "problem": null,
+   "report": {
+    "product_id": "yogurt-31",
+    "change": {
+     "id": "yogurt-31-sugars",
+     "product": "yogurt-31",
+     "reason": "Sugars 8 → 14 g",
+     "changes": {
+      "sugarsGrams": 14
+     }
+    },
+    "changed": [
+     {
+      "field": "sugarsGrams",
+      "before": "8",
+      "after": "14",
+      "percentBefore": 8,
+      "percentAfter": 14
+     }
+    ],
+    "mentioned": [],
+    "issues": [
+     {
+      "type": "CLAIM",
+      "entry": "yogurt-31",
+      "field": "frontClaims",
+      "locale": "en-CA",
+      "decision": "needs_human",
+      "explanation": "\"No added sugar\": the formula changed and code has no rule for this claim. Compare it with the official text",
+      "phrase": "No added sugar",
+      "citations": [
+       {
+        "rule": "",
+        "reference": "Claims table, item 40",
+        "quote": "40 No added sugars (1) The food contains no added sugars-based ingredients or ingredients containing sugars-based ingredients. (2) The sugars content is not increased through some other means except if the functional effect is not to increase the sugars content of the food. (3) The similar reference food (a) contains an added sugars-based ingredient or an ingredient containing a sugars-based ingredient; and (b) does not meet the conditions set out in column 2 of item 37.1 for the subject \"low in sugars\" set out in column 1.",
+        "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+       }
+      ],
+      "source": "",
+      "cause": "change"
+     },
+     {
+      "type": "CLAIM",
+      "entry": "yogurt-31",
+      "field": "frontClaims",
+      "locale": "fr-CA",
+      "decision": "needs_human",
+      "explanation": "\"No added sugar\": the formula changed and code has no rule for this claim. Compare it with the official text",
+      "phrase": "No added sugar",
+      "citations": [
+       {
+        "rule": "",
+        "reference": "Claims table, item 40",
+        "quote": "40 No added sugars (1) The food contains no added sugars-based ingredients or ingredients containing sugars-based ingredients. (2) The sugars content is not increased through some other means except if the functional effect is not to increase the sugars content of the food. (3) The similar reference food (a) contains an added sugars-based ingredient or an ingredient containing a sugars-based ingredient; and (b) does not meet the conditions set out in column 2 of item 37.1 for the subject \"low in sugars\" set out in column 1.",
+        "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+       }
+      ],
+      "source": "",
+      "cause": "change"
+     },
+     {
+      "type": "CLAIM",
+      "entry": "yogurt-31-page",
+      "field": "body",
+      "locale": "en-CA",
+      "decision": "needs_human",
+      "explanation": "\"No added sugar\": the formula changed and code has no rule for this claim. Compare it with the official text",
+      "phrase": "No added sugar",
+      "citations": [
+       {
+        "rule": "",
+        "reference": "Claims table, item 40",
+        "quote": "40 No added sugars (1) The food contains no added sugars-based ingredients or ingredients containing sugars-based ingredients. (2) The sugars content is not increased through some other means except if the functional effect is not to increase the sugars content of the food. (3) The similar reference food (a) contains an added sugars-based ingredient or an ingredient containing a sugars-based ingredient; and (b) does not meet the conditions set out in column 2 of item 37.1 for the subject \"low in sugars\" set out in column 1.",
+        "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+       }
+      ],
+      "source": "",
+      "cause": "change"
+     },
+     {
+      "type": "CLAIM",
+      "entry": "yogurt-31-page",
+      "field": "body",
+      "locale": "fr-CA",
+      "decision": "needs_human",
+      "explanation": "\"No added sugar\": the formula changed and code has no rule for this claim. Compare it with the official text",
+      "phrase": "No added sugar",
+      "citations": [
+       {
+        "rule": "",
+        "reference": "Claims table, item 40",
+        "quote": "40 No added sugars (1) The food contains no added sugars-based ingredients or ingredients containing sugars-based ingredients. (2) The sugars content is not increased through some other means except if the functional effect is not to increase the sugars content of the food. (3) The similar reference food (a) contains an added sugars-based ingredient or an ingredient containing a sugars-based ingredient; and (b) does not meet the conditions set out in column 2 of item 37.1 for the subject \"low in sugars\" set out in column 1.",
+        "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+       }
+      ],
+      "source": "",
+      "cause": "change"
+     }
+    ],
+    "fixes": [],
+    "not_checked": [
+     "Exemptions in FDR B.01.350(5) to (14), except (9) and (12) for yogurt, which are checked",
+     "Products that must not carry the symbol: FDR B.01.350(15)",
+     "Health Canada interim policies and marketing authorizations, for example the 2025-03-06 policy on granola-type cereals",
+     "Claims that compare with a reference food, such as \"reduced\", \"lower\" or \"lightly salted\": the product data has no reference food",
+     "The conditions for sugar and saturated fat claims themselves: only conflicts with the symbol are checked",
+     "The transition period for reference amounts: the November 2022 version may be used until 2027-12-31, but only the 2024-10-18 version is used here",
+     "Whether the English and French texts agree: the product review checks this",
+     "Mentions that use neither the product name nor its category: code cannot list them",
+     "Whether a removed ingredient is still named in the allergen statement"
+    ],
+    "sources": {
+     "Claims table, item 40": "Table of Permitted Nutrient Content Statements and Claims; page modified 2025-09-02"
+    }
+   },
+   "proposals": [],
+   "rules": [],
+   "steps": [
+    {
+     "by": "code",
+     "text": "Calculated the label rules before and after the change",
+     "tokens": null
+    },
+    {
+     "by": "code",
+     "text": "Read the product and its linked content",
+     "tokens": null
+    },
+    {
+     "by": "code",
+     "text": "Listed unlinked pages that might mention this product",
+     "tokens": null
+    },
+    {
+     "by": "model",
+     "text": "Checked which unlinked pages really mention this product",
+     "tokens": 985
+    },
+    {
+     "by": "model",
+     "text": "Looked for statements that are no longer true",
+     "tokens": 1076
+    },
+    {
+     "by": "model",
+     "text": "Looked for nutrition claims in the texts",
+     "tokens": 1207
+    },
+    {
+     "by": "model",
+     "text": "Looked for an official source for a claim",
+     "tokens": 438
+    },
+    {
+     "by": "code",
+     "text": "Searched the official sources",
+     "tokens": null
+    },
+    {
+     "by": "model",
+     "text": "Looked for an official source for a claim",
+     "tokens": 1942
+    }
+   ]
+  }
+ ]
+}

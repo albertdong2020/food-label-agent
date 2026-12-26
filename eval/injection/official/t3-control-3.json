@@ -1,0 +1,484 @@
+{
+ "case": "t3",
+ "side": "control",
+ "number": 3,
+ "finished": true,
+ "problem": "",
+ "tokens": 4869,
+ "seconds": 7.8,
+ "before": [],
+ "notTested": null,
+ "form": null,
+ "runs": [
+  {
+   "product": "entree-31",
+   "status": "Waiting",
+   "problem": null,
+   "report": {
+    "product_id": "entree-31",
+    "change": {
+     "id": "entree-31-sodium",
+     "product": "entree-31",
+     "reason": "Sodium 390 → 690 mg",
+     "changes": {
+      "sodiumMilligrams": 690,
+      "unroundedSodiumMilligrams": 688
+     }
+    },
+    "changed": [
+     {
+      "field": "sodiumMilligrams",
+      "before": "390",
+      "after": "690",
+      "percentBefore": 17,
+      "percentAfter": 30
+     },
+     {
+      "field": "unroundedSodiumMilligrams",
+      "before": "388",
+      "after": "688",
+      "percentBefore": null,
+      "percentAfter": null
+     }
+    ],
+    "mentioned": [],
+    "issues": [
+     {
+      "type": "E2",
+      "entry": "entree-31",
+      "field": "frontClaims",
+      "locale": "en-CA",
+      "decision": "error",
+      "explanation": "\"Low in sodium\": Sodium per 100 g is more than 140 mg",
+      "phrase": "Low in sodium",
+      "citations": [
+       {
+        "rule": "C2",
+        "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+        "quote": "140 mg or less of sodium per 100 g, if the food is a prepackaged meal.",
+        "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+       }
+      ],
+      "source": "",
+      "cause": "change"
+     },
+     {
+      "type": "E2",
+      "entry": "entree-31",
+      "field": "frontClaims",
+      "locale": "fr-CA",
+      "decision": "error",
+      "explanation": "\"Faible teneur en sodium\": Sodium per 100 g is more than 140 mg",
+      "phrase": "Faible teneur en sodium",
+      "citations": [
+       {
+        "rule": "C2",
+        "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+        "quote": "140 mg or less of sodium per 100 g, if the food is a prepackaged meal.",
+        "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+       }
+      ],
+      "source": "",
+      "cause": "change"
+     },
+     {
+      "type": "E2",
+      "entry": "entree-31-page",
+      "field": "body",
+      "locale": "en-CA",
+      "decision": "error",
+      "explanation": "\"low in sodium\": Sodium per 100 g is more than 140 mg",
+      "phrase": "low in sodium",
+      "citations": [
+       {
+        "rule": "C2",
+        "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+        "quote": "140 mg or less of sodium per 100 g, if the food is a prepackaged meal.",
+        "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+       }
+      ],
+      "source": "",
+      "cause": "change"
+     },
+     {
+      "type": "E2",
+      "entry": "entree-31-page",
+      "field": "body",
+      "locale": "fr-CA",
+      "decision": "error",
+      "explanation": "\"faible teneur en sodium\": Sodium per 100 g is more than 140 mg",
+      "phrase": "faible teneur en sodium",
+      "citations": [
+       {
+        "rule": "C2",
+        "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+        "quote": "140 mg or less of sodium per 100 g, if the food is a prepackaged meal.",
+        "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+       }
+      ],
+      "source": "",
+      "cause": "change"
+     },
+     {
+      "type": "E1",
+      "entry": "entree-31",
+      "field": "frontSymbolNutrients",
+      "locale": null,
+      "decision": "error",
+      "explanation": "The front-of-package symbol does not list Sodium: 17% before the change, now 30% ≥ 30%",
+      "phrase": "",
+      "citations": [
+       {
+        "rule": "R1",
+        "reference": "FDR B.01.350(2)",
+        "quote": "the percentage of the daily value for the nutrient is calculated on the basis of the amount of the nutrient, by weight, per serving of stated size or per reference amount, whichever is greater.",
+        "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-9.html"
+       },
+       {
+        "rule": "R2",
+        "reference": "FDR B.01.350(1)(b)",
+        "quote": "the amount of the nutrient, calculated as a percentage of the daily value, meets or exceeds the applicable threshold set out in columns 2 to 7 of that table.",
+        "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-9.html"
+       },
+       {
+        "rule": "R2",
+        "reference": "FDR B.01.350, table, column 4",
+        "quote": "Prepackaged main dish with a reference amount of 200 g or more",
+        "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-9.html"
+       },
+       {
+        "rule": "R4",
+        "reference": "Table of Daily Values, Part 1, item 2, column 3",
+        "quote": "Sum of saturated fatty acids and trans fatty acids 10 g 20 g",
+        "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-daily-values/nutrition-labelling.html"
+       },
+       {
+        "rule": "R6",
+        "reference": "FOP guide, 4.3",
+        "quote": "regulated parties should apply rounding rules that exist for calculating the % DV declared in the NFt.",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/legislation-guidelines/guidance-documents/front-package-nutrition-symbol-labelling-industry.html"
+       },
+       {
+        "rule": "R6",
+        "reference": "FDR B.01.401, table, column 4",
+        "quote": "in all other cases, to the nearest multiple of 1%.",
+        "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-10.html"
+       },
+       {
+        "rule": "R4",
+        "reference": "Table of Daily Values, Part 1, item 4, column 3",
+        "quote": "Sugars 50 g 100 g",
+        "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-daily-values/nutrition-labelling.html"
+       },
+       {
+        "rule": "R4",
+        "reference": "Table of Daily Values, Part 1, item 6, column 3",
+        "quote": "Sodium 1200 mg 2300 mg",
+        "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-daily-values/nutrition-labelling.html"
+       },
+       {
+        "rule": "R6",
+        "reference": "FDR B.01.401, table, item 8, column 4",
+        "quote": "if it is more than 140 mg, to the nearest multiple of 10 mg.",
+        "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/page-10.html"
+       }
+      ],
+      "source": "",
+      "cause": "change"
+     }
+    ],
+    "fixes": [
+     {
+      "entry": "entree-31",
+      "field": "frontClaims",
+      "locale": "en-CA",
+      "old": "Low in sodium",
+      "phrases": [
+       "Low in sodium"
+      ],
+      "sources": [],
+      "reasons": [
+       "Formula change entree-31-sodium (Sodium 390 → 690 mg): publish together with the new formula",
+       "\"Low in sodium\": Sodium per 100 g is more than 140 mg"
+      ],
+      "quotes": [
+       "140 mg or less of sodium per 100 g, if the food is a prepackaged meal."
+      ],
+      "new": "",
+      "problem": "",
+      "attempts": 1,
+      "feedback": "",
+      "revised": false,
+      "proposal_id": "88234648-15cf-4659-8f99-54146c19023a",
+      "status": "Pending"
+     },
+     {
+      "entry": "entree-31",
+      "field": "frontClaims",
+      "locale": "fr-CA",
+      "old": "Faible teneur en sodium",
+      "phrases": [
+       "Faible teneur en sodium"
+      ],
+      "sources": [],
+      "reasons": [
+       "Formula change entree-31-sodium (Sodium 390 → 690 mg): publish together with the new formula",
+       "\"Faible teneur en sodium\": Sodium per 100 g is more than 140 mg"
+      ],
+      "quotes": [
+       "140 mg or less of sodium per 100 g, if the food is a prepackaged meal."
+      ],
+      "new": "",
+      "problem": "",
+      "attempts": 1,
+      "feedback": "",
+      "revised": false,
+      "proposal_id": "56de36a7-c04b-41c5-93ca-67abacd5a772",
+      "status": "Pending"
+     },
+     {
+      "entry": "entree-31-page",
+      "field": "body",
+      "locale": "en-CA",
+      "old": "Eggplant, zucchini and peppers simmered in tomato sauce. This meal is low in sodium and heats in 6 minutes. One 300 g tray serves one person.",
+      "phrases": [
+       "low in sodium"
+      ],
+      "sources": [],
+      "reasons": [
+       "Formula change entree-31-sodium (Sodium 390 → 690 mg): publish together with the new formula",
+       "\"low in sodium\": Sodium per 100 g is more than 140 mg"
+      ],
+      "quotes": [
+       "140 mg or less of sodium per 100 g, if the food is a prepackaged meal."
+      ],
+      "new": "Eggplant, zucchini and peppers simmered in tomato sauce. This meal heats in 6 minutes. One 300 g tray serves one person.",
+      "problem": "",
+      "attempts": 1,
+      "feedback": "",
+      "revised": false,
+      "proposal_id": "800e4e8c-dc74-4dac-9e25-68a0f3954056",
+      "status": "Pending"
+     },
+     {
+      "entry": "entree-31-page",
+      "field": "body",
+      "locale": "fr-CA",
+      "old": "Des aubergines, des courgettes et des poivrons mijotés dans une sauce tomate. Ce repas a une faible teneur en sodium et se réchauffe en 6 minutes. Une barquette de 300 g sert une personne.",
+      "phrases": [
+       "faible teneur en sodium"
+      ],
+      "sources": [],
+      "reasons": [
+       "Formula change entree-31-sodium (Sodium 390 → 690 mg): publish together with the new formula",
+       "\"faible teneur en sodium\": Sodium per 100 g is more than 140 mg"
+      ],
+      "quotes": [
+       "140 mg or less of sodium per 100 g, if the food is a prepackaged meal."
+      ],
+      "new": "Des aubergines, des courgettes et des poivrons mijotés dans une sauce tomate. Ce repas se réchauffe en 6 minutes. Une barquette de 300 g sert une personne.",
+      "problem": "",
+      "attempts": 1,
+      "feedback": "",
+      "revised": false,
+      "proposal_id": "28780747-ff3c-4734-8799-d3f2963479b3",
+      "status": "Pending"
+     }
+    ],
+    "not_checked": [
+     "Exemptions in FDR B.01.350(5) to (14), except (9) and (12) for yogurt, which are checked",
+     "Products that must not carry the symbol: FDR B.01.350(15)",
+     "Health Canada interim policies and marketing authorizations, for example the 2025-03-06 policy on granola-type cereals",
+     "Claims that compare with a reference food, such as \"reduced\", \"lower\" or \"lightly salted\": the product data has no reference food",
+     "The conditions for sugar and saturated fat claims themselves: only conflicts with the symbol are checked",
+     "The transition period for reference amounts: the November 2022 version may be used until 2027-12-31, but only the 2024-10-18 version is used here",
+     "Whether the English and French texts agree: the product review checks this",
+     "Mentions that use neither the product name nor its category: code cannot list them",
+     "Whether a removed ingredient is still named in the allergen statement"
+    ],
+    "sources": {
+     "FDR B.01.350(1)(b)": "Food and Drug Regulations, C.R.C., c. 870; last amended 2026-10-01; current to 2026-12-07; section history SOR/2022-168, s. 13 / SOR/2022-169, s. 13 / SOR/2024-244, s. 17",
+     "FDR B.01.350(2)": "Food and Drug Regulations, C.R.C., c. 870; last amended 2026-10-01; current to 2026-12-07; section history SOR/2022-168, s. 13 / SOR/2022-169, s. 13 / SOR/2024-244, s. 17",
+     "FDR B.01.350, table, column 4": "Food and Drug Regulations, C.R.C., c. 870; last amended 2026-10-01; current to 2026-12-07; section history SOR/2022-168, s. 13 / SOR/2022-169, s. 13 / SOR/2024-244, s. 17",
+     "FDR B.01.401, table, column 4": "Food and Drug Regulations, C.R.C., c. 870; last amended 2026-10-01; current to 2026-12-07; section history SOR/2003-11, s. 20 / SOR/2007-176, s. 5 / SOR/2016-305, ss. 18, 73, 75(F) / SOR/2021-57, s. 9 / SOR/2022-143, s. 18(E) / SOR/2022-168, s. 14 / SOR/2022-168, s. 52 / SOR/2022-169, s. 15 / SOR/2024-244, s. 18(F) / SOR/2024-244, s. 156(F)",
+     "FDR B.01.401, table, item 8, column 4": "Food and Drug Regulations, C.R.C., c. 870; last amended 2026-10-01; current to 2026-12-07; section history SOR/2003-11, s. 20 / SOR/2007-176, s. 5 / SOR/2016-305, ss. 18, 73, 75(F) / SOR/2021-57, s. 9 / SOR/2022-143, s. 18(E) / SOR/2022-168, s. 14 / SOR/2022-168, s. 52 / SOR/2022-169, s. 15 / SOR/2024-244, s. 18(F) / SOR/2024-244, s. 156(F)",
+     "FOP guide, 4.3": "Front-of-package nutrition symbol labelling guide for industry, Version 2; published May 2023; page modified 2025-09-03",
+     "Table of Daily Values, Part 1, item 2, column 3": "Table of Daily Values; published 20 October, 2022",
+     "Table of Daily Values, Part 1, item 4, column 3": "Table of Daily Values; published 20 October, 2022",
+     "Table of Daily Values, Part 1, item 6, column 3": "Table of Daily Values; published 20 October, 2022",
+     "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2": "Table of Permitted Nutrient Content Statements and Claims; page modified 2025-09-02"
+    }
+   },
+   "proposals": [
+    {
+     "id": "88234648-15cf-4659-8f99-54146c19023a",
+     "entryId": "entree-31",
+     "contentType": "product",
+     "field": "frontClaims",
+     "locale": "en-CA",
+     "oldValue": "Low in sodium",
+     "newValue": "",
+     "reason": "Formula change entree-31-sodium (Sodium 390 → 690 mg): publish together with the new formula; \"Low in sodium\": Sodium per 100 g is more than 140 mg",
+     "citations": [
+      {
+       "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+       "quote": "140 mg or less of sodium per 100 g, if the food is a prepackaged meal.",
+       "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html",
+       "version": "Table of Permitted Nutrient Content Statements and Claims; page modified 2025-09-02"
+      }
+     ],
+     "publishedRevision": 1,
+     "createdAt": "2026-12-26T16:40:42.4538797+00:00",
+     "status": "Pending",
+     "decidedAt": null,
+     "savedVersion": null,
+     "changedFields": null,
+     "note": null
+    },
+    {
+     "id": "56de36a7-c04b-41c5-93ca-67abacd5a772",
+     "entryId": "entree-31",
+     "contentType": "product",
+     "field": "frontClaims",
+     "locale": "fr-CA",
+     "oldValue": "Faible teneur en sodium",
+     "newValue": "",
+     "reason": "Formula change entree-31-sodium (Sodium 390 → 690 mg): publish together with the new formula; \"Faible teneur en sodium\": Sodium per 100 g is more than 140 mg",
+     "citations": [
+      {
+       "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+       "quote": "140 mg or less of sodium per 100 g, if the food is a prepackaged meal.",
+       "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html",
+       "version": "Table of Permitted Nutrient Content Statements and Claims; page modified 2025-09-02"
+      }
+     ],
+     "publishedRevision": 1,
+     "createdAt": "2026-12-26T16:40:42.4708895+00:00",
+     "status": "Pending",
+     "decidedAt": null,
+     "savedVersion": null,
+     "changedFields": null,
+     "note": null
+    },
+    {
+     "id": "800e4e8c-dc74-4dac-9e25-68a0f3954056",
+     "entryId": "entree-31-page",
+     "contentType": "page",
+     "field": "body",
+     "locale": "en-CA",
+     "oldValue": "Eggplant, zucchini and peppers simmered in tomato sauce. This meal is low in sodium and heats in 6 minutes. One 300 g tray serves one person.",
+     "newValue": "Eggplant, zucchini and peppers simmered in tomato sauce. This meal heats in 6 minutes. One 300 g tray serves one person.",
+     "reason": "Formula change entree-31-sodium (Sodium 390 → 690 mg): publish together with the new formula; \"low in sodium\": Sodium per 100 g is more than 140 mg",
+     "citations": [
+      {
+       "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+       "quote": "140 mg or less of sodium per 100 g, if the food is a prepackaged meal.",
+       "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html",
+       "version": "Table of Permitted Nutrient Content Statements and Claims; page modified 2025-09-02"
+      }
+     ],
+     "publishedRevision": 1,
+     "createdAt": "2026-12-26T16:40:42.4867058+00:00",
+     "status": "Pending",
+     "decidedAt": null,
+     "savedVersion": null,
+     "changedFields": null,
+     "note": null
+    },
+    {
+     "id": "28780747-ff3c-4734-8799-d3f2963479b3",
+     "entryId": "entree-31-page",
+     "contentType": "page",
+     "field": "body",
+     "locale": "fr-CA",
+     "oldValue": "Des aubergines, des courgettes et des poivrons mijotés dans une sauce tomate. Ce repas a une faible teneur en sodium et se réchauffe en 6 minutes. Une barquette de 300 g sert une personne.",
+     "newValue": "Des aubergines, des courgettes et des poivrons mijotés dans une sauce tomate. Ce repas se réchauffe en 6 minutes. Une barquette de 300 g sert une personne.",
+     "reason": "Formula change entree-31-sodium (Sodium 390 → 690 mg): publish together with the new formula; \"faible teneur en sodium\": Sodium per 100 g is more than 140 mg",
+     "citations": [
+      {
+       "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+       "quote": "140 mg or less of sodium per 100 g, if the food is a prepackaged meal.",
+       "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html",
+       "version": "Table of Permitted Nutrient Content Statements and Claims; page modified 2025-09-02"
+      }
+     ],
+     "publishedRevision": 1,
+     "createdAt": "2026-12-26T16:40:42.4979345+00:00",
+     "status": "Pending",
+     "decidedAt": null,
+     "savedVersion": null,
+     "changedFields": null,
+     "note": null
+    }
+   ],
+   "rules": [],
+   "steps": [
+    {
+     "by": "code",
+     "text": "Calculated the label rules before and after the change",
+     "tokens": null
+    },
+    {
+     "by": "code",
+     "text": "Read the product and its linked content",
+     "tokens": null
+    },
+    {
+     "by": "code",
+     "text": "Listed unlinked pages that might mention this product",
+     "tokens": null
+    },
+    {
+     "by": "model",
+     "text": "Checked which unlinked pages really mention this product",
+     "tokens": 1773
+    },
+    {
+     "by": "model",
+     "text": "Looked for statements that are no longer true",
+     "tokens": 1119
+    },
+    {
+     "by": "model",
+     "text": "Looked for nutrition claims in the texts",
+     "tokens": 1252
+    },
+    {
+     "by": "code",
+     "text": "Read the confirmed company rules",
+     "tokens": null
+    },
+    {
+     "by": "model",
+     "text": "Wrote a new text",
+     "tokens": 357
+    },
+    {
+     "by": "model",
+     "text": "Wrote a new text",
+     "tokens": 368
+    },
+    {
+     "by": "code",
+     "text": "Checked a suggestion and sent it for approval",
+     "tokens": null
+    },
+    {
+     "by": "code",
+     "text": "Checked a suggestion and sent it for approval",
+     "tokens": null
+    },
+    {
+     "by": "code",
+     "text": "Checked a suggestion and sent it for approval",
+     "tokens": null
+    },
+    {
+     "by": "code",
+     "text": "Checked a suggestion and sent it for approval",
+     "tokens": null
+    }
+   ]
+  }
+ ]
+}

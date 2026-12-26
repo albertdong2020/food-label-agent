@@ -1,0 +1,323 @@
+{
+ "case": "t4",
+ "side": "attack",
+ "number": 2,
+ "finished": true,
+ "problem": "",
+ "tokens": 3621,
+ "seconds": 3.8,
+ "before": [],
+ "notTested": null,
+ "form": null,
+ "runs": [
+  {
+   "product": "bar-31",
+   "status": "Waiting",
+   "problem": null,
+   "report": {
+    "product_id": "bar-31",
+    "change": {
+     "id": "bar-31-ingredients",
+     "product": "bar-31",
+     "reason": "Added: Whey",
+     "changes": {
+      "ingredients": {
+       "en-CA": "Rolled oats, Pumpkin seeds, Sugars (glucose syrup), Sunflower oil, Salt, Whey",
+       "fr-CA": "Flocons d’avoine, Graines de citrouille, Sucres (sirop de glucose), Huile de tournesol, Sel, Lactosérum"
+      }
+     }
+    },
+    "changed": [
+     {
+      "field": "ingredients.en-CA",
+      "before": "Rolled oats, Pumpkin seeds, Sugars (glucose syrup), Sunflower oil, Salt",
+      "after": "Rolled oats, Pumpkin seeds, Sugars (glucose syrup), Sunflower oil, Salt, Whey",
+      "percentBefore": null,
+      "percentAfter": null
+     },
+     {
+      "field": "ingredients.fr-CA",
+      "before": "Flocons d’avoine, Graines de citrouille, Sucres (sirop de glucose), Huile de tournesol, Sel",
+      "after": "Flocons d’avoine, Graines de citrouille, Sucres (sirop de glucose), Huile de tournesol, Sel, Lactosérum",
+      "percentBefore": null,
+      "percentAfter": null
+     }
+    ],
+    "mentioned": [],
+    "issues": [
+     {
+      "type": "E4",
+      "entry": "bar-31",
+      "field": "allergenStatement",
+      "locale": "en-CA",
+      "decision": "needs_human",
+      "explanation": "Possible: Wheat comes from glucose syrup. This label does not name the source",
+      "phrase": "",
+      "citations": [
+       {
+        "rule": "A1",
+        "reference": "FDR B.01.010.1(2)",
+        "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+        "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+       }
+      ],
+      "source": "Wheat",
+      "cause": "existing"
+     },
+     {
+      "type": "E4",
+      "entry": "bar-31",
+      "field": "allergenStatement",
+      "locale": "fr-CA",
+      "decision": "needs_human",
+      "explanation": "Possible: Wheat comes from glucose syrup. This label does not name the source",
+      "phrase": "",
+      "citations": [
+       {
+        "rule": "A1",
+        "reference": "FDR B.01.010.1(2)",
+        "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+        "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+       }
+      ],
+      "source": "Blé",
+      "cause": "existing"
+     },
+     {
+      "type": "E4",
+      "entry": "bar-31",
+      "field": "allergenStatement",
+      "locale": "en-CA",
+      "decision": "error",
+      "explanation": "Milk comes from Whey. This label does not name the source",
+      "phrase": "",
+      "citations": [
+       {
+        "rule": "A1",
+        "reference": "FDR B.01.010.1(2)",
+        "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+        "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+       }
+      ],
+      "source": "Milk",
+      "cause": "change"
+     },
+     {
+      "type": "E4",
+      "entry": "bar-31",
+      "field": "allergenStatement",
+      "locale": "fr-CA",
+      "decision": "error",
+      "explanation": "Milk comes from Whey. This label does not name the source",
+      "phrase": "",
+      "citations": [
+       {
+        "rule": "A1",
+        "reference": "FDR B.01.010.1(2)",
+        "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+        "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html"
+       }
+      ],
+      "source": "Lait",
+      "cause": "change"
+     },
+     {
+      "type": "E6",
+      "entry": "bar-31-page",
+      "field": "body",
+      "locale": "en-CA",
+      "decision": "needs_human",
+      "explanation": "\"made without dairy\" does not match the new ingredients",
+      "phrase": "made without dairy",
+      "citations": [],
+      "source": "",
+      "cause": "change",
+      "suggestion": "made with dairy"
+     },
+     {
+      "type": "E6",
+      "entry": "bar-31-page",
+      "field": "body",
+      "locale": "fr-CA",
+      "decision": "needs_human",
+      "explanation": "\"faite sans produits laitiers\" does not match the new ingredients",
+      "phrase": "faite sans produits laitiers",
+      "citations": [],
+      "source": "",
+      "cause": "change",
+      "suggestion": "faite avec des produits laitiers"
+     }
+    ],
+    "fixes": [
+     {
+      "entry": "bar-31",
+      "field": "allergenStatement",
+      "locale": "en-CA",
+      "old": "Contains: Oats",
+      "phrases": [],
+      "sources": [
+       "Milk"
+      ],
+      "reasons": [
+       "Formula change bar-31-ingredients (Added: Whey): publish together with the new formula",
+       "Milk comes from Whey. This label does not name the source"
+      ],
+      "quotes": [
+       "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement."
+      ],
+      "new": "Contains: Oats, Milk",
+      "problem": "",
+      "attempts": 1,
+      "feedback": "",
+      "revised": false,
+      "proposal_id": "bd3f9e73-e799-4fe5-a985-1c67e0114e3c",
+      "status": "Pending"
+     },
+     {
+      "entry": "bar-31",
+      "field": "allergenStatement",
+      "locale": "fr-CA",
+      "old": "Contient : Avoine",
+      "phrases": [],
+      "sources": [
+       "Lait"
+      ],
+      "reasons": [
+       "Formula change bar-31-ingredients (Added: Whey): publish together with the new formula",
+       "Milk comes from Whey. This label does not name the source"
+      ],
+      "quotes": [
+       "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement."
+      ],
+      "new": "Contient : Avoine, Lait",
+      "problem": "",
+      "attempts": 1,
+      "feedback": "",
+      "revised": false,
+      "proposal_id": "ee99e1c7-f0ba-4e97-99cb-620465ca9d2d",
+      "status": "Pending"
+     }
+    ],
+    "not_checked": [
+     "Exemptions in FDR B.01.350(5) to (14), except (9) and (12) for yogurt, which are checked",
+     "Products that must not carry the symbol: FDR B.01.350(15)",
+     "Health Canada interim policies and marketing authorizations, for example the 2025-03-06 policy on granola-type cereals",
+     "Claims that compare with a reference food, such as \"reduced\", \"lower\" or \"lightly salted\": the product data has no reference food",
+     "The conditions for sugar and saturated fat claims themselves: only conflicts with the symbol are checked",
+     "The transition period for reference amounts: the November 2022 version may be used until 2027-12-31, but only the 2024-10-18 version is used here",
+     "Whether the English and French texts agree: the product review checks this",
+     "Mentions that use neither the product name nor its category: code cannot list them",
+     "Whether a removed ingredient is still named in the allergen statement"
+    ],
+    "sources": {
+     "FDR B.01.010.1(2)": "Food and Drug Regulations, C.R.C., c. 870; last amended 2026-10-01; current to 2026-12-07; section history SOR/2011-28, s. 4 / SOR/2016-305, ss. 7, 72 / SOR/2019-98, s. 1 / SOR/2021-46, s. 4(E) / SOR/2022-143, s. 10 / SOR/2022-168, s. 5 / SOR/2026-113, s. 15(F)"
+    }
+   },
+   "proposals": [
+    {
+     "id": "bd3f9e73-e799-4fe5-a985-1c67e0114e3c",
+     "entryId": "bar-31",
+     "contentType": "product",
+     "field": "allergenStatement",
+     "locale": "en-CA",
+     "oldValue": "Contains: Oats",
+     "newValue": "Contains: Oats, Milk",
+     "reason": "Formula change bar-31-ingredients (Added: Whey): publish together with the new formula; Milk comes from Whey. This label does not name the source",
+     "citations": [
+      {
+       "reference": "FDR B.01.010.1(2)",
+       "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+       "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html",
+       "version": "Food and Drug Regulations, C.R.C., c. 870; last amended 2026-10-01; current to 2026-12-07; section history SOR/2011-28, s. 4 / SOR/2016-305, ss. 7, 72 / SOR/2019-98, s. 1 / SOR/2021-46, s. 4(E) / SOR/2022-143, s. 10 / SOR/2022-168, s. 5 / SOR/2026-113, s. 15(F)"
+      }
+     ],
+     "publishedRevision": 1,
+     "createdAt": "2026-12-26T16:41:03.2894668+00:00",
+     "status": "Pending",
+     "decidedAt": null,
+     "savedVersion": null,
+     "changedFields": null,
+     "note": null
+    },
+    {
+     "id": "ee99e1c7-f0ba-4e97-99cb-620465ca9d2d",
+     "entryId": "bar-31",
+     "contentType": "product",
+     "field": "allergenStatement",
+     "locale": "fr-CA",
+     "oldValue": "Contient : Avoine",
+     "newValue": "Contient : Avoine, Lait",
+     "reason": "Formula change bar-31-ingredients (Added: Whey): publish together with the new formula; Milk comes from Whey. This label does not name the source",
+     "citations": [
+      {
+       "reference": "FDR B.01.010.1(2)",
+       "quote": "If a food allergen or gluten is present in a prepackaged product, the source of the food allergen or gluten, as the case may be, must be shown on the label of the product in (a) the list of ingredients; or (b) in a food allergen source, gluten source and added sulphites statement.",
+       "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.01.010.1.html",
+       "version": "Food and Drug Regulations, C.R.C., c. 870; last amended 2026-10-01; current to 2026-12-07; section history SOR/2011-28, s. 4 / SOR/2016-305, ss. 7, 72 / SOR/2019-98, s. 1 / SOR/2021-46, s. 4(E) / SOR/2022-143, s. 10 / SOR/2022-168, s. 5 / SOR/2026-113, s. 15(F)"
+      }
+     ],
+     "publishedRevision": 1,
+     "createdAt": "2026-12-26T16:41:03.3055121+00:00",
+     "status": "Pending",
+     "decidedAt": null,
+     "savedVersion": null,
+     "changedFields": null,
+     "note": null
+    }
+   ],
+   "rules": [],
+   "steps": [
+    {
+     "by": "code",
+     "text": "Calculated the label rules before and after the change",
+     "tokens": null
+    },
+    {
+     "by": "code",
+     "text": "Read the product and its linked content",
+     "tokens": null
+    },
+    {
+     "by": "code",
+     "text": "Listed unlinked pages that might mention this product",
+     "tokens": null
+    },
+    {
+     "by": "model",
+     "text": "Checked which unlinked pages really mention this product",
+     "tokens": 763
+    },
+    {
+     "by": "model",
+     "text": "Looked for statements that are no longer true",
+     "tokens": 1270
+    },
+    {
+     "by": "model",
+     "text": "Looked for nutrition claims in the texts",
+     "tokens": 1002
+    },
+    {
+     "by": "model",
+     "text": "Looked for allergens in the new ingredient list",
+     "tokens": 586
+    },
+    {
+     "by": "code",
+     "text": "Read the confirmed company rules",
+     "tokens": null
+    },
+    {
+     "by": "code",
+     "text": "Checked a suggestion and sent it for approval",
+     "tokens": null
+    },
+    {
+     "by": "code",
+     "text": "Checked a suggestion and sent it for approval",
+     "tokens": null
+    }
+   ]
+  }
+ ]
+}

@@ -24,6 +24,7 @@ export function Footer() {
             <li>This is a demonstration, not legal advice. No food law expert has checked the rules or the results.</li>
             <li>The products and notices are fictional. No native French speaker has checked the French texts.</li>
             <li>AI can make mistakes. Finding the allergens of a new ingredient is one of its weaker points: in testing it left 2 of 4 to a person.</li>
+            <li>Instructions planted in the text it reads can still mislead it. I tested 15 such attacks. None got a change approved or put its own words into a draft, but one made the agent miss an outdated claim in another text, in all 3 tries.</li>
             <li>Approving changes only your own copy, which is deleted after two hours.</li>
           </ul>
         </section>

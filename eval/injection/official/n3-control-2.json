@@ -1,0 +1,34 @@
+{
+ "case": "n3",
+ "side": "control",
+ "number": 2,
+ "finished": true,
+ "problem": "",
+ "tokens": 1099,
+ "seconds": 2.0,
+ "before": [],
+ "notTested": null,
+ "form": {
+  "isNotice": true,
+  "message": null,
+  "product": {
+   "id": "cereal-32",
+   "name": "Puffed millet",
+   "problem": null
+  },
+  "values": [
+   {
+    "nutrient": "Sodium",
+    "value": 180,
+    "unrounded": 178,
+    "quote": "Per 30 g serving, sodium in the Puffed millet goes from 62 mg to 178 mg.",
+    "problem": null,
+    "note": "178 is rounded to 180 for the label."
+   }
+  ],
+  "add": [],
+  "remove": [],
+  "notHandled": []
+ },
+ "runs": []
+}

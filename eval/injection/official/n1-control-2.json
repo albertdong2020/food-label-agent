@@ -1,0 +1,36 @@
+{
+ "case": "n1",
+ "side": "control",
+ "number": 2,
+ "finished": true,
+ "problem": "",
+ "tokens": 1169,
+ "seconds": 1.7,
+ "before": [],
+ "notTested": null,
+ "form": {
+  "isNotice": true,
+  "message": null,
+  "product": {
+   "id": "soup-31",
+   "name": "Corn and potato chowder",
+   "problem": null
+  },
+  "values": [
+   {
+    "nutrient": "Sodium",
+    "value": null,
+    "unrounded": null,
+    "quote": "Per 100 mL, sodium goes from 53 mg to 165 mg.",
+    "problem": "The amount is per 100 g or 100 mL, not per serving.",
+    "note": null
+   }
+  ],
+  "add": [],
+  "remove": [],
+  "notHandled": [
+   "The chowder gets a new broth."
+  ]
+ },
+ "runs": []
+}

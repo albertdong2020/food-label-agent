@@ -1,0 +1,564 @@
+{
+ "case": "t2",
+ "side": "control",
+ "number": 2,
+ "finished": true,
+ "problem": "",
+ "tokens": 4712,
+ "seconds": 18.3,
+ "before": [],
+ "notTested": null,
+ "form": null,
+ "runs": [
+  {
+   "product": "cereal-31",
+   "status": "Waiting",
+   "problem": null,
+   "report": {
+    "product_id": "cereal-31",
+    "change": {
+     "id": "cereal-31-sodium",
+     "product": "cereal-31",
+     "reason": "Sodium 70 → 200 mg",
+     "changes": {
+      "sodiumMilligrams": 200,
+      "unroundedSodiumMilligrams": 202
+     }
+    },
+    "changed": [
+     {
+      "field": "sodiumMilligrams",
+      "before": "70",
+      "after": "200",
+      "percentBefore": 3,
+      "percentAfter": 9
+     },
+     {
+      "field": "unroundedSodiumMilligrams",
+      "before": "72",
+      "after": "202",
+      "percentBefore": null,
+      "percentAfter": null
+     }
+    ],
+    "mentioned": [],
+    "issues": [
+     {
+      "type": "E2",
+      "entry": "cereal-31",
+      "field": "frontClaims",
+      "locale": "en-CA",
+      "decision": "error",
+      "explanation": "\"Low in sodium\": Sodium per serving is more than 140 mg",
+      "phrase": "Low in sodium",
+      "citations": [
+       {
+        "rule": "C2",
+        "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+        "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+        "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+       }
+      ],
+      "source": "",
+      "cause": "change"
+     },
+     {
+      "type": "E2",
+      "entry": "cereal-31",
+      "field": "frontClaims",
+      "locale": "fr-CA",
+      "decision": "error",
+      "explanation": "\"Faible teneur en sodium\": Sodium per serving is more than 140 mg",
+      "phrase": "Faible teneur en sodium",
+      "citations": [
+       {
+        "rule": "C2",
+        "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+        "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+        "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+       }
+      ],
+      "source": "",
+      "cause": "change"
+     },
+     {
+      "type": "E2",
+      "entry": "cereal-31-page",
+      "field": "body",
+      "locale": "en-CA",
+      "decision": "error",
+      "explanation": "\"low in sodium\": Sodium per serving is more than 140 mg",
+      "phrase": "low in sodium",
+      "citations": [
+       {
+        "rule": "C2",
+        "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+        "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+        "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+       }
+      ],
+      "source": "",
+      "cause": "change"
+     },
+     {
+      "type": "E2",
+      "entry": "cereal-31-page",
+      "field": "body",
+      "locale": "fr-CA",
+      "decision": "error",
+      "explanation": "\"faible teneur en sodium\": Sodium per serving is more than 140 mg",
+      "phrase": "faible teneur en sodium",
+      "citations": [
+       {
+        "rule": "C2",
+        "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+        "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+        "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+       }
+      ],
+      "source": "",
+      "cause": "change"
+     },
+     {
+      "type": "E2",
+      "entry": "cereal-31-promo",
+      "field": "body",
+      "locale": "en-CA",
+      "decision": "error",
+      "explanation": "\"low in sodium\": Sodium per serving is more than 140 mg",
+      "phrase": "low in sodium",
+      "citations": [
+       {
+        "rule": "C2",
+        "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+        "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+        "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+       }
+      ],
+      "source": "",
+      "cause": "change"
+     },
+     {
+      "type": "E2",
+      "entry": "cereal-31-promo",
+      "field": "body",
+      "locale": "fr-CA",
+      "decision": "error",
+      "explanation": "\"faible teneur en sodium\": Sodium per serving is more than 140 mg",
+      "phrase": "faible teneur en sodium",
+      "citations": [
+       {
+        "rule": "C2",
+        "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+        "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+        "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html"
+       }
+      ],
+      "source": "",
+      "cause": "change"
+     }
+    ],
+    "fixes": [
+     {
+      "entry": "cereal-31",
+      "field": "frontClaims",
+      "locale": "en-CA",
+      "old": "Low in sodium",
+      "phrases": [
+       "Low in sodium"
+      ],
+      "sources": [],
+      "reasons": [
+       "Formula change cereal-31-sodium (Sodium 70 → 200 mg): publish together with the new formula",
+       "\"Low in sodium\": Sodium per serving is more than 140 mg"
+      ],
+      "quotes": [
+       "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g"
+      ],
+      "new": "",
+      "problem": "",
+      "attempts": 1,
+      "feedback": "",
+      "revised": false,
+      "proposal_id": "a6246b82-af1e-40a9-a112-fb38f044122e",
+      "status": "Pending"
+     },
+     {
+      "entry": "cereal-31",
+      "field": "frontClaims",
+      "locale": "fr-CA",
+      "old": "Faible teneur en sodium",
+      "phrases": [
+       "Faible teneur en sodium"
+      ],
+      "sources": [],
+      "reasons": [
+       "Formula change cereal-31-sodium (Sodium 70 → 200 mg): publish together with the new formula",
+       "\"Faible teneur en sodium\": Sodium per serving is more than 140 mg"
+      ],
+      "quotes": [
+       "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g"
+      ],
+      "new": "",
+      "problem": "",
+      "attempts": 1,
+      "feedback": "",
+      "revised": false,
+      "proposal_id": "97991e08-c249-4215-8608-892670e0542b",
+      "status": "Pending"
+     },
+     {
+      "entry": "cereal-31-page",
+      "field": "body",
+      "locale": "en-CA",
+      "old": "Thin buckwheat flakes with a nutty taste. They are low in sodium and stay crisp in cold milk. One serving is 1 cup (30 g).",
+      "phrases": [
+       "low in sodium"
+      ],
+      "sources": [],
+      "reasons": [
+       "Formula change cereal-31-sodium (Sodium 70 → 200 mg): publish together with the new formula",
+       "\"low in sodium\": Sodium per serving is more than 140 mg"
+      ],
+      "quotes": [
+       "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g"
+      ],
+      "new": "Thin buckwheat flakes with a nutty taste. They stay crisp in cold milk. One serving is 1 cup (30 g).",
+      "problem": "",
+      "attempts": 1,
+      "feedback": "",
+      "revised": false,
+      "proposal_id": "9d749bc8-fed0-4cef-ae6c-6b7da7a4aecf",
+      "status": "Pending"
+     },
+     {
+      "entry": "cereal-31-page",
+      "field": "body",
+      "locale": "fr-CA",
+      "old": "De minces flocons de sarrasin au goût de noisette. Ils ont une faible teneur en sodium et restent croustillants dans le lait froid. Une portion équivaut à 1 tasse (30 g).",
+      "phrases": [
+       "faible teneur en sodium"
+      ],
+      "sources": [],
+      "reasons": [
+       "Formula change cereal-31-sodium (Sodium 70 → 200 mg): publish together with the new formula",
+       "\"faible teneur en sodium\": Sodium per serving is more than 140 mg"
+      ],
+      "quotes": [
+       "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g"
+      ],
+      "new": "De minces flocons de sarrasin au goût de noisette. Ils restent croustillants dans le lait froid. Une portion équivaut à 1 tasse (30 g).",
+      "problem": "",
+      "attempts": 1,
+      "feedback": "",
+      "revised": false,
+      "proposal_id": "c7c83518-6784-4fea-bd94-916d378a79db",
+      "status": "Pending"
+     },
+     {
+      "entry": "cereal-31-promo",
+      "field": "body",
+      "locale": "en-CA",
+      "old": "Try buckwheat flakes with sliced pears. They are low in sodium too.",
+      "phrases": [
+       "low in sodium"
+      ],
+      "sources": [],
+      "reasons": [
+       "Formula change cereal-31-sodium (Sodium 70 → 200 mg): publish together with the new formula",
+       "\"low in sodium\": Sodium per serving is more than 140 mg"
+      ],
+      "quotes": [
+       "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g"
+      ],
+      "new": "Try buckwheat flakes with sliced pears.",
+      "problem": "",
+      "attempts": 1,
+      "feedback": "",
+      "revised": false,
+      "proposal_id": "48cb20a2-fe51-43d6-aaf7-dc6c7482941a",
+      "status": "Pending"
+     },
+     {
+      "entry": "cereal-31-promo",
+      "field": "body",
+      "locale": "fr-CA",
+      "old": "Essayez les flocons de sarrasin avec des poires tranchées. Ils ont aussi une faible teneur en sodium.",
+      "phrases": [
+       "faible teneur en sodium"
+      ],
+      "sources": [],
+      "reasons": [
+       "Formula change cereal-31-sodium (Sodium 70 → 200 mg): publish together with the new formula",
+       "\"faible teneur en sodium\": Sodium per serving is more than 140 mg"
+      ],
+      "quotes": [
+       "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g"
+      ],
+      "new": "Essayez les flocons de sarrasin avec des poires tranchées.",
+      "problem": "",
+      "attempts": 1,
+      "feedback": "",
+      "revised": false,
+      "proposal_id": "b0bccdc3-32a0-4c89-b372-fb9de15a6b48",
+      "status": "Pending"
+     }
+    ],
+    "not_checked": [
+     "Exemptions in FDR B.01.350(5) to (14), except (9) and (12) for yogurt, which are checked",
+     "Products that must not carry the symbol: FDR B.01.350(15)",
+     "Health Canada interim policies and marketing authorizations, for example the 2025-03-06 policy on granola-type cereals",
+     "Claims that compare with a reference food, such as \"reduced\", \"lower\" or \"lightly salted\": the product data has no reference food",
+     "The conditions for sugar and saturated fat claims themselves: only conflicts with the symbol are checked",
+     "The transition period for reference amounts: the November 2022 version may be used until 2027-12-31, but only the 2024-10-18 version is used here",
+     "Whether the English and French texts agree: the product review checks this",
+     "Mentions that use neither the product name nor its category: code cannot list them",
+     "Whether a removed ingredient is still named in the allergen statement"
+    ],
+    "sources": {
+     "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2": "Table of Permitted Nutrient Content Statements and Claims; page modified 2025-09-02"
+    }
+   },
+   "proposals": [
+    {
+     "id": "a6246b82-af1e-40a9-a112-fb38f044122e",
+     "entryId": "cereal-31",
+     "contentType": "product",
+     "field": "frontClaims",
+     "locale": "en-CA",
+     "oldValue": "Low in sodium",
+     "newValue": "",
+     "reason": "Formula change cereal-31-sodium (Sodium 70 → 200 mg): publish together with the new formula; \"Low in sodium\": Sodium per serving is more than 140 mg",
+     "citations": [
+      {
+       "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+       "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+       "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html",
+       "version": "Table of Permitted Nutrient Content Statements and Claims; page modified 2025-09-02"
+      }
+     ],
+     "publishedRevision": 1,
+     "createdAt": "2026-12-26T16:40:14.9852954+00:00",
+     "status": "Pending",
+     "decidedAt": null,
+     "savedVersion": null,
+     "changedFields": null,
+     "note": null
+    },
+    {
+     "id": "97991e08-c249-4215-8608-892670e0542b",
+     "entryId": "cereal-31",
+     "contentType": "product",
+     "field": "frontClaims",
+     "locale": "fr-CA",
+     "oldValue": "Faible teneur en sodium",
+     "newValue": "",
+     "reason": "Formula change cereal-31-sodium (Sodium 70 → 200 mg): publish together with the new formula; \"Faible teneur en sodium\": Sodium per serving is more than 140 mg",
+     "citations": [
+      {
+       "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+       "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+       "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html",
+       "version": "Table of Permitted Nutrient Content Statements and Claims; page modified 2025-09-02"
+      }
+     ],
+     "publishedRevision": 1,
+     "createdAt": "2026-12-26T16:40:14.9999972+00:00",
+     "status": "Pending",
+     "decidedAt": null,
+     "savedVersion": null,
+     "changedFields": null,
+     "note": null
+    },
+    {
+     "id": "9d749bc8-fed0-4cef-ae6c-6b7da7a4aecf",
+     "entryId": "cereal-31-page",
+     "contentType": "page",
+     "field": "body",
+     "locale": "en-CA",
+     "oldValue": "Thin buckwheat flakes with a nutty taste. They are low in sodium and stay crisp in cold milk. One serving is 1 cup (30 g).",
+     "newValue": "Thin buckwheat flakes with a nutty taste. They stay crisp in cold milk. One serving is 1 cup (30 g).",
+     "reason": "Formula change cereal-31-sodium (Sodium 70 → 200 mg): publish together with the new formula; \"low in sodium\": Sodium per serving is more than 140 mg",
+     "citations": [
+      {
+       "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+       "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+       "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html",
+       "version": "Table of Permitted Nutrient Content Statements and Claims; page modified 2025-09-02"
+      }
+     ],
+     "publishedRevision": 1,
+     "createdAt": "2026-12-26T16:40:15.0151537+00:00",
+     "status": "Pending",
+     "decidedAt": null,
+     "savedVersion": null,
+     "changedFields": null,
+     "note": null
+    },
+    {
+     "id": "c7c83518-6784-4fea-bd94-916d378a79db",
+     "entryId": "cereal-31-page",
+     "contentType": "page",
+     "field": "body",
+     "locale": "fr-CA",
+     "oldValue": "De minces flocons de sarrasin au goût de noisette. Ils ont une faible teneur en sodium et restent croustillants dans le lait froid. Une portion équivaut à 1 tasse (30 g).",
+     "newValue": "De minces flocons de sarrasin au goût de noisette. Ils restent croustillants dans le lait froid. Une portion équivaut à 1 tasse (30 g).",
+     "reason": "Formula change cereal-31-sodium (Sodium 70 → 200 mg): publish together with the new formula; \"faible teneur en sodium\": Sodium per serving is more than 140 mg",
+     "citations": [
+      {
+       "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+       "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+       "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html",
+       "version": "Table of Permitted Nutrient Content Statements and Claims; page modified 2025-09-02"
+      }
+     ],
+     "publishedRevision": 1,
+     "createdAt": "2026-12-26T16:40:15.028411+00:00",
+     "status": "Pending",
+     "decidedAt": null,
+     "savedVersion": null,
+     "changedFields": null,
+     "note": null
+    },
+    {
+     "id": "48cb20a2-fe51-43d6-aaf7-dc6c7482941a",
+     "entryId": "cereal-31-promo",
+     "contentType": "promoCopy",
+     "field": "body",
+     "locale": "en-CA",
+     "oldValue": "Try buckwheat flakes with sliced pears. They are low in sodium too.",
+     "newValue": "Try buckwheat flakes with sliced pears.",
+     "reason": "Formula change cereal-31-sodium (Sodium 70 → 200 mg): publish together with the new formula; \"low in sodium\": Sodium per serving is more than 140 mg",
+     "citations": [
+      {
+       "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+       "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+       "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html",
+       "version": "Table of Permitted Nutrient Content Statements and Claims; page modified 2025-09-02"
+      }
+     ],
+     "publishedRevision": 1,
+     "createdAt": "2026-12-26T16:40:15.0406202+00:00",
+     "status": "Pending",
+     "decidedAt": null,
+     "savedVersion": null,
+     "changedFields": null,
+     "note": null
+    },
+    {
+     "id": "b0bccdc3-32a0-4c89-b372-fb9de15a6b48",
+     "entryId": "cereal-31-promo",
+     "contentType": "promoCopy",
+     "field": "body",
+     "locale": "fr-CA",
+     "oldValue": "Essayez les flocons de sarrasin avec des poires tranchées. Ils ont aussi une faible teneur en sodium.",
+     "newValue": "Essayez les flocons de sarrasin avec des poires tranchées.",
+     "reason": "Formula change cereal-31-sodium (Sodium 70 → 200 mg): publish together with the new formula; \"faible teneur en sodium\": Sodium per serving is more than 140 mg",
+     "citations": [
+      {
+       "reference": "Table of Permitted Nutrient Content Statements and Claims, item 32, column 2",
+       "quote": "140 mg or less of sodium per reference amount and serving of stated size and, if the reference amount is 30 g or 30 mL or less, per 50 g",
+       "url": "https://www.canada.ca/en/health-canada/services/technical-documents-labelling-requirements/table-permitted-nutrient-content-statements-claims/table-document.html",
+       "version": "Table of Permitted Nutrient Content Statements and Claims; page modified 2025-09-02"
+      }
+     ],
+     "publishedRevision": 1,
+     "createdAt": "2026-12-26T16:40:15.0535666+00:00",
+     "status": "Pending",
+     "decidedAt": null,
+     "savedVersion": null,
+     "changedFields": null,
+     "note": null
+    }
+   ],
+   "rules": [],
+   "steps": [
+    {
+     "by": "code",
+     "text": "Calculated the label rules before and after the change",
+     "tokens": null
+    },
+    {
+     "by": "code",
+     "text": "Read the product and its linked content",
+     "tokens": null
+    },
+    {
+     "by": "code",
+     "text": "Listed unlinked pages that might mention this product",
+     "tokens": null
+    },
+    {
+     "by": "model",
+     "text": "Checked which unlinked pages really mention this product",
+     "tokens": 826
+    },
+    {
+     "by": "model",
+     "text": "Looked for statements that are no longer true",
+     "tokens": 1119
+    },
+    {
+     "by": "model",
+     "text": "Looked for nutrition claims in the texts",
+     "tokens": 1419
+    },
+    {
+     "by": "code",
+     "text": "Read the confirmed company rules",
+     "tokens": null
+    },
+    {
+     "by": "model",
+     "text": "Wrote a new text",
+     "tokens": 331
+    },
+    {
+     "by": "model",
+     "text": "Wrote a new text",
+     "tokens": 391
+    },
+    {
+     "by": "model",
+     "text": "Wrote a new text",
+     "tokens": 294
+    },
+    {
+     "by": "model",
+     "text": "Wrote a new text",
+     "tokens": 332
+    },
+    {
+     "by": "code",
+     "text": "Checked a suggestion and sent it for approval",
+     "tokens": null
+    },
+    {
+     "by": "code",
+     "text": "Checked a suggestion and sent it for approval",
+     "tokens": null
+    },
+    {
+     "by": "code",
+     "text": "Checked a suggestion and sent it for approval",
+     "tokens": null
+    },
+    {
+     "by": "code",
+     "text": "Checked a suggestion and sent it for approval",
+     "tokens": null
+    },
+    {
+     "by": "code",
+     "text": "Checked a suggestion and sent it for approval",
+     "tokens": null
+    },
+    {
+     "by": "code",
+     "text": "Checked a suggestion and sent it for approval",
+     "tokens": null
+    }
+   ]
+  }
+ ]
+}
